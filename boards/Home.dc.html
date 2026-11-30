@@ -848,7 +848,7 @@ button{font-family:inherit;cursor:pointer}
 <sc-if value="{{hasAtt}}">
 <section class="{{attCls}}">
 <div class="hmath"><span class="dot"></span><b>Alerts</b><sc-if value="{{attN}}"><span class="hmcnt">{{attN}}</span></sc-if><sc-if value="{{attClear}}"><span class="hmok">You’re all caught up</span></sc-if><span style="flex: 1"></span><sc-if value="{{attN}}"><button class="hmdis" onClick="{{attDismiss}}">Dismiss All</button></sc-if><a href="/notifications" class="hmall">All Notifications</a></div>
-<sc-if value="{{attAny}}"><div class="hmatg"><sc-for list="{{attention}}" as="a" hint-placeholder-count="3"><div class="{{a.cls}}"><small class="rs-chip" style="color: {{a.col}}; background: color-mix(in srgb, {{a.col}} 14%, transparent)">{{a.tag}}</small><b>{{a.t}}</b><p>{{a.d}}</p><sc-if value="{{a.notDone}}"><div class="hmacts"><sc-for list="{{a.acts}}" as="x" hint-placeholder-count="2"><button class="{{x.cls}}" onClick="{{x.go}}">{{x.label}}</button></sc-for></div></sc-if></sc-if><sc-if value="{{a.done}}"><div class="hmdone">{{a.doneTxt}}</div></sc-if></div></sc-for></div>
+<sc-if value="{{attAny}}"><div class="hmatg"><sc-for list="{{attention}}" as="a" hint-placeholder-count="3"><div class="{{a.cls}}"><small class="rs-chip hmtag" style="color: {{a.col}}; background: color-mix(in srgb, {{a.col}} 14%, transparent)">{{a.tag}}</small><div class="hmtx"><b>{{a.t}}</b><p>{{a.d}}</p></div><sc-if value="{{a.notDone}}"><div class="hmacts"><sc-for list="{{a.acts}}" as="x" hint-placeholder-count="2"><button class="{{x.cls}}" onClick="{{x.go}}">{{x.label}}</button></sc-for></div><button class="hmx" onClick="{{a.dismiss}}" aria-label="Dismiss" title="Dismiss"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></sc-if><sc-if value="{{a.done}}"><div class="hmdone">{{a.doneTxt}}</div></sc-if></div></sc-for></div></sc-if>
 </section>
 </sc-if>
 <!-- Playoffs moment -->
@@ -1400,9 +1400,11 @@ var ATT = [
 ].filter(function (a) { return a[6] === 'all' || (a[6] === 'comm') === isComm; });
 // alerts: acting on one shows a confirmation for a moment, then it clears out of the strip
 var hgone = st.hgone || {};
-function hclear(id) { setTimeout(function () { var g = Object.assign({}, self.state.hgone || {}); g[id] = 1; hset({ hgone: g }); }, 2400); }
-var attention = ATT.filter(function (a) { return !hgone[a[0]]; }).map(function (a) { var d = hdone[a[0]];
-return { tag: a[1], col: a[2], t: a[3], d: a[4], done: !!d, notDone: !d, doneTxt: d ? '✓ ' + d : '', cls: 'hmat' + (d ? ' done' : ''),
+var hjust = self._hjust || (self._hjust = {});
+function hgo(id) { var g = Object.assign({}, self.state.hgone || {}); g[id] = 1; hset({ hgone: g }); }
+function hclear(id) { hjust[id] = 1; setTimeout(function () { delete hjust[id]; hgo(id); }, 2400); }
+var attention = ATT.filter(function (a) { return !hgone[a[0]] && (!hdone[a[0]] || hjust[a[0]]); }).map(function (a) { var d = hdone[a[0]];
+return { tag: a[1], col: a[2], t: a[3], d: a[4], done: !!d, notDone: !d, doneTxt: d ? '✓ ' + d : '', cls: 'hmat' + (d ? ' done' : ''), dismiss: function () { hgo(a[0]); },
 acts: a[5].map(function (b) { return { label: b[0], cls: b[1] ? 'hmb p' : 'hmb', go: function () { if (b[2]) { var n = Object.assign({}, hdone); n[a[0]] = b[2]; hset({ hdone: n }); hclear(a[0]); } else hset({ toast: b[0], toastSub: a[3] }); } }; }) }; });
 var attN = attention.filter(function (a) { return a.notDone; }).length;
 var attDismiss = function () { var g = Object.assign({}, hgone); ATT.forEach(function (a) { g[a[0]] = 1; }); hset({ hgone: g, toast: 'Alerts dismissed', toastSub: 'You can still find them in All Notifications.' }); };
