@@ -17,7 +17,6 @@
     ['original', 'Something original', 'an inside joke, an animal, an idea of your own']
   ];
   var STYLES = ['Metallic lettering', 'Cinematic scene', 'Retro patch', 'Cartoon mascot', 'Neon', 'Vintage', 'Minimal', 'Gritty / grunge', 'Comic book', 'Varsity / collegiate', 'Art deco', 'Graffiti / street art', 'Pixel art', 'Watercolor', 'Tattoo flash', 'Photo-real'];
-  var MORE = '$1.00', MOREN = 3;
   var COLORS = ['#B3121C', '#111111', '#C0C4CC', '#C9A24A', '#0B5D3B', '#1F4FA8', '#5B2A86', '#E36414', '#F2C230', '#FFFFFF'];
   var S = {
     step: 0, name: 'The Gridiron Syndicate', initials: 'SYN', cat: 'screen', catWhat: 'The Godfather and 1930s gangster films',
@@ -63,6 +62,11 @@
     ];
   }
 
+  function packText() {
+    return '# ' + S.name + ' (' + S.initials + '): team kit\n\nUse these prompts in ChatGPT, Gemini or any image tool. Attach your favorite hero version and any reference images, then upload the finished images in Team Settings → Upload Your Own.\n\n## Your brief\n' + (S.brief || buildBrief()) +
+      '\n\n## Prompts\n' + prompts().map(function (p) { return '### ' + p[0] + '\n' + p[1] + '\n'; }).join('\n') +
+      '\n## Content rules\nNo NFL or team logos, no real players or celebrities, no characters from movies or TV, no profanity or crude imagery. Uploads are checked automatically, and anything flagged gets a quick human review.\n';
+  }
   function chip(label, on, attrs) { return '<button type="button" class="wz-chip' + (on ? ' on' : '') + '" ' + attrs + '>' + esc(label) + '</button>'; }
   function body() {
     var st = S.step;
@@ -82,9 +86,7 @@
     if (st === 2) return '<h3>Tell us the story in up to three sentences</h3><p class="wz-sub">What does the name mean, and what should we work in?</p>' +
       '<textarea data-k="meaning" rows="5" maxlength="600">' + esc(S.meaning) + '</textarea>' +
       '<div class="wz-hints"><b>Good answers mention:</b> who or what the name is about, the mood (menacing, funny, classy), and 2–3 objects you want to see. <i>“Hurts Locker” example: a quarterback in midnight green bursting through a bank vault door, eagle wings in the background, gritty and triumphant.</i></div>';
-    if (st === 3) return '<h3>Any reference images? <em>(optional)</em></h3><p class="wz-sub">Up to two images that show the mood. We use them for feel and color only, never copy them.</p>' +
-      '<label class="wz-drop"><input type="file" accept="image/*" multiple data-k="refs"><span>Drop images here or <u>browse</u></span></label>' +
-      '<div class="wz-refs">' + S.refs.map(function (r) { return '<span class="wz-ref" style="background-image:url(' + r + ')"></span>'; }).join('') + '</div>';
+    if (st === 3) return '<h3>Any reference images? <em>(optional)</em></h3><p class="wz-sub">Up to three images that show the mood: a poster, a photo, a color scheme. We use them for feel and color only, never copy them.</p>' + KR.refsHTML(S.refs, 3);
     if (st === 4) return '<h3>Pick a style</h3><p class="wz-sub">Choose one or two looks (or describe your own), then your colors.</p>' +
       '<div class="wz-chips">' + STYLES.map(function (x) { return chip(x, S.styles.indexOf(x) >= 0, 'data-style="' + esc(x) + '"'); }).join('') + '</div>' +
       '<label class="wz-f" style="margin-top:4px"><span>Or describe it in your own words <em>optional</em></span><textarea data-k="styleNote" rows="2" maxlength="300" placeholder="e.g. Like a 90s trading card: chrome lettering, holographic shine">' + esc(S.styleNote || '') + '</textarea></label>' +
@@ -95,13 +97,13 @@
         '<textarea data-k="brief" rows="9">' + esc(S.brief) + '</textarea>' +
         '<div class="wz-note">We turn this into five prompts, one per image, with the layout rules each spot needs. You’ll get the hero first, then a badge drawn from it, then the rest of the kit.</div>'; }
     if (st === 6) return '<h3>Choose your hero</h3><p class="wz-sub">Two takes per round. The one you pick sets the look for everything else, and every version stays here.</p>' +
-      (S.busy ? spinner(S.heroes.length > 2 ? 'Painting two new versions…' : 'Painting two heroes…') : '') +
+      KR.draftNote() + (S.busy ? spinner(S.heroes.length > 2 ? 'Painting two new versions…' : 'Painting two heroes…') : '') +
       KR.optionsHTML(S.heroes, S.hero, 'hero', function (o) { return '<span class="wz-img v' + o.v + '" style="background-image:url(' + (o.v % 2 ? A.heroWide : A.hero) + ')"></span>'; }, 'h2') +
-      (S.busy ? '' : KR.retryHTML({ kind: 'hero', open: S.fb === 'hero', text: S.fbText, left: S.heroRedo, more: MORE, moreN: MOREN }));
+      (S.busy ? '' : KR.retryHTML({ kind: 'hero', open: S.fb === 'hero', text: S.fbText, left: S.heroRedo }) + KR.exportLink());
     if (st === 7) return '<h3>Choose your badge</h3><p class="wz-sub">Drawn from your hero. It shows next to your team everywhere: standings, scores, news.</p>' +
-      (S.busy ? spinner('Drawing your badge from your hero') : '') +
+      KR.draftNote() + (S.busy ? spinner('Drawing your badge from your hero') : '') +
       KR.optionsHTML(S.badges, S.badge, 'badge', function (o) { return '<span class="wz-img bd v' + o.v + '" style="background-image:url(' + A.badge + ')"></span><span class="wz-small"><i style="background-image:url(' + A.badge + ')"></i>How it looks at 24 px</span>'; }, 'b1') +
-      (S.busy ? '' : KR.retryHTML({ kind: 'badge', open: S.fb === 'badge', text: S.fbText, left: S.badgeRedo, more: MORE, moreN: MOREN }));
+      (S.busy ? '' : KR.retryHTML({ kind: 'badge', open: S.fb === 'badge', text: S.fbText, left: S.badgeRedo }) + KR.exportLink());
     if (st === 8) return '<h3>Your kit</h3><p class="wz-sub">How it looks around Fanball. Redo any piece you don’t love.</p>' +
       (S.busy ? spinner('Building matchup banners and your page backdrop…') :
       '<div class="wz-kit">' +
@@ -116,7 +118,7 @@
   function kit(label, inner) { return '<div class="wz-k"><div class="wz-kh"><b>' + esc(label) + '</b><button type="button" class="wz-link">Redo</button></div>' + inner + '</div>'; }
   function spinner(t) { return '<div class="wz-spin"><i></i><span>' + esc(t) + '</span><small>Mock: in the real product this calls the image service.</small></div>'; }
   function promptsBlock() {
-    if (!S.paid) return '<div class="wz-pro"><b>Want to make your own?</b> Get the exact prompts we used and the layout rules, generate as many versions as you like in your own AI tool, and upload the ones you love. <button type="button" class="wz-btn ghost" data-a="paid">Show my prompts</button></div>';
+    if (!S.paid) return '<div class="wz-pro"><b>Not quite right?</b> Download your progress and the exact prompts, finish it in your own AI tool, then upload the result from Team Settings. <button type="button" class="wz-btn ghost" data-a="export">Continue in Your Own AI</button></div>';
     return '<div class="wz-prompts"><div class="wz-kh"><b>Your prompts</b><span>Upload your own versions any time from Team settings.</span></div>' + prompts().map(function (p) {
       return '<details><summary>' + esc(p[0]) + '</summary><pre>' + esc(p[1]) + '</pre><button type="button" class="wz-link" data-copy="' + esc(p[1]) + '">Copy</button></details>';
     }).join('') + '</div>';
@@ -155,24 +157,24 @@
       if (k === 'brief') S.briefEdited = true;
       var ok = el.querySelector('.wz-ok'); if (ok) ok.textContent = '✓ ' + S.initials + ' isn’t used by anyone else in The Empire League.';
     });
-    el.addEventListener('change', function (e) {
-      if (e.target.dataset.k !== 'refs') return;
-      [].slice.call(e.target.files, 0, 2 - S.refs.length).forEach(function (f) { S.refs.push(URL.createObjectURL(f)); });
-      render();
-    });
+    el.addEventListener('change', function (e) { if (e.target.dataset.refs) { KR.addRefs(S.refs, e.target.files, 3); render(); } });
+    el.addEventListener('paste', function (e) { if (S.step !== 3) return; var f = (e.clipboardData && e.clipboardData.files) || []; if (f.length) { e.preventDefault(); KR.addRefs(S.refs, f, 3); render(); } });
+    el.addEventListener('dragover', function (e) { if (S.step === 3) e.preventDefault(); });
+    el.addEventListener('drop', function (e) { if (S.step !== 3) return; e.preventDefault(); KR.addRefs(S.refs, e.dataTransfer.files, 3); render(); });
     el.addEventListener('click', function (e) {
       var t = e.target.closest('button, [data-a]'); if (!t) { if (e.target === el) close(); return; }
       var d = t.dataset;
       if (d.a === 'close') return close();
       if (d.a === 'back') return go(-1);
       if (d.a === 'next') { if (!t.classList.contains('off')) go(1); return; }
-      if (d.a === 'done') { close(); flash('Kit applied to The Gridiron Syndicate' + (S.extra ? ', plus ' + S.extra * MOREN + ' extra tries ($' + S.extra.toFixed(2) + ')' : '') + ' (mock)'); return; }
+      if (d.a === 'done') { close(); flash('Kit applied to The Gridiron Syndicate (mock)'); return; }
       if (d.a === 'fb-open') { S.fb = d.kind; S.fbText = ''; render(); var ta = el.querySelector('[data-fb]'); if (ta) ta.focus(); return; }
       if (d.a === 'fb-cancel') { S.fb = null; return render(); }
       if (d.a === 'fb-go') { if (!S.fbText.trim()) return; var note = S.fbText.trim(); S.fb = null;
         if (d.kind === 'hero') { S.heroRedo--; S.hero = KR.addRound(S.heroes, 2, note); } else { S.badgeRedo--; S.badge = KR.addRound(S.badges, 1, note); }
         gen(1500); el.querySelector('.wz-body').scrollTop = 0; return; }
-      if (d.a === 'more') { S.extra++; if (d.kind === 'hero') S.heroRedo += MOREN; else S.badgeRedo += MOREN; S.fb = d.kind; S.fbText = ''; return render(); }
+      if (d.a === 'export') { KR.download('gridiron-syndicate-kit.md', packText()); flash('Downloaded your brief and prompts. Upload your finished images from Team Settings.'); return; }
+      if (d.rx != null) { S.refs.splice(+d.rx, 1); return render(); }
       if (d.a === 'to-brief') { S.step = 5; S.fb = null; return render(); }
       if (d.hint) { S.fbText = (S.fbText.trim() ? S.fbText.trim().replace(/[.]?$/, '. ') : '') + d.hint + '.'; render(); var tb = el.querySelector('[data-fb]'); if (tb) tb.focus(); return; }
       if (d.pick) { var pp = d.pick.split(':'); S[pp[0]] = +pp[1]; return render(); }

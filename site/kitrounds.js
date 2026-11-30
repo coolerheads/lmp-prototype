@@ -6,7 +6,8 @@
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var HINTS = {
     hero: ['Darker and moodier', 'Brighter, more color', 'Less busy', 'Make the name bigger', 'Different colors', 'More of the theme', 'Less cartoonish', 'More fun'],
-    badge: ['Simpler shape', 'Bolder letters', 'Different colors', 'More like the header', 'Less detail', 'Add a border']
+    badge: ['Simpler shape', 'Bolder letters', 'Different colors', 'More like the header', 'Less detail', 'Add a border'],
+    piece: ['Darker', 'Brighter', 'Less busy', 'Different subject', 'Closer to the header', 'More of the theme']
   };
   // Mock: each new version gets a different look by cycling filter variants.
   function addRound(list, n, note, src) {
@@ -34,10 +35,29 @@
       '<div class="kr-fbb"><button type="button" class="wz-btn ghost" data-a="fb-cancel">Cancel</button><button type="button" class="wz-btn' + (o.text.trim() ? '' : ' off') + '" data-a="fb-go" data-kind="' + o.kind + '">Make New Versions</button></div>' +
       '<div class="kr-left">' + o.left + ' tr' + (o.left === 1 ? 'y' : 'ies') + ' left. Earlier versions stay here, so you can always go back to one.</div></div>';
     if (o.left > 0) return '<button type="button" class="wz-link" data-a="fb-open" data-kind="' + o.kind + '">None of these: tell us what to change (' + o.left + ' tr' + (o.left === 1 ? 'y' : 'ies') + ' left)</button>';
-    return '<div class="kr-out"><b>That’s all the included tries.</b><span>You can still pick any version above. If none of them is right:</span><div class="kr-outb">' +
-      '<button type="button" class="wz-btn ghost" data-a="more" data-kind="' + o.kind + '">' + o.moreN + ' More Tries · ' + o.more + '</button>' +
-      '<button type="button" class="wz-btn ghost" data-a="to-brief">Change the Brief</button></div>' +
-      '<span class="kr-fine">More tries are added at checkout and you only pay if you apply the kit. You can also get the prompts on the last step and make your own.</span></div>';
+    return '<div class="kr-out"><b>That’s all the included tries.</b><span>You can still pick any version above. If none of them is right, keep going in your own AI tool, then upload the result.</span><div class="kr-outb">' +
+      '<button type="button" class="wz-btn" data-a="export">Continue in Your Own AI</button>' +
+      '<button type="button" class="wz-btn ghost" data-a="to-brief">Change the Brief</button></div></div>';
   }
-  window.KR = { esc: esc, addRound: addRound, optionsHTML: optionsHTML, retryHTML: retryHTML };
+  function exportLink() {
+    return '<div class="kr-exp">Want to keep tweaking on your own? <button type="button" class="wz-link" data-a="export">Download your progress and prompts</button> to use with your own AI, then upload what you make.</div>';
+  }
+  function draftNote() { return '<div class="kr-draft">Draft previews. Your final kit renders in full resolution when you apply it.</div>'; }
+  function download(name, text) {
+    try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/markdown' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); } catch (e) {}
+  }
+  // Export panel shown inside a builder: what's in the pack, download + copy, and how to come back
+  function exportHTML(o) {
+    return '<h3>Continue in your own AI</h3><p class="wz-sub">Take everything so far to ChatGPT, Gemini or any image tool, keep going until it’s right, then upload the finished images.</p>' +
+      '<div class="kr-pack"><b>What’s in the download</b><ul><li>Your brief, exactly as written</li><li>' + o.n + ' ready-to-paste prompts with the exact sizes and layout rules for each spot</li><li>Your favorite versions so far, to attach as references</li><li>A short how-to for ChatGPT and Gemini</li></ul>' +
+      '<div class="kr-packb"><button type="button" class="wz-btn" data-a="exp-dl">Download ' + esc(o.file) + '</button><button type="button" class="wz-btn ghost" data-a="exp-copy">Copy All Prompts</button></div></div>' +
+      '<div class="kr-steps"><b>When you’re happy with it</b><ol><li>Come back to <b>' + esc(o.back) + '</b> and choose <b>Upload Your Own</b>.</li><li>We check each image for size, unsafe content, text and logos. Most pass in seconds; anything flagged gets a quick human review.</li><li>' + esc(o.pay) + '</li></ol></div>';
+  }
+  // Reference images: paste, drop or browse, up to max
+  function refsHTML(refs, max) {
+    return '<div class="kr-refs"><label class="wz-drop kr-drop" tabindex="0"><input type="file" accept="image/*" multiple data-refs="1"><span><b>Add up to ' + max + ' reference images</b> <em>optional</em><br>Paste (Ctrl/⌘+V), drop, or <u>browse</u>. Used for mood and color only, never copied.</span></label>' +
+      (refs.length ? '<div class="wz-refs">' + refs.map(function (r, i) { return '<span class="wz-ref" style="background-image:url(' + r + ')"><button type="button" class="kr-rx" data-rx="' + i + '" aria-label="Remove">✕</button></span>'; }).join('') + '</div>' : '') + '</div>';
+  }
+  function addRefs(refs, files, max) { [].slice.call(files || []).filter(function (f) { return /^image\//.test(f.type); }).slice(0, max - refs.length).forEach(function (f) { refs.push(URL.createObjectURL(f)); }); }
+  window.KR = { exportLink: exportLink, draftNote: draftNote, download: download, exportHTML: exportHTML, refsHTML: refsHTML, addRefs: addRefs, esc: esc, addRound: addRound, optionsHTML: optionsHTML, retryHTML: retryHTML };
 })();

@@ -7,7 +7,7 @@
   var A = { hero: '/a/d94e1fab1d0f899e309c6dd0d9f391f0.webp', badge: '/a/el-badge.webp', badgeSm: '/a/el-badge-sm.webp',
     barb: '/a/div-barb.webp', glad: '/a/div-glad.webp', trophy: '/a/el-trophy.webp' };
   var GEAR = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>';
-  var PRICE = '$15.00', TEAMS = 12, PER = '$1.25', MORE = '$2.00', MOREN = 3;
+  var PRICE = '$15.00', TEAMS = 12, PER = '$1.25';
   var O = { who: 'commish', tier: 'premium' };
   function isComm() { return O.who !== 'member'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -61,6 +61,7 @@
         return '<div class="lk-p' + (prem ? '' : ' off') + '"><div class="lk-pi">' + img + (prem ? '' : '<span class="lk-lock">Premium</span>') + '</div><div class="lk-pt"><b>' + esc(p[1]) + '</b><span>' + esc(p[2]) + '</span></div>' +
           (prem ? '<div class="lk-pa"><span class="lk-on">✓ In use</span><button type="button" class="wz-btn ghost lk-rep" data-p="' + p[0] + '">Redo</button></div>' : '') + '</div>';
       }).join('') + '</div>' +
+      '<div class="lk-own"><div><b>Made your own?</b><span>Upload finished images from your own AI tool or designer. We check them automatically; anything flagged gets a quick human review.</span></div><button type="button" class="wz-btn ghost lk-upl">Upload Your Own</button></div>' +
       (prem ? '<div class="lk-more"><button type="button" class="wz-link lk-rebuild">Start over with a new theme</button> · redos and a full rebuild are included</div>' : '') +
       '<div class="lk-more"><a href="/settings">League Settings</a> covers rules, scoring, rosters, waivers, trades and the schedule.</div>' +
       '</div><div class="wz-foot"><span></span><button type="button" class="wz-btn lk-done">Done</button></div></div>';
@@ -69,6 +70,7 @@
     w.querySelector('.wz-x').onclick = close; w.querySelector('.lk-done').onclick = close;
     w.addEventListener('click', function (e) { if (e.target === w) close(); });
     var bb = w.querySelector('.lk-build'); if (bb) bb.onclick = function () { close(); B.open(0); };
+    w.querySelector('.lk-upl').onclick = function () { close(); openUpload(); };
     var rb = w.querySelector('.lk-rebuild'); if (rb) rb.onclick = function () { close(); B.open(0, true); };
     w.querySelectorAll('.lk-rep').forEach(function (b) { b.onclick = function () { close(); B.open({ hero: 6, badge: 7, div: 8, trophy: 8 }[b.dataset.p], true); }; });
   }
@@ -89,7 +91,7 @@
     name: 'The Empire League', short: 'EL', theme: 'history', themeWhat: 'Ancient Rome: gladiators, emperors and the Colosseum',
     story: 'Twelve friends who have played together since 2016 and treat it like a war. Every draft is a battle, every trade is a betrayal, and the champion rules the empire for a year. We want it to feel epic and a little over the top.',
     divs: ['Barbarians', 'Gladiators'], trophy: 'The Emperor’s Cup', styles: ['Gold and stone', 'Cinematic scene'], colors: ['#C9A24A', '#8B1A1A', '#111111'], bg: 'dark',
-    styleNote: '', brief: null, briefEdited: false, step: 0, heroes: [], hero: null, heroRedo: 2, badges: [], badge: null, badgeRedo: 1, fb: null, fbText: '', extra: 0, busy: false, pay: 'me', paid: false, edit: false
+    styleNote: '', refs: [], brief: null, briefEdited: false, step: 0, fb: null, fbText: '', exp: false, busy: false, pay: 'me', paid: false, edit: false
   };
   function themeLabel() { var t = THEMES.filter(function (x) { return x[0] === S.theme; })[0]; return t ? t[1] : ''; }
   function styleLine() { return S.styles.join(', ').toLowerCase() + (S.styleNote.trim() ? ' (' + S.styleNote.trim().replace(/\.$/, '') + ')' : '') + '; colors ' + S.colors.join(', ') + '; ' + (S.bg === 'dark' ? 'dark, dramatic background' : 'bright, light background'); }
@@ -109,10 +111,23 @@
     ];
   }
   function chip(label, on, attrs) { return '<button type="button" class="wz-chip' + (on ? ' on' : '') + '" ' + attrs + '>' + esc(label) + '</button>'; }
-  function spinner(t) { return '<div class="wz-spin"><i></i><span>' + esc(t) + '</span><small>Mock: in the real product this calls the image service.</small></div>'; }
-  function kitBox(label, inner, redo) { return '<div class="wz-k"><div class="wz-kh"><b>' + esc(label) + '</b>' + (redo ? '<button type="button" class="wz-link" data-a="redo-k">Redo</button>' : '') + '</div>' + inner + '</div>'; }
+  function spinner(t) { return '<div class="wz-spin"><i></i><span>' + esc(t) + '</span><small>Mock: in the real product this calls the image service (draft quality).</small></div>'; }
+  // generated versions per piece; included redos per piece
+  var KINDS = ['hero', 'badge', 'div0', 'div1', 'trophy'], REDOS = { hero: 2, badge: 1, div0: 1, div1: 1, trophy: 1 };
+  function resetGen() { S.v = {}; S.sel = {}; S.left = {}; KINDS.forEach(function (k) { S.v[k] = []; S.sel[k] = null; S.left[k] = REDOS[k]; }); }
+  function imgFor(k) {
+    if (k === 'hero') return function (o) { return '<span class="wz-img v' + o.v + '" style="background-image:url(' + A.hero + ')"></span>'; };
+    if (k === 'badge') return function (o) { return '<span class="lk-bd"><span class="wz-img bd v' + o.v + '" style="background-image:url(' + A.badge + ')"></span><span class="lk-sm"><span><i style="background-image:url(' + A.badgeSm + ')"></i>28 px</span><span><i class="s20" style="background-image:url(' + A.badgeSm + ')"></i>20 px</span></span></span>'; };
+    if (k === 'trophy') return function (o) { return '<span class="wz-img bk v' + o.v + '" style="background-image:url(' + A.trophy + ');background-position:right center"></span>'; };
+    var i = +k.slice(3); return function (o) { return '<span class="lk-ban v' + o.v + '" style="background-image:url(' + (i ? A.glad : A.barb) + ')"><b>' + esc(S.divs[i]) + '</b></span>'; };
+  }
+  function pieceBlock(k, title, cls) {
+    return (title ? '<div class="lk-ph">' + esc(title) + '</div>' : '') + KR.optionsHTML(S.v[k], S.sel[k], k, imgFor(k), cls) +
+      KR.retryHTML({ kind: k === 'hero' || k === 'badge' ? k : 'piece', open: S.fb === k, text: S.fbText, left: S.left[k] }).replace(/data-kind="piece"/g, 'data-kind="' + k + '"');
+  }
   function body() {
     var st = S.step;
+    if (S.exp) return KR.exportHTML({ n: prompts().length, file: 'empire-league-look.md', back: 'League Look', pay: S.edit ? 'Your uploads replace the current look for every member.' : 'Pay ' + PRICE + ' (or split it in dues) and the look goes live for every member.' });
     if (st === 0) return '<h3>Start with the league</h3><p class="wz-sub">The name every member sees, and the short version for small badges.</p>' +
       '<label class="wz-f"><span>League name</span><input data-k="name" value="' + esc(S.name) + '" maxlength="40"></label>' +
       '<label class="wz-f"><span>Short name <em>2–3 characters, for the badge and small spots</em></span><input data-k="short" value="' + esc(S.short) + '" maxlength="3" style="width:120px;text-transform:uppercase"></label>' +
@@ -121,7 +136,7 @@
       '<div class="wz-cats">' + THEMES.map(function (c) { return '<button type="button" class="wz-cat' + (S.theme === c[0] ? ' on' : '') + '" data-theme="' + c[0] + '"><b>' + esc(c[1]) + '</b><span>' + esc(c[2]) + '</span></button>'; }).join('') + '</div>' +
       '<label class="wz-f"><span>Which one, specifically?</span><input data-k="themeWhat" value="' + esc(S.themeWhat) + '"></label>';
     if (st === 2) return '<h3>Tell us about the league in up to three sentences</h3><p class="wz-sub">How it started, what it feels like, anything you want worked in.</p>' +
-      '<textarea data-k="story" rows="5" maxlength="600">' + esc(S.story) + '</textarea>';
+      '<textarea data-k="story" rows="5" maxlength="600">' + esc(S.story) + '</textarea>' + KR.refsHTML(S.refs, 3);
     if (st === 3) return '<h3>Name the divisions and the trophy</h3><p class="wz-sub">Each division gets its own banner in Standings. The trophy shows on the Playoffs champion card and the Wall of Champions.</p>' +
       S.divs.map(function (d, i) { return '<label class="wz-f"><span>Division ' + (i + 1) + '</span><input data-div="' + i + '" value="' + esc(d) + '" maxlength="24"></label>'; }).join('') +
       '<label class="wz-f"><span>Championship trophy</span><input data-k="trophy" value="' + esc(S.trophy) + '" maxlength="40"></label>' +
@@ -133,64 +148,59 @@
       '<div class="wz-lab">Background</div><div class="wz-chips">' + chip('Dark', S.bg === 'dark', 'data-bg="dark"') + chip('Light', S.bg === 'light', 'data-bg="light"') + '</div>';
     if (st === 5) { if (!S.briefEdited) S.brief = buildBrief();
       return '<h3>Here’s the brief</h3><p class="wz-sub">What the artist AI works from. Edit anything that isn’t right.</p><textarea data-k="brief" rows="9">' + esc(S.brief) + '</textarea>' +
-        '<div class="wz-note">Six images come out of this: the header first, then the badge and small shield drawn from it, then the two division banners and the trophy.</div>'; }
-    if (st === 6) return '<h3>Choose the header</h3><p class="wz-sub">Two takes per round. Every version stays here, so you can go back to an earlier one.</p>' +
-      (S.busy ? spinner(S.heroes.length ? 'Painting two new versions…' : 'Painting two headers…') : '') +
-      KR.optionsHTML(S.heroes, S.hero, 'hero', function (o) { return '<span class="wz-img v' + o.v + '" style="background-image:url(' + A.hero + ')"></span>'; }, 'h2') +
-      (S.busy ? '' : KR.retryHTML({ kind: 'hero', open: S.fb === 'hero', text: S.fbText, left: S.heroRedo, more: MORE, moreN: MOREN }));
-    if (st === 7) return '<h3>Your league badge</h3><p class="wz-sub">Drawn from the header. The full crest at normal sizes, a simplified shield where it’s tiny.</p>' +
-      (S.busy ? spinner('Drawing the crest and the small shield…') : '') +
-      KR.optionsHTML(S.badges, S.badge, 'badge', function (o) { return '<span class="lk-bd"><span class="wz-img bd v' + o.v + '" style="background-image:url(' + A.badge + ')"></span><span class="lk-sm"><span><i style="background-image:url(' + A.badgeSm + ')"></i>28 px</span><span><i class="s20" style="background-image:url(' + A.badgeSm + ')"></i>20 px</span></span></span>'; }, 'b2') +
-      (S.busy ? '' : KR.retryHTML({ kind: 'badge', open: S.fb === 'badge', text: S.fbText, left: S.badgeRedo, more: MORE, moreN: MOREN }));
-    if (st === 8) return '<h3>Division banners and trophy</h3><p class="wz-sub">How they’ll look in Standings and the Playoffs. Redo any piece once.</p>' +
-      (S.busy ? spinner('Building division banners and the trophy hall…') : '<div class="wz-kit lk-kit">' +
-        kitBox(S.divs[0] + ' banner', '<span class="lk-ban" style="background-image:url(' + A.barb + ')"><b>' + esc(S.divs[0]) + '</b></span>', 1) +
-        kitBox(S.divs[1] + ' banner', '<span class="lk-ban" style="background-image:url(' + A.glad + ')"><b>' + esc(S.divs[1]) + '</b></span>', 1) +
-        kitBox(S.trophy, '<span class="wz-img bk" style="background-image:url(' + A.trophy + ');background-position:right center"></span>', 1) + '</div>');
+        '<div class="wz-note">Six images come out of this: the header first, then the badge and small shield drawn from it, then the two division banners and the trophy.' + (S.refs.length ? ' Your ' + S.refs.length + ' reference image' + (S.refs.length > 1 ? 's go' : ' goes') + ' along for mood and color.' : '') + '</div>'; }
+    if (st === 6) return '<h3>Choose the header</h3><p class="wz-sub">Two takes per round. Every version stays here, so you can go back to an earlier one.</p>' + KR.draftNote() +
+      (S.busy ? spinner(S.v.hero.length > 2 ? 'Painting two new versions…' : 'Painting two headers…') : pieceBlock('hero', '', 'h2') + KR.exportLink());
+    if (st === 7) return '<h3>Your league badge</h3><p class="wz-sub">Drawn from the header. The full crest at normal sizes, a simplified shield where it’s tiny.</p>' + KR.draftNote() +
+      (S.busy ? spinner('Drawing the crest and the small shield…') : pieceBlock('badge', '', 'b2') + KR.exportLink());
+    if (st === 8) return '<h3>Division banners and trophy</h3><p class="wz-sub">How they’ll look in Standings and the Playoffs. One redo for each piece.</p>' + KR.draftNote() +
+      (S.busy ? spinner('Building division banners and the trophy hall…') : '<div class="lk-pieces">' + pieceBlock('div0', S.divs[0] + ' banner', 'h1') + pieceBlock('div1', S.divs[1] + ' banner', 'h1') + pieceBlock('trophy', S.trophy, 'h1') + '</div>' + KR.exportLink());
     if (st === 9) {
-      if (S.edit) return '<h3>Ready to apply</h3><p class="wz-sub">Your changes replace the current league look for every member. Redos are included with your league kit.</p>' + summary() + total() + promptsBlock();
-      return '<h3>Unlock the league look</h3><p class="wz-sub">One-time ' + PRICE + ' for The Empire League. You only pay now, when you apply it; closing the builder before this costs nothing.</p>' + summary() + total() +
+      if (S.edit) return '<h3>Ready to apply</h3><p class="wz-sub">Your changes replace the current league look for every member. The final images render in full resolution now.</p>' + summary() + promptsBlock();
+      return '<h3>Unlock the league look</h3><p class="wz-sub">One-time ' + PRICE + ' for The Empire League. You only pay now, when you apply it; your final images render in full resolution after that.</p>' + summary() +
         '<div class="wz-lab">Who pays?</div><div class="lk-payopts">' +
-        '<button type="button" class="wz-opt lk-pay' + (S.pay === 'me' ? ' on' : '') + '" data-pay="me"><b>I’ll cover it</b><span>' + money(amt()) + ' to your card on file</span></button>' +
-        '<button type="button" class="wz-opt lk-pay' + (S.pay === 'dues' ? ' on' : '') + '" data-pay="dues"><b>Split it in league dues</b><span>' + money(amt() / TEAMS) + ' a team, added to next season’s LeagueSafe dues</span></button></div>' + promptsBlock();
+        '<button type="button" class="wz-opt lk-pay' + (S.pay === 'me' ? ' on' : '') + '" data-pay="me"><b>I’ll cover it</b><span>' + PRICE + ' to your card on file</span></button>' +
+        '<button type="button" class="wz-opt lk-pay' + (S.pay === 'dues' ? ' on' : '') + '" data-pay="dues"><b>Split it in league dues</b><span>' + PER + ' a team, added to next season’s LeagueSafe dues</span></button></div>' + promptsBlock();
     }
     return '';
   }
-  function amt() { return (S.edit ? 0 : 15) + S.extra * 2; }
-  function money(n) { return '$' + n.toFixed(2); }
-  function total() {
-    if (!S.extra) return '';
-    return '<div class="lk-tot">' + (S.edit ? '' : '<span>League look</span><b>' + PRICE + '</b>') + '<span>' + S.extra * MOREN + ' extra tries</span><b>' + money(S.extra * 2) + '</b><span>Total</span><b>' + money(amt()) + '</b></div>';
-  }
   function summary() {
-    return '<div class="lk-sum"><span class="wz-img" style="background-image:url(' + A.hero + ')"></span><div><b>' + esc(S.name) + '</b><span>Header · badge and small shield · ' + esc(S.divs.join(' and ')) + ' banners · ' + esc(S.trophy) + '</span></div></div>';
+    return '<div class="lk-sum"><span class="wz-img v' + (S.v.hero[S.sel.hero] || { v: 0 }).v + '" style="background-image:url(' + A.hero + ')"></span><div><b>' + esc(S.name) + '</b><span>Header · badge and small shield · ' + esc(S.divs.join(' and ')) + ' banners · ' + esc(S.trophy) + '</span></div></div>';
   }
   function promptsBlock() {
-    if (!S.paid) return '<div class="wz-pro"><b>Rather make your own?</b> Get the exact prompts and layout rules, generate as many versions as you like in your own AI tool, and upload the ones you love. <button type="button" class="wz-btn ghost" data-a="paid">Show the prompts</button></div>';
-    return '<div class="wz-prompts"><div class="wz-kh"><b>The prompts</b><span>Upload your own versions any time from League Look.</span></div>' + prompts().map(function (p) {
-      return '<details><summary>' + esc(p[0]) + '</summary><pre>' + esc(p[1]) + '</pre><button type="button" class="wz-link" data-copy="' + esc(p[1]) + '">Copy</button></details>';
-    }).join('') + '</div>';
+    return '<div class="wz-pro"><b>Not quite right?</b> Download your progress and the exact prompts, finish it in your own AI tool, then upload the result from League Look. <button type="button" class="wz-btn ghost" data-a="export">Continue in Your Own AI</button></div>';
+  }
+  function packText() {
+    var pick = function (k) { var o = S.v[k][S.sel[k]]; return o ? 'Option ' + (S.sel[k] + 1) + (o.note ? ' (after: “' + o.note + '”)' : '') : 'not chosen yet'; };
+    return '# ' + S.name + ': League Look kit\n\nMade with the Fanball League Look builder. Use these prompts in ChatGPT, Gemini or any image tool, then upload the finished images in League Look → Upload Your Own.\n\n' +
+      '## How to use it\n1. Start with the header prompt. Attach your favorite header version (and any reference images) and say “use this as a starting point”.\n2. Once the header is right, attach it to every other prompt so the whole kit matches.\n3. Export PNG at the sizes below. Keep text out of the banner and trophy images; Fanball adds the names.\n\n' +
+      '## Your brief\n' + (S.brief || buildBrief()) + '\n\n## Favorites so far\n- Header: ' + pick('hero') + '\n- Badge: ' + pick('badge') + '\n- ' + S.divs[0] + ' banner: ' + pick('div0') + '\n- ' + S.divs[1] + ' banner: ' + pick('div1') + '\n- Trophy: ' + pick('trophy') + '\n' +
+      (S.refs.length ? '- Reference images: ' + S.refs.length + ' (attach the same ones again)\n' : '') +
+      '\n## Sizes\n- Header: 3000 × 1000 (3:1)\n- Badge: 1024 × 1024, transparent background\n- Small shield: 256 × 256, transparent background\n- Division banners: 2500 × 500 (5:1)\n- Trophy: 1920 × 1080 (16:9)\n\n## Prompts\n' +
+      prompts().map(function (p) { return '### ' + p[0] + '\n' + p[1] + '\n'; }).join('\n') +
+      '\n## Content rules\nNo NFL or team logos, no real players or celebrities, no characters from movies or TV, no profanity or crude imagery. Uploads are checked automatically, and anything flagged gets a quick human review.\n';
   }
   var B = (function () {
     var el = null;
     function render() {
       var st = S.step, last = st === STEPS.length - 1;
-      var canNext = !S.busy && (st !== 6 || S.hero != null) && (st !== 7 || S.badge != null) && (st !== 0 || (S.name.trim() && S.short.trim().length >= 2));
-      var cta = last ? (S.edit ? (S.extra ? 'Pay ' + money(amt()) + ' & Apply' : 'Apply to the League') : (S.pay === 'dues' ? 'Add to Dues & Apply' : 'Pay ' + money(amt()) + ' & Apply')) : st === 5 ? 'Create the Header' : 'Next';
+      var canNext = !S.busy && (st !== 6 || S.sel.hero != null) && (st !== 7 || S.sel.badge != null) && (st !== 0 || (S.name.trim() && S.short.trim().length >= 2));
+      var cta = last ? (S.edit ? 'Apply to the League' : (S.pay === 'dues' ? 'Add to Dues & Apply' : 'Pay ' + PRICE + ' & Apply')) : st === 5 ? 'Create the Header' : 'Next';
       el.innerHTML = '<div class="wz-card" role="dialog" aria-modal="true" aria-label="Build the league look">' +
-        '<div class="wz-top"><div><small>Commissioner · League Look builder</small><b>' + esc(STEPS[st]) + '</b></div><button type="button" class="wz-x" data-a="close" aria-label="Close">✕</button></div>' +
+        '<div class="wz-top"><div><small>Commissioner · League Look builder</small><b>' + esc(S.exp ? 'Your Own AI' : STEPS[st]) + '</b></div><button type="button" class="wz-x" data-a="close" aria-label="Close">✕</button></div>' +
         '<div class="wz-steps">' + STEPS.map(function (n, i) { return '<span class="' + (i < st ? 'done' : i === st ? 'on' : '') + '" title="' + esc(n) + '">' + (i + 1) + '</span>'; }).join('') + '</div>' +
         '<div class="wz-body">' + body() + '</div>' +
-        '<div class="wz-foot">' + (st ? '<button type="button" class="wz-btn ghost" data-a="back">Back</button>' : '<span></span>') +
-        '<button type="button" class="wz-btn' + (canNext ? '' : ' off') + (last && !S.edit ? ' lk-paybtn' : '') + '" data-a="' + (last ? 'done' : 'next') + '">' + cta + '</button></div></div>';
+        '<div class="wz-foot">' + (S.exp ? '<button type="button" class="wz-btn ghost" data-a="exp-back">Back to the Builder</button><button type="button" class="wz-btn" data-a="close">Close for Now</button>' :
+        (st ? '<button type="button" class="wz-btn ghost" data-a="back">Back</button>' : '<span></span>') +
+        '<button type="button" class="wz-btn' + (canNext ? '' : ' off') + (last && !S.edit ? ' lk-paybtn' : '') + '" data-a="' + (last ? 'done' : 'next') + '">' + cta + '</button>') + '</div></div>';
     }
     function gen(ms) { S.busy = true; render(); setTimeout(function () { S.busy = false; render(); }, ms); }
+    function first(k, n) { if (!S.v[k].length) { var i = KR.addRound(S.v[k], n); if (k !== 'hero') S.sel[k] = i; return true; } return false; }
     function go(d) {
-      S.step = Math.max(0, Math.min(STEPS.length - 1, S.step + d)); render();
-      S.fb = null;
-      if (d > 0 && S.step === 6 && !S.heroes.length) { S.hero = KR.addRound(S.heroes, 2); S.hero = null; gen(1700); }
-      else if (d > 0 && S.step === 7 && !S.badges.length) { S.badge = KR.addRound(S.badges, 1); gen(1300); }
-      else if (d > 0 && S.step === 8) gen(1300);
+      S.step = Math.max(0, Math.min(STEPS.length - 1, S.step + d)); S.fb = null; render();
+      if (d > 0 && S.step === 6 && first('hero', 2)) gen(1700);
+      else if (d > 0 && S.step === 7 && first('badge', 1)) gen(1300);
+      else if (d > 0 && S.step === 8) { var a = first('div0', 1), b2 = first('div1', 1), c = first('trophy', 1); if (a || b2 || c) gen(1400); }
       el.querySelector('.wz-body').scrollTop = 0;
     }
     function close() { el.hidden = true; document.body.style.overflow = ''; }
@@ -198,12 +208,20 @@
       el.addEventListener('input', function (e) {
         var t = e.target, k = t.dataset.k;
         if (t.dataset.div != null) { S.divs[+t.dataset.div] = t.value; S.briefEdited = false; return; }
-        if (t.dataset.fb) { S.fbText = t.value; var go = el.querySelector('[data-a="fb-go"]'); if (go) go.classList.toggle('off', !t.value.trim()); return; }
+        if (t.dataset.fb) { S.fbText = t.value; var go2 = el.querySelector('[data-a="fb-go"]'); if (go2) go2.classList.toggle('off', !t.value.trim()); return; }
         if (!k) return;
         S[k] = k === 'short' ? t.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3) : t.value;
         if (k === 'short') t.value = S[k];
         if (k === 'brief') S.briefEdited = true; else S.briefEdited = false;
       });
+      el.addEventListener('change', function (e) { if (e.target.dataset.refs) { KR.addRefs(S.refs, e.target.files, 3); render(); } });
+      el.addEventListener('paste', function (e) {
+        if (S.step !== 2 || S.exp) return;
+        var files = [].slice.call((e.clipboardData && e.clipboardData.files) || []);
+        if (files.length) { e.preventDefault(); KR.addRefs(S.refs, files, 3); render(); }
+      });
+      el.addEventListener('dragover', function (e) { if (S.step === 2) e.preventDefault(); });
+      el.addEventListener('drop', function (e) { if (S.step !== 2) return; e.preventDefault(); KR.addRefs(S.refs, e.dataTransfer.files, 3); render(); });
       el.addEventListener('click', function (e) {
         var t = e.target.closest('button, [data-a]'); if (!t) { if (e.target === el) close(); return; }
         var d = t.dataset;
@@ -213,22 +231,23 @@
         if (d.a === 'done') {
           close();
           if (!S.edit) { try { var g = JSON.parse(localStorage.getItem('lmp_global') || '{}'); g.tier = 'premium'; g.mixed = false; localStorage.setItem('lmp_global', JSON.stringify(g)); } catch (x) {} }
-          flash(S.edit ? 'League look updated for every member (mock)' : (S.pay === 'dues' ? 'League look unlocked. ' + money(amt() / TEAMS) + ' a team added to next season’s dues (mock)' : 'League look unlocked for ' + money(amt()) + ' (mock)'));
+          flash(S.edit ? 'League look updated for every member (mock)' : (S.pay === 'dues' ? 'League look unlocked. ' + PER + ' a team added to next season’s dues (mock)' : 'League look unlocked for ' + PRICE + ' (mock)'));
           if (!S.edit) setTimeout(function () { location.reload(); }, 1200);
           return;
         }
+        if (d.a === 'export') { S.exp = true; S.fb = null; render(); el.querySelector('.wz-body').scrollTop = 0; return; }
+        if (d.a === 'exp-back') { S.exp = false; return render(); }
+        if (d.a === 'exp-dl') { KR.download('empire-league-look.md', packText()); t.textContent = 'Downloaded'; return; }
+        if (d.a === 'exp-copy') { try { navigator.clipboard.writeText(prompts().map(function (p) { return p[0] + '\n' + p[1]; }).join('\n\n')); t.textContent = 'Copied'; } catch (x) {} return; }
         if (d.a === 'fb-open') { S.fb = d.kind; S.fbText = ''; render(); var ta = el.querySelector('[data-fb]'); if (ta) ta.focus(); return; }
         if (d.a === 'fb-cancel') { S.fb = null; return render(); }
         if (d.a === 'fb-go') { if (!S.fbText.trim()) return; var k = d.kind, note = S.fbText.trim(); S.fb = null;
-          if (k === 'hero') { S.heroRedo--; S.hero = KR.addRound(S.heroes, 2, note); } else { S.badgeRedo--; S.badge = KR.addRound(S.badges, 1, note); }
-          gen(1500); el.querySelector('.wz-body').scrollTop = 0; return; }
-        if (d.a === 'more') { S.extra++; if (d.kind === 'hero') S.heroRedo += MOREN; else S.badgeRedo += MOREN; S.fb = d.kind; S.fbText = ''; return render(); }
+          S.left[k]--; S.sel[k] = KR.addRound(S.v[k], k === 'hero' ? 2 : 1, note);
+          gen(1500); return; }
         if (d.a === 'to-brief') { S.step = 5; S.fb = null; return render(); }
         if (d.hint) { S.fbText = (S.fbText.trim() ? S.fbText.trim().replace(/[.]?$/, '. ') : '') + d.hint + '.'; render(); var tb = el.querySelector('[data-fb]'); if (tb) { tb.focus(); tb.selectionStart = tb.value.length; } return; }
-        if (d.pick) { var pp = d.pick.split(':'); S[pp[0]] = +pp[1]; return render(); }
-        if (d.a === 'redo-k') { t.textContent = 'Redone'; t.disabled = true; return; }
-        if (d.a === 'paid') { S.paid = true; return render(); }
-        if (d.copy) { try { navigator.clipboard.writeText(d.copy); t.textContent = 'Copied'; } catch (x) {} return; }
+        if (d.pick) { var pp = d.pick.split(':'); S.sel[pp[0]] = +pp[1]; return render(); }
+        if (d.rx != null) { S.refs.splice(+d.rx, 1); return render(); }
         if (d.theme) { S.theme = d.theme; S.briefEdited = false; return render(); }
         if (d.style) { var i = S.styles.indexOf(d.style); if (i >= 0) S.styles.splice(i, 1); else if (S.styles.length < 2) S.styles.push(d.style); else { S.styles.shift(); S.styles.push(d.style); } S.briefEdited = false; return render(); }
         if (d.color) { var j = S.colors.indexOf(d.color); if (j >= 0) S.colors.splice(j, 1); else if (S.colors.length < 3) S.colors.push(d.color); S.briefEdited = false; return render(); }
@@ -240,15 +259,77 @@
     return {
       open: function (step, edit) {
         if (!el) { el = document.createElement('div'); el.className = 'wz lkb nvx'; document.body.appendChild(el); wire(); }
-        S.edit = !!edit; S.step = step || 0; S.heroes = []; S.badges = []; S.hero = null; S.badge = null; S.heroRedo = 2; S.badgeRedo = 1; S.fb = null; S.extra = 0; S.busy = false;
-        if (S.step > 6) { KR.addRound(S.heroes, 2); S.hero = 0; }
-        if (S.step === 6) KR.addRound(S.heroes, 2);
-        if (S.step === 7) S.badge = KR.addRound(S.badges, 1);
-        el.hidden = false; document.body.style.overflow = 'hidden'; render();
-        if (S.step >= 6) gen(1300);
+        S.edit = !!edit; S.step = step || 0; S.fb = null; S.exp = false; S.busy = false; resetGen();
+        if (S.step > 6) { KR.addRound(S.v.hero, 2); S.sel.hero = 0; }
+        if (S.step > 7) { KR.addRound(S.v.badge, 1); S.sel.badge = 0; }
+        el.hidden = false; document.body.style.overflow = 'hidden';
+        if (S.step >= 6) { S.step--; go(1); } else render();
       }
     };
   })();
+
+  // ---------- Upload Your Own: bring finished art back, automated checks, human review for anything flagged ----------
+  var SLOTS = [
+    ['hero', 'League Header', '3000 × 1000 (3:1)', 'wide', true],
+    ['badge', 'League Badge', '1024 × 1024, transparent', 'sq', true],
+    ['shield', 'Small Shield', '256 × 256 · or we make it from the badge', 'sq', false],
+    ['div0', 'Barbarians Banner', '2500 × 500 (5:1)', 'ban', true],
+    ['div1', 'Gladiators Banner', '2500 × 500 (5:1)', 'ban', true],
+    ['trophy', 'Championship Trophy', '1920 × 1080 (16:9)', 'wide', true]
+  ];
+  var CHECKS = ['Size and shape', 'Unsafe or graphic content', 'Text in the images (profanity)', 'Logos and trademarks'];
+  function openUpload() {
+    var U = { files: {}, agree: false, stage: 'pick', flagDemo: false, done: 0 }, prem = O.tier === 'premium';
+    var w = document.createElement('div'); w.className = 'wz lk lku'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', 'Upload your own league look');
+    document.body.appendChild(w);
+    function need() { return SLOTS.filter(function (x) { return x[4] && !U.files[x[0]]; }).length; }
+    function render() {
+      var bodyH, foot;
+      if (U.stage === 'pick') {
+        bodyH = '<p class="wz-sub">Upload the images you made. Replace one piece or all of them; anything you skip keeps ' + (prem ? 'what’s there now' : 'the standard look') + '.</p>' +
+          '<div class="lku-grid">' + SLOTS.map(function (x) {
+            var f = U.files[x[0]];
+            return '<label class="lku-slot' + (f ? ' has' : '') + '"><input type="file" accept="image/png,image/jpeg,image/webp" data-slot="' + x[0] + '"><span class="lku-prev ' + x[3] + '"' + (f ? ' style="background-image:url(' + f + ')"' : '') + '>' + (f ? '' : '<em>+ Add</em>') + '</span><b>' + esc(x[1]) + (x[4] ? '' : ' <i>optional</i>') + '</b><span>' + esc(x[2]) + '</span></label>';
+          }).join('') + '</div>' +
+          '<label class="lku-agree"><input type="checkbox" data-agree="1"' + (U.agree ? ' checked' : '') + '> <span>I made these or have the rights to use them, and they follow the <a href="#" onclick="return false">Fanball content rules</a>: no NFL or brand logos, no real players or celebrities, no movie or TV characters, nothing crude or offensive.</span></label>' +
+          '<label class="lku-demo"><input type="checkbox" data-flag="1"' + (U.flagDemo ? ' checked' : '') + '> Demo: simulate an image that gets flagged</label>';
+        var n = Object.keys(U.files).length;
+        foot = '<span class="lku-n">' + n + ' of ' + SLOTS.length + ' added</span><button type="button" class="wz-btn' + (n && U.agree ? '' : ' off') + '" data-a="check">Check My Images</button>';
+      } else if (U.stage === 'check') {
+        bodyH = '<div class="lku-chk">' + CHECKS.map(function (c, i) {
+          var st = i < U.done ? 'ok' : i === U.done ? 'run' : '';
+          if (U.flagDemo && i === 3 && i < U.done) st = 'flag';
+          return '<div class="lku-c ' + st + '"><i></i><span>' + esc(c) + '</span></div>'; }).join('') + '</div><div class="wz-sub" style="margin-top:12px">Mock: in the real product this runs an image-safety service, reads any text in the images, and looks for logos.</div>';
+        foot = '<span></span><button type="button" class="wz-btn off">Checking…</button>';
+      } else {
+        var flagged = U.flagDemo, names = Object.keys(U.files).map(function (k) { return SLOTS.filter(function (x) { return x[0] === k; })[0][1]; });
+        bodyH = flagged
+          ? '<div class="lku-res warn"><b>One image needs a quick review</b><span>Our check found what may be a logo in the <b>' + esc(names[0]) + '</b>. A person on our team will look at it, usually within a few hours. We’ll let you know either way; the rest are ready now.</span></div>'
+          : '<div class="lku-res ok"><b>All set: your images passed</b><span>' + esc(names.join(', ')) + '.</span></div>';
+        if (!prem) bodyH += '<div class="lk-sum2"><b>' + PRICE + ' one-time</b> to turn on the league look for every member. Pay it yourself or split it in dues (' + PER + ' a team).</div>';
+        foot = '<button type="button" class="wz-btn ghost" data-a="again">Change Images</button><button type="button" class="wz-btn' + (prem ? '' : ' lk-paybtn') + '" data-a="apply">' + (prem ? (flagged ? 'Apply the Ones That Passed' : 'Apply to the League') : 'Pay ' + PRICE + ' & Apply') + '</button>';
+      }
+      w.innerHTML = '<div class="wz-card"><div class="wz-top"><div><small>Commissioner · League Look</small><b>Upload Your Own</b></div><button type="button" class="wz-x" data-a="close" aria-label="Close">✕</button></div>' +
+        '<div class="wz-body">' + bodyH + '</div><div class="wz-foot">' + foot + '</div></div>';
+    }
+    function runChecks() { U.stage = 'check'; U.done = 0; render(); var iv = setInterval(function () { U.done++; render(); if (U.done >= CHECKS.length) { clearInterval(iv); setTimeout(function () { U.stage = 'result'; render(); }, 500); } }, 650); }
+    w.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.dataset.slot && t.files[0]) { U.files[t.dataset.slot] = URL.createObjectURL(t.files[0]); render(); }
+      if (t.dataset.agree) { U.agree = t.checked; render(); }
+      if (t.dataset.flag) { U.flagDemo = t.checked; }
+    });
+    w.addEventListener('click', function (e) {
+      if (e.target === w) return w.remove();
+      var t = e.target.closest('[data-a]'); if (!t) return;
+      var a = t.dataset.a;
+      if (a === 'close') return w.remove();
+      if (a === 'check') { if (!t.classList.contains('off')) runChecks(); return; }
+      if (a === 'again') { U.stage = 'pick'; return render(); }
+      if (a === 'apply') { w.remove(); flash(prem ? 'Your images are live for every member (mock)' : 'League look unlocked for ' + PRICE + ' with your own images (mock)'); return; }
+    });
+    render();
+  }
   function flash(m) { var f = document.createElement('div'); f.className = 'dc-flash'; f.textContent = m; document.body.appendChild(f); setTimeout(function () { f.remove(); }, 2800); }
 
   // ---------- per-render hook (called from rt.js) ----------
