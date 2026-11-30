@@ -59,5 +59,12 @@
       (refs.length ? '<div class="wz-refs">' + refs.map(function (r, i) { return '<span class="wz-ref" style="background-image:url(' + r + ')"><button type="button" class="kr-rx" data-rx="' + i + '" aria-label="Remove">✕</button></span>'; }).join('') + '</div>' : '') + '</div>';
   }
   function addRefs(refs, files, max) { [].slice.call(files || []).filter(function (f) { return /^image\//.test(f.type); }).slice(0, max - refs.length).forEach(function (f) { refs.push(URL.createObjectURL(f)); }); }
-  window.KR = { exportLink: exportLink, draftNote: draftNote, download: download, exportHTML: exportHTML, refsHTML: refsHTML, addRefs: addRefs, esc: esc, addRound: addRound, optionsHTML: optionsHTML, retryHTML: retryHTML };
+  // after the free header rounds: pay to continue with the pick, or pay to keep refining with more rounds
+  function gateHTML(o) {
+    var n = o.sel != null ? 'Option ' + (o.sel + 1) : null;
+    return '<div class="kr-gate"><b>That’s your two free rounds.</b>' +
+      '<div class="kr-gopt"><div><b>Got a winner?</b><span>' + (n ? n + ' is selected. ' : 'Pick your favorite above, then ') + 'Unlock ' + esc(o.what) + ' for ' + esc(o.price) + ' and we’ll build ' + esc(o.rest) + ' to match.</span></div><button type="button" class="wz-btn lk-paybtn' + (n ? '' : ' off') + '" data-a="unlock">Unlock & Continue</button></div>' +
+      '<div class="kr-gopt"><div><b>Getting close, not quite there?</b><span>Unlock now and get ' + o.more + ' more rounds on the ' + esc(o.noun) + ', free. Tell us what to change each time.</span></div><button type="button" class="wz-btn ghost" data-a="unlock-refine">Unlock & Keep Refining</button></div></div>';
+  }
+  window.KR = { gateHTML: gateHTML, exportLink: exportLink, draftNote: draftNote, download: download, exportHTML: exportHTML, refsHTML: refsHTML, addRefs: addRefs, esc: esc, addRound: addRound, optionsHTML: optionsHTML, retryHTML: retryHTML };
 })();
