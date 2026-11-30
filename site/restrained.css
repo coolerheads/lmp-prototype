@@ -596,3 +596,24 @@ body.rs .rs-lkbtn.up { background: rgba(236,185,88,.16); color: #F3CD7E; box-sha
 .lk-pa .wz-btn { height: 34px; padding: 0 14px; font-size: 13px; }
 .lk-more { margin-top: 16px; font-size: 13.5px; opacity: .8; } .lk-more a { color: #2F5BFF; font-weight: 600; }
 @media (max-width: 720px) { .lk-grid { grid-template-columns: 1fr; } .lk-up { flex-direction: column; align-items: flex-start; } }
+/* League Look builder */
+.lk-price { margin-left: 8px; font-size: 12px; font-weight: 800; color: #1a1206; background: #ECB958; padding: 2px 8px; border-radius: 6px; vertical-align: 2px; }
+.lkb .wz-steps span { font-size: 10.5px; }
+.lk-bd { display: flex; align-items: center; gap: 24px; }
+.lk-bd .wz-img.bd { width: 200px; flex: 0 0 200px; }
+.lk-sm { display: flex; flex-direction: column; gap: 14px; }
+.lk-sm span { display: flex; align-items: center; gap: 10px; font-size: 13px; opacity: .7; }
+.lk-sm i { width: 28px; height: 28px; background-size: contain; background-repeat: no-repeat; } .lk-sm i.s20 { width: 20px; height: 20px; }
+.lk-kit .wz-k:first-child { grid-column: auto; }
+.lk-kit .wz-k:last-child { grid-column: 1 / -1; }
+.lk-ban { display: flex; align-items: center; height: 96px; padding: 0 20px; border-radius: 10px; background: #0b0a09 no-repeat right center / auto 100%; position: relative; overflow: hidden; }
+.lk-ban::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0b0a09 0%, #0b0a09 35%, rgba(11,10,9,0) 70%); }
+.lk-ban b { position: relative; font: 800 30px 'Saira Condensed', sans-serif; color: #fff; }
+.lk-sum { display: flex; align-items: center; gap: 14px; padding: 10px; border-radius: 12px; border: 1px solid rgba(127,127,127,.25); margin-bottom: 16px; }
+.lk-sum .wz-img { width: 180px; flex: 0 0 180px; }
+.lk-sum > div { display: flex; flex-direction: column; gap: 3px; } .lk-sum b { font-size: 16px; } .lk-sum span { font-size: 13px; opacity: .7; }
+.lk-payopts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lk-pay { padding: 12px 14px !important; text-align: left; align-items: flex-start; } .lk-pay b { font-size: 15px; } .lk-pay span { font-size: 12.5px; opacity: .7; }
+.wz-btn.lk-paybtn { background: #C9A24A; color: #1a1206; }
+@media (max-width: 720px) { .lk-payopts { grid-template-columns: 1fr; } .lk-bd { flex-direction: column; align-items: flex-start; } }
+.lk-kit .wz-img.bk { aspect-ratio: auto; height: 200px; background-size: cover; }
