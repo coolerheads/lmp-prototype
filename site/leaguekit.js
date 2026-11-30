@@ -7,7 +7,7 @@
   var A = { hero: '/a/d94e1fab1d0f899e309c6dd0d9f391f0.webp', badge: '/a/el-badge.webp', badgeSm: '/a/el-badge-sm.webp',
     barb: '/a/div-barb.webp', glad: '/a/div-glad.webp', trophy: '/a/el-trophy.webp' };
   var GEAR = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>';
-  var PRICE = '$14.95', TEAMS = 12, PER = '$1.25';
+  var PRICE = '$15.00', TEAMS = 12, PER = '$1.25', MORE = '$2.00', MOREN = 3;
   var O = { who: 'commish', tier: 'premium' };
   function isComm() { return O.who !== 'member'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -82,17 +82,17 @@
     ['prestige', 'Prestige and tradition', 'e.g. a country club, a royal court, a hall of fame'],
     ['original', 'Something original', 'an idea of your own']
   ];
-  var STYLES = ['Gold and stone', 'Cinematic scene', 'Vintage', 'Heraldic crest', 'Neon', 'Minimal', 'Gritty / grunge', 'Retro patch'];
+  var STYLES = ['Gold and stone', 'Cinematic scene', 'Heraldic crest', 'Vintage', 'Art deco', 'Retro patch', 'Neon', 'Minimal', 'Gritty / grunge', 'Comic book', 'Watercolor', 'Woodcut / engraving', 'Stained glass', 'Graffiti / street art', 'Pixel art', 'Photo-real'];
   var COLORS = ['#C9A24A', '#8B1A1A', '#111111', '#C0C4CC', '#1F4FA8', '#0B5D3B', '#5B2A86', '#E36414', '#F2C230', '#FFFFFF'];
   var STEPS = ['League', 'Theme', 'Story', 'Divisions & Trophy', 'Style', 'Brief', 'Header', 'Badge', 'Banners & Trophy', 'Unlock'];
   var S = {
     name: 'The Empire League', short: 'EL', theme: 'history', themeWhat: 'Ancient Rome: gladiators, emperors and the Colosseum',
     story: 'Twelve friends who have played together since 2016 and treat it like a war. Every draft is a battle, every trade is a betrayal, and the champion rules the empire for a year. We want it to feel epic and a little over the top.',
     divs: ['Barbarians', 'Gladiators'], trophy: 'The Emperor’s Cup', styles: ['Gold and stone', 'Cinematic scene'], colors: ['#C9A24A', '#8B1A1A', '#111111'], bg: 'dark',
-    brief: null, briefEdited: false, step: 0, hero: null, heroRedo: 2, heroRound: 0, badgeRedo: 1, badgeRound: 0, busy: false, pay: 'me', paid: false, edit: false
+    styleNote: '', brief: null, briefEdited: false, step: 0, heroes: [], hero: null, heroRedo: 2, badges: [], badge: null, badgeRedo: 1, fb: null, fbText: '', extra: 0, busy: false, pay: 'me', paid: false, edit: false
   };
   function themeLabel() { var t = THEMES.filter(function (x) { return x[0] === S.theme; })[0]; return t ? t[1] : ''; }
-  function styleLine() { return S.styles.join(', ').toLowerCase() + '; colors ' + S.colors.join(', ') + '; ' + (S.bg === 'dark' ? 'dark, dramatic background' : 'bright, light background'); }
+  function styleLine() { return S.styles.join(', ').toLowerCase() + (S.styleNote.trim() ? ' (' + S.styleNote.trim().replace(/\.$/, '') + ')' : '') + '; colors ' + S.colors.join(', ') + '; ' + (S.bg === 'dark' ? 'dark, dramatic background' : 'bright, light background'); }
   function buildBrief() {
     var src = S.theme === 'screen' ? 'Inspired by the mood of ' + (S.themeWhat || 'a movie or show') + ': original artwork only, no actors’ likenesses, studio characters, logos or titles.' : 'Theme: ' + themeLabel().toLowerCase() + (S.themeWhat ? ' (' + S.themeWhat + ')' : '') + '.';
     return '“' + S.name + '” (' + S.short + '), a ' + TEAMS + '-team fantasy football league. ' + src + '\n\n' + S.story + '\n\nDivisions: ' + S.divs.join(' and ') + '. Championship trophy: ' + S.trophy + '.\n\nStyle: ' + styleLine() + '. No NFL logos, no real players.';
@@ -126,34 +126,41 @@
       S.divs.map(function (d, i) { return '<label class="wz-f"><span>Division ' + (i + 1) + '</span><input data-div="' + i + '" value="' + esc(d) + '" maxlength="24"></label>'; }).join('') +
       '<label class="wz-f"><span>Championship trophy</span><input data-k="trophy" value="' + esc(S.trophy) + '" maxlength="40"></label>' +
       '<div class="wz-sub" style="margin:0">' + S.divs.length + ' divisions, from League Settings.</div>';
-    if (st === 4) return '<h3>Pick a style</h3><p class="wz-sub">One or two looks, then two or three colors.</p>' +
+    if (st === 4) return '<h3>Pick a style</h3><p class="wz-sub">One or two looks (or describe your own), then two or three colors.</p>' +
       '<div class="wz-chips">' + STYLES.map(function (x) { return chip(x, S.styles.indexOf(x) >= 0, 'data-style="' + esc(x) + '"'); }).join('') + '</div>' +
+      '<label class="wz-f" style="margin-top:4px"><span>Or describe it in your own words <em>optional</em></span><textarea data-k="styleNote" rows="2" maxlength="300" placeholder="e.g. Like an old movie poster: hand-painted, worn edges, dramatic lighting">' + esc(S.styleNote) + '</textarea></label>' +
       '<div class="wz-lab">Colors</div><div class="wz-sw">' + COLORS.map(function (c) { return '<button type="button" class="wz-c' + (S.colors.indexOf(c) >= 0 ? ' on' : '') + '" data-color="' + c + '" style="background:' + c + '" aria-label="' + c + '"></button>'; }).join('') + '</div>' +
       '<div class="wz-lab">Background</div><div class="wz-chips">' + chip('Dark', S.bg === 'dark', 'data-bg="dark"') + chip('Light', S.bg === 'light', 'data-bg="light"') + '</div>';
     if (st === 5) { if (!S.briefEdited) S.brief = buildBrief();
       return '<h3>Here’s the brief</h3><p class="wz-sub">What the artist AI works from. Edit anything that isn’t right.</p><textarea data-k="brief" rows="9">' + esc(S.brief) + '</textarea>' +
         '<div class="wz-note">Six images come out of this: the header first, then the badge and small shield drawn from it, then the two division banners and the trophy.</div>'; }
-    if (st === 6) return '<h3>Choose the header</h3><p class="wz-sub">Two takes. The one you pick sets the look for everything else.</p>' +
-      (S.busy ? spinner('Painting two headers…') : '<div class="wz-opts h2">' + [0, 1].map(function (i) {
-        var v = (i + S.heroRound) % 3;
-        return '<button type="button" class="wz-opt' + (S.hero === i ? ' on' : '') + '" data-hero="' + i + '"><span class="wz-img v' + v + '" style="background-image:url(' + A.hero + ')"></span><span>Option ' + (i + 1) + '</span></button>';
-      }).join('') + '</div>' + (S.heroRedo > 0 ? '<button type="button" class="wz-link" data-a="redo-hero">Neither one: try again (' + S.heroRedo + ' left)</button>' : '<div class="wz-sub" style="margin-top:8px">No redos left. Pick your favorite, or go Back and adjust the brief.</div>'));
+    if (st === 6) return '<h3>Choose the header</h3><p class="wz-sub">Two takes per round. Every version stays here, so you can go back to an earlier one.</p>' +
+      (S.busy ? spinner(S.heroes.length ? 'Painting two new versions…' : 'Painting two headers…') : '') +
+      KR.optionsHTML(S.heroes, S.hero, 'hero', function (o) { return '<span class="wz-img v' + o.v + '" style="background-image:url(' + A.hero + ')"></span>'; }, 'h2') +
+      (S.busy ? '' : KR.retryHTML({ kind: 'hero', open: S.fb === 'hero', text: S.fbText, left: S.heroRedo, more: MORE, moreN: MOREN }));
     if (st === 7) return '<h3>Your league badge</h3><p class="wz-sub">Drawn from the header. The full crest at normal sizes, a simplified shield where it’s tiny.</p>' +
-      (S.busy ? spinner('Drawing the crest and the small shield…') : '<div class="lk-bd"><span class="wz-img bd v' + S.badgeRound + '" style="background-image:url(' + A.badge + ')"></span><div class="lk-sm"><span><i style="background-image:url(' + A.badgeSm + ')"></i>28 px</span><span><i class="s20" style="background-image:url(' + A.badgeSm + ')"></i>20 px</span></div></div>' +
-      (S.badgeRedo > 0 ? '<button type="button" class="wz-link" data-a="redo-badge">Try a different badge (' + S.badgeRedo + ' left)</button>' : '<div class="wz-sub" style="margin-top:8px">That was your redo. You can upload your own badge later.</div>'));
+      (S.busy ? spinner('Drawing the crest and the small shield…') : '') +
+      KR.optionsHTML(S.badges, S.badge, 'badge', function (o) { return '<span class="lk-bd"><span class="wz-img bd v' + o.v + '" style="background-image:url(' + A.badge + ')"></span><span class="lk-sm"><span><i style="background-image:url(' + A.badgeSm + ')"></i>28 px</span><span><i class="s20" style="background-image:url(' + A.badgeSm + ')"></i>20 px</span></span></span>'; }, 'b2') +
+      (S.busy ? '' : KR.retryHTML({ kind: 'badge', open: S.fb === 'badge', text: S.fbText, left: S.badgeRedo, more: MORE, moreN: MOREN }));
     if (st === 8) return '<h3>Division banners and trophy</h3><p class="wz-sub">How they’ll look in Standings and the Playoffs. Redo any piece once.</p>' +
       (S.busy ? spinner('Building division banners and the trophy hall…') : '<div class="wz-kit lk-kit">' +
         kitBox(S.divs[0] + ' banner', '<span class="lk-ban" style="background-image:url(' + A.barb + ')"><b>' + esc(S.divs[0]) + '</b></span>', 1) +
         kitBox(S.divs[1] + ' banner', '<span class="lk-ban" style="background-image:url(' + A.glad + ')"><b>' + esc(S.divs[1]) + '</b></span>', 1) +
         kitBox(S.trophy, '<span class="wz-img bk" style="background-image:url(' + A.trophy + ');background-position:right center"></span>', 1) + '</div>');
     if (st === 9) {
-      if (S.edit) return '<h3>Ready to apply</h3><p class="wz-sub">Your changes replace the current league look for every member. Redos are included with your league kit.</p>' + summary() + promptsBlock();
-      return '<h3>Unlock the league look</h3><p class="wz-sub">One-time ' + PRICE + ' for The Empire League. Includes every redo above and a full rebuild any time.</p>' + summary() +
+      if (S.edit) return '<h3>Ready to apply</h3><p class="wz-sub">Your changes replace the current league look for every member. Redos are included with your league kit.</p>' + summary() + total() + promptsBlock();
+      return '<h3>Unlock the league look</h3><p class="wz-sub">One-time ' + PRICE + ' for The Empire League. You only pay now, when you apply it; closing the builder before this costs nothing.</p>' + summary() + total() +
         '<div class="wz-lab">Who pays?</div><div class="lk-payopts">' +
-        '<button type="button" class="wz-opt lk-pay' + (S.pay === 'me' ? ' on' : '') + '" data-pay="me"><b>I’ll cover it</b><span>' + PRICE + ' to your card on file</span></button>' +
-        '<button type="button" class="wz-opt lk-pay' + (S.pay === 'dues' ? ' on' : '') + '" data-pay="dues"><b>Split it in league dues</b><span>' + PER + ' a team, added to next season’s LeagueSafe dues</span></button></div>' + promptsBlock();
+        '<button type="button" class="wz-opt lk-pay' + (S.pay === 'me' ? ' on' : '') + '" data-pay="me"><b>I’ll cover it</b><span>' + money(amt()) + ' to your card on file</span></button>' +
+        '<button type="button" class="wz-opt lk-pay' + (S.pay === 'dues' ? ' on' : '') + '" data-pay="dues"><b>Split it in league dues</b><span>' + money(amt() / TEAMS) + ' a team, added to next season’s LeagueSafe dues</span></button></div>' + promptsBlock();
     }
     return '';
+  }
+  function amt() { return (S.edit ? 0 : 15) + S.extra * 2; }
+  function money(n) { return '$' + n.toFixed(2); }
+  function total() {
+    if (!S.extra) return '';
+    return '<div class="lk-tot">' + (S.edit ? '' : '<span>League look</span><b>' + PRICE + '</b>') + '<span>' + S.extra * MOREN + ' extra tries</span><b>' + money(S.extra * 2) + '</b><span>Total</span><b>' + money(amt()) + '</b></div>';
   }
   function summary() {
     return '<div class="lk-sum"><span class="wz-img" style="background-image:url(' + A.hero + ')"></span><div><b>' + esc(S.name) + '</b><span>Header · badge and small shield · ' + esc(S.divs.join(' and ')) + ' banners · ' + esc(S.trophy) + '</span></div></div>';
@@ -168,8 +175,8 @@
     var el = null;
     function render() {
       var st = S.step, last = st === STEPS.length - 1;
-      var canNext = !S.busy && (st !== 6 || S.hero != null) && (st !== 0 || (S.name.trim() && S.short.trim().length >= 2));
-      var cta = last ? (S.edit ? 'Apply to the League' : (S.pay === 'dues' ? 'Add to Dues & Apply' : 'Pay ' + PRICE + ' & Apply')) : st === 5 ? 'Create the Header' : 'Next';
+      var canNext = !S.busy && (st !== 6 || S.hero != null) && (st !== 7 || S.badge != null) && (st !== 0 || (S.name.trim() && S.short.trim().length >= 2));
+      var cta = last ? (S.edit ? (S.extra ? 'Pay ' + money(amt()) + ' & Apply' : 'Apply to the League') : (S.pay === 'dues' ? 'Add to Dues & Apply' : 'Pay ' + money(amt()) + ' & Apply')) : st === 5 ? 'Create the Header' : 'Next';
       el.innerHTML = '<div class="wz-card" role="dialog" aria-modal="true" aria-label="Build the league look">' +
         '<div class="wz-top"><div><small>Commissioner · League Look builder</small><b>' + esc(STEPS[st]) + '</b></div><button type="button" class="wz-x" data-a="close" aria-label="Close">✕</button></div>' +
         '<div class="wz-steps">' + STEPS.map(function (n, i) { return '<span class="' + (i < st ? 'done' : i === st ? 'on' : '') + '" title="' + esc(n) + '">' + (i + 1) + '</span>'; }).join('') + '</div>' +
@@ -180,7 +187,10 @@
     function gen(ms) { S.busy = true; render(); setTimeout(function () { S.busy = false; render(); }, ms); }
     function go(d) {
       S.step = Math.max(0, Math.min(STEPS.length - 1, S.step + d)); render();
-      if (d > 0 && (S.step === 6 && S.hero == null || S.step === 7 || S.step === 8)) gen(S.step === 6 ? 1700 : 1300);
+      S.fb = null;
+      if (d > 0 && S.step === 6 && !S.heroes.length) { S.hero = KR.addRound(S.heroes, 2); S.hero = null; gen(1700); }
+      else if (d > 0 && S.step === 7 && !S.badges.length) { S.badge = KR.addRound(S.badges, 1); gen(1300); }
+      else if (d > 0 && S.step === 8) gen(1300);
       el.querySelector('.wz-body').scrollTop = 0;
     }
     function close() { el.hidden = true; document.body.style.overflow = ''; }
@@ -188,6 +198,7 @@
       el.addEventListener('input', function (e) {
         var t = e.target, k = t.dataset.k;
         if (t.dataset.div != null) { S.divs[+t.dataset.div] = t.value; S.briefEdited = false; return; }
+        if (t.dataset.fb) { S.fbText = t.value; var go = el.querySelector('[data-a="fb-go"]'); if (go) go.classList.toggle('off', !t.value.trim()); return; }
         if (!k) return;
         S[k] = k === 'short' ? t.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3) : t.value;
         if (k === 'short') t.value = S[k];
@@ -202,12 +213,19 @@
         if (d.a === 'done') {
           close();
           if (!S.edit) { try { var g = JSON.parse(localStorage.getItem('lmp_global') || '{}'); g.tier = 'premium'; g.mixed = false; localStorage.setItem('lmp_global', JSON.stringify(g)); } catch (x) {} }
-          flash(S.edit ? 'League look updated for every member (mock)' : (S.pay === 'dues' ? 'League look unlocked. ' + PER + ' a team added to next season’s dues (mock)' : 'League look unlocked for ' + PRICE + ' (mock)'));
+          flash(S.edit ? 'League look updated for every member (mock)' : (S.pay === 'dues' ? 'League look unlocked. ' + money(amt() / TEAMS) + ' a team added to next season’s dues (mock)' : 'League look unlocked for ' + money(amt()) + ' (mock)'));
           if (!S.edit) setTimeout(function () { location.reload(); }, 1200);
           return;
         }
-        if (d.a === 'redo-hero') { if (S.heroRedo < 1) return; S.heroRedo--; S.heroRound++; S.hero = null; return gen(1500); }
-        if (d.a === 'redo-badge') { if (S.badgeRedo < 1) return; S.badgeRedo--; S.badgeRound = 1; return gen(1300); }
+        if (d.a === 'fb-open') { S.fb = d.kind; S.fbText = ''; render(); var ta = el.querySelector('[data-fb]'); if (ta) ta.focus(); return; }
+        if (d.a === 'fb-cancel') { S.fb = null; return render(); }
+        if (d.a === 'fb-go') { if (!S.fbText.trim()) return; var k = d.kind, note = S.fbText.trim(); S.fb = null;
+          if (k === 'hero') { S.heroRedo--; S.hero = KR.addRound(S.heroes, 2, note); } else { S.badgeRedo--; S.badge = KR.addRound(S.badges, 1, note); }
+          gen(1500); el.querySelector('.wz-body').scrollTop = 0; return; }
+        if (d.a === 'more') { S.extra++; if (d.kind === 'hero') S.heroRedo += MOREN; else S.badgeRedo += MOREN; S.fb = d.kind; S.fbText = ''; return render(); }
+        if (d.a === 'to-brief') { S.step = 5; S.fb = null; return render(); }
+        if (d.hint) { S.fbText = (S.fbText.trim() ? S.fbText.trim().replace(/[.]?$/, '. ') : '') + d.hint + '.'; render(); var tb = el.querySelector('[data-fb]'); if (tb) { tb.focus(); tb.selectionStart = tb.value.length; } return; }
+        if (d.pick) { var pp = d.pick.split(':'); S[pp[0]] = +pp[1]; return render(); }
         if (d.a === 'redo-k') { t.textContent = 'Redone'; t.disabled = true; return; }
         if (d.a === 'paid') { S.paid = true; return render(); }
         if (d.copy) { try { navigator.clipboard.writeText(d.copy); t.textContent = 'Copied'; } catch (x) {} return; }
@@ -215,7 +233,6 @@
         if (d.style) { var i = S.styles.indexOf(d.style); if (i >= 0) S.styles.splice(i, 1); else if (S.styles.length < 2) S.styles.push(d.style); else { S.styles.shift(); S.styles.push(d.style); } S.briefEdited = false; return render(); }
         if (d.color) { var j = S.colors.indexOf(d.color); if (j >= 0) S.colors.splice(j, 1); else if (S.colors.length < 3) S.colors.push(d.color); S.briefEdited = false; return render(); }
         if (d.bg) { S.bg = d.bg; S.briefEdited = false; return render(); }
-        if (d.hero) { S.hero = +d.hero; return render(); }
         if (d.pay) { S.pay = d.pay; return render(); }
       });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && el && !el.hidden) close(); });
@@ -223,7 +240,10 @@
     return {
       open: function (step, edit) {
         if (!el) { el = document.createElement('div'); el.className = 'wz lkb nvx'; document.body.appendChild(el); wire(); }
-        S.edit = !!edit; S.step = step || 0; S.hero = step > 6 ? 0 : null; S.heroRedo = 2; S.heroRound = 0; S.badgeRedo = 1; S.badgeRound = 0; S.busy = false;
+        S.edit = !!edit; S.step = step || 0; S.heroes = []; S.badges = []; S.hero = null; S.badge = null; S.heroRedo = 2; S.badgeRedo = 1; S.fb = null; S.extra = 0; S.busy = false;
+        if (S.step > 6) { KR.addRound(S.heroes, 2); S.hero = 0; }
+        if (S.step === 6) KR.addRound(S.heroes, 2);
+        if (S.step === 7) S.badge = KR.addRound(S.badges, 1);
         el.hidden = false; document.body.style.overflow = 'hidden'; render();
         if (S.step >= 6) gen(1300);
       }
