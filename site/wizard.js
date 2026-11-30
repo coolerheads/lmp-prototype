@@ -100,14 +100,18 @@
     if (st === HERO) return '<h3>Choose your hero</h3><p class="wz-sub">' + (S.paidNow ? 'Keep refining: one new version per round, and every version stays here.' : 'Two takes per round, plus two free rounds of changes. Nothing to pay unless you love it.') + '</p>' +
       KR.draftNote() + (S.busy ? spinner(S.heroes.length > 2 ? 'Painting two new versions…' : 'Painting two heroes…') : '') +
       KR.optionsHTML(S.heroes, S.hero, 'hero', function (o) { return '<span class="wz-img v' + o.v + '" style="background-image:url(' + (o.v % 2 ? A.heroWide : A.hero) + ')"></span>'; }, 'h2') +
-      (S.busy ? '' : (!S.paidNow && S.heroRedo < 1 && S.fb !== 'hero' ? KR.gateHTML({ sel: S.hero, price: PRICE, what: 'your team kit', rest: 'your badge, matchup banners and page backdrop', more: PAID_REDOS, noun: 'hero' }) : KR.retryHTML({ kind: 'hero', open: S.fb === 'hero', text: S.fbText, left: S.heroRedo })) + KR.exportLink());
-    if (st === UNL) return '<h3>' + (S.refine ? 'Unlock and keep refining' : 'Unlock your team kit') + '</h3><p class="wz-sub">One-time ' + PRICE + ' for ' + esc(S.name) + '. ' + (S.refine ? 'You get ' + PAID_REDOS + ' more hero rounds right away, then your badge and the rest of the kit, all built to match.' : 'Next we build your badge, matchup banners and page backdrop to match this hero, then everything renders in full resolution.') + '</p>' +
+      (S.busy ? '' : (!S.paidNow && S.heroRedo < 1 && S.fb !== 'hero' ? KR.gateHTML({ sel: S.hero, price: PRICE, what: 'your team kit', rest: 'your badge, matchup banners and page backdrop', more: PAID_REDOS, noun: 'hero' }) : KR.retryHTML({ kind: 'hero', open: S.fb === 'hero', text: S.fbText, left: S.heroRedo })) + KR.exportLink(S.paidNow));
+    if (st === UNL) return '<h3>' + (S.diy ? 'Unlock and finish it yourself' : S.refine ? 'Unlock and keep refining' : 'Unlock your team kit') + '</h3><p class="wz-sub">' + (S.diy ? 'You get the download right away: your drafts, the brief and every prompt. Upload the finished images in Team Settings when they’re ready.' : S.refine ? 'You get ' + PAID_REDOS + ' more hero rounds right away, then your badge and the rest of the kit, all built to match.' : 'Next we build your badge, matchup banners and page backdrop to match this hero, then everything renders in full resolution.') + '</p>' +
       '<div class="lk-sum"><span class="wz-img v' + ((S.heroes[S.hero] || { v: 0 }).v) + '" style="background-image:url(' + A.hero + ')"></span><div><b>' + esc(S.name) + '</b><span>Hero · badge · two matchup banners · page backdrop</span></div></div>' +
-      '<div class="kr-incl"><b>Included</b><span>' + (S.refine ? PAID_REDOS + ' more hero rounds · ' : '') + 'badge with a redo · matchup banners · page backdrop · full-resolution finals · upload your own any time</span></div>';
+      KR.payHTML({ sel: S.pay || 'me', item: 'Team Kit · ' + S.name, price: PRICE, due: PRICE, scope: 'team', opts: [
+        { id: 'me', title: 'Card on file', sub: 'Visa ending 4242 · Change', amt: PRICE, detail: 'Charged now. The receipt shows in Team Settings → Billing.' },
+        { id: 'ls', title: 'My LeagueSafe balance', sub: '$62.40 available', amt: PRICE, detail: 'Comes out of your personal LeagueSafe balance (winnings and refunds), not your league’s pot. $57.41 left after this.' }
+      ] }) +
+      '<div class="kr-incl"><b>Included</b><span>' + (S.refine ? PAID_REDOS + ' more hero rounds · ' : '') + (S.diy ? 'drafts, brief and prompts download · upload your own · ' : '') + 'badge with a redo · matchup banners · page backdrop · full-resolution finals · upload your own any time</span></div>';
     if (st === BDG) return '<h3>Choose your badge</h3><p class="wz-sub">Drawn from your hero. It shows next to your team everywhere: standings, scores, news.</p>' +
       KR.draftNote() + (S.busy ? spinner('Drawing your badge from your hero') : '') +
       KR.optionsHTML(S.badges, S.badge, 'badge', function (o) { return '<span class="wz-img bd v' + o.v + '" style="background-image:url(' + A.badge + ')"></span><span class="wz-small"><i style="background-image:url(' + A.badge + ')"></i>How it looks at 24 px</span>'; }, 'b1') +
-      (S.busy ? '' : KR.retryHTML({ kind: 'badge', open: S.fb === 'badge', text: S.fbText, left: S.badgeRedo }) + KR.exportLink());
+      (S.busy ? '' : KR.retryHTML({ kind: 'badge', open: S.fb === 'badge', text: S.fbText, left: S.badgeRedo }) + KR.exportLink(S.paidNow));
     if (st === FIN) return '<h3>Your kit</h3><p class="wz-sub">How it looks around Fanball. Redo any piece you don’t love.</p>' +
       (S.busy ? spinner('Building matchup banners and your page backdrop…') :
       '<div class="wz-kit">' +
@@ -131,7 +135,7 @@
   function render() {
     var st = S.step, last = st === STEPS.length - 1;
     var canNext = !S.busy && (st !== HERO || S.hero != null) && (st !== BDG || S.badge != null) && (st !== 0 || (S.name.trim() && S.initials.trim().length >= 2));
-    var cta = last ? 'Use This Kit' : st === 5 ? 'Create My Hero' : st === UNL ? 'Pay ' + PRICE + ' & ' + (S.refine ? 'Keep Refining' : 'Continue') : st === HERO && !S.paidNow ? 'Unlock & Continue' : 'Next';
+    var cta = last ? 'Use This Kit' : st === 5 ? 'Create My Hero' : st === UNL ? 'Pay ' + PRICE + ' & ' + (S.diy ? 'Download' : S.refine ? 'Keep Refining' : 'Continue') : st === HERO && !S.paidNow ? 'Unlock & Continue' : 'Next';
     el.innerHTML = '<div class="wz-card" role="dialog" aria-modal="true" aria-label="Customize your team">' +
       '<div class="wz-top"><div><small>Premium · Customize your team</small><b>' + esc(STEPS[st]) + '</b></div><button type="button" class="wz-x" data-a="close" aria-label="Close">✕</button></div>' +
       '<div class="wz-steps">' + STEPS.map(function (n, i) { return '<span class="' + (i < st ? 'done' : i === st ? 'on' : '') + '">' + (i + 1) + '</span>'; }).join('') + '</div>' +
@@ -151,7 +155,7 @@
   }
   function open() {
     if (!el) { el = document.createElement('div'); el.className = 'wz nvx'; document.body.appendChild(el); wire(); }
-    S.step = 0; S.heroes = []; S.badges = []; S.hero = null; S.badge = null; S.heroRedo = FREE_REDOS; S.badgeRedo = 1; S.fb = null; S.fbText = ''; S.paidNow = false; S.refine = false; el.hidden = false; render(); document.body.style.overflow = 'hidden';
+    S.step = 0; S.heroes = []; S.badges = []; S.hero = null; S.badge = null; S.heroRedo = FREE_REDOS; S.badgeRedo = 1; S.fb = null; S.fbText = ''; S.paidNow = false; S.refine = false; S.diy = false; S.pay = 'me'; el.hidden = false; render(); document.body.style.overflow = 'hidden';
   }
   function close() { el.hidden = true; document.body.style.overflow = ''; }
   function wire() {
@@ -173,8 +177,10 @@
       if (d.a === 'close') return close();
       if (d.a === 'back') return go(-1);
       if (d.a === 'next') { if (!t.classList.contains('off')) { if (S.step === HERO) S.refine = false; go(1); } return; }
-      if (d.a === 'unlock' || d.a === 'unlock-refine') { if (t.classList.contains('off')) return; S.refine = d.a === 'unlock-refine'; S.step = UNL; S.fb = null; render(); return; }
-      if (d.a === 'pay') { S.paidNow = true; S.heroRedo += PAID_REDOS; flash('Team kit unlocked for ' + PRICE + ' (mock)');
+      if (d.pay) { S.pay = d.pay; return render(); }
+      if (d.a === 'unlock' || d.a === 'unlock-refine' || d.a === 'unlock-diy') { if (t.classList.contains('off')) return; S.refine = d.a === 'unlock-refine'; S.diy = d.a === 'unlock-diy'; S.step = UNL; S.fb = null; render(); return; }
+      if (d.a === 'pay') { S.paidNow = true; S.heroRedo += PAID_REDOS; flash('Team kit unlocked. ' + PRICE + (S.pay === 'ls' ? ' paid from your LeagueSafe balance' : ' charged to Visa ending 4242') + ' (mock)');
+        if (S.diy) { S.diy = false; KR.download('gridiron-syndicate-kit.md', packText()); S.step = HERO; render(); return; }
         if (S.refine) { S.refine = false; S.step = HERO; S.fb = 'hero'; S.fbText = ''; render(); el.querySelector('.wz-body').scrollTop = 9999; var tq = el.querySelector('[data-fb]'); if (tq) tq.focus(); } else { S.step = UNL; go(1); }
         return; }
       if (d.a === 'done') { close(); flash('Kit applied to The Gridiron Syndicate (mock)'); return; }

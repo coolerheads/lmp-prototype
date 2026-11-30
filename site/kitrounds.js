@@ -39,7 +39,8 @@
       '<button type="button" class="wz-btn" data-a="export">Continue in Your Own AI</button>' +
       '<button type="button" class="wz-btn ghost" data-a="to-brief">Change the Brief</button></div></div>';
   }
-  function exportLink() {
+  function exportLink(paid) {
+    if (!paid) return '';
     return '<div class="kr-exp">Want to keep tweaking on your own? <button type="button" class="wz-link" data-a="export">Download your progress and prompts</button> to use with your own AI, then upload what you make.</div>';
   }
   function draftNote() { return '<div class="kr-draft">Draft previews. Your final kit renders in full resolution when you apply it.</div>'; }
@@ -64,7 +65,19 @@
     var n = o.sel != null ? 'Option ' + (o.sel + 1) : null;
     return '<div class="kr-gate"><b>That’s your two free rounds.</b>' +
       '<div class="kr-gopt"><div><b>Got a winner?</b><span>' + (n ? n + ' is selected. ' : 'Pick your favorite above, then ') + 'Unlock ' + esc(o.what) + ' for ' + esc(o.price) + ' and we’ll build ' + esc(o.rest) + ' to match.</span></div><button type="button" class="wz-btn lk-paybtn' + (n ? '' : ' off') + '" data-a="unlock">Unlock & Continue</button></div>' +
-      '<div class="kr-gopt"><div><b>Getting close, not quite there?</b><span>Unlock now and get ' + o.more + ' more rounds on the ' + esc(o.noun) + ', free. Tell us what to change each time.</span></div><button type="button" class="wz-btn ghost" data-a="unlock-refine">Unlock & Keep Refining</button></div></div>';
+      '<div class="kr-gopt"><div><b>Getting close, not quite there?</b><span>Unlock now and get ' + o.more + ' more rounds on the ' + esc(o.noun) + ', free. Tell us what to change each time.</span></div><button type="button" class="wz-btn ghost" data-a="unlock-refine">Unlock & Keep Refining</button></div>' +
+      '<div class="kr-gopt"><div><b>Rather finish it yourself?</b><span>Unlock and download your drafts, brief and ready-to-paste prompts for ChatGPT, Gemini or any image tool. Upload the finished art when it’s right.</span></div><button type="button" class="wz-btn ghost" data-a="unlock-diy">Unlock & Download</button></div></div>';
   }
-  window.KR = { gateHTML: gateHTML, exportLink: exportLink, draftNote: draftNote, download: download, exportHTML: exportHTML, refsHTML: refsHTML, addRefs: addRefs, esc: esc, addRound: addRound, optionsHTML: optionsHTML, retryHTML: retryHTML };
+  // payment: choose a method, see exactly what happens with it
+  function payHTML(o) {
+    return '<div class="wz-lab">Pay with</div><div class="kr-pay">' + o.opts.map(function (m) {
+      var on = m.id === o.sel;
+      return '<button type="button" class="kr-pm' + (on ? ' on' : '') + '" data-pay="' + m.id + '"><i class="kr-radio"></i><span class="kr-pmt"><b>' + esc(m.title) + '</b><span>' + esc(m.sub) + '</span></span><span class="kr-pma">' + esc(m.amt) + '</span></button>' +
+        (on && m.detail ? '<div class="kr-pmd">' + m.detail + '</div>' : '');
+    }).join('') + '</div>' +
+      '<div class="kr-tot"><span>' + esc(o.item) + '</span><b>' + esc(o.price) + '</b><span>Due today' + (o.dueNote ? ' <em>' + esc(o.dueNote) + '</em>' : '') + '</span><b>' + esc(o.due) + '</b></div>' +
+      '<div class="kr-fine2">One-time purchase for this ' + esc(o.scope) + '. No subscription. Prototype: nothing is charged.</div>';
+  }
+  function paidBanner(t) { return '<div class="kr-paid">✓ ' + esc(t) + '</div>'; }
+  window.KR = { payHTML: payHTML, paidBanner: paidBanner, gateHTML: gateHTML, exportLink: exportLink, draftNote: draftNote, download: download, exportHTML: exportHTML, refsHTML: refsHTML, addRefs: addRefs, esc: esc, addRound: addRound, optionsHTML: optionsHTML, retryHTML: retryHTML };
 })();
