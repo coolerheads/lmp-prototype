@@ -565,3 +565,34 @@ body.rs .hmok { font-size: 13px; color: var(--mut); }
 body.rs .hmdis { border: 0; background: transparent; color: var(--mut); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; padding: 4px 8px; border-radius: 8px; }
 body.rs .hmdis:hover { background: var(--sub); color: var(--tx); }
 body.rs .hmall { font-size: 13px; font-weight: 600; margin-left: 6px; }
+/* ---------- League settings entry points: header gear, hero button, League Look panel ---------- */
+body.rs .rs-gear { width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: inherit; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+body.rs .rs-gear:hover { background: rgba(127,127,127,.12); }
+.lk-menu { position: fixed; z-index: 9000; width: 300px; padding: 6px; border-radius: 14px; background: #fff; color: #12151B; box-shadow: 0 18px 44px -12px rgba(16,24,40,.35), 0 0 0 1px rgba(16,24,40,.08); font-family: 'Saira', sans-serif; }
+body.th-dark .lk-menu { background: #1A1E26; color: #EEF1F6; box-shadow: 0 18px 44px -12px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); }
+.lk-mh { padding: 8px 10px 6px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .5; }
+.lk-mi { display: flex; flex-direction: column; gap: 1px; padding: 9px 10px; border-radius: 10px; color: inherit; text-decoration: none; }
+.lk-mi:hover { background: rgba(127,127,127,.1); }
+.lk-mi b { font-size: 14.5px; display: flex; align-items: center; gap: 6px; }
+.lk-mi b em { font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #A35A06; background: rgba(201,162,74,.18); padding: 1px 6px; border-radius: 5px; }
+.lk-mi span { font-size: 12.5px; opacity: .6; }
+body.rs .rs-lkbtn { position: absolute; top: 14px; right: 14px; z-index: 2; height: 34px; padding: 0 12px 0 10px; border: 0; border-radius: 9px; background: rgba(8,6,4,.55); color: #fff; font: 600 13px 'Saira', sans-serif; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; backdrop-filter: blur(6px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+body.rs .rs-lkbtn:hover { background: rgba(8,6,4,.75); }
+body.rs .rs-lkbtn.up { background: rgba(236,185,88,.16); color: #F3CD7E; box-shadow: inset 0 0 0 1px rgba(236,185,88,.45); }
+.lk .wz-card { width: min(820px, 100%); }
+.lk-up { display: flex; align-items: center; gap: 18px; padding: 14px 16px; margin-bottom: 16px; border-radius: 12px; background: rgba(201,162,74,.14); }
+.lk-up > div { flex: 1; display: flex; flex-direction: column; gap: 3px; } .lk-up b { font-size: 15.5px; } .lk-up span { font-size: 13.5px; opacity: .8; line-height: 1.45; }
+.lk-up .wz-btn { background: #C9A24A; color: #1a1206; white-space: nowrap; }
+.lk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.lk-p { display: flex; flex-direction: column; gap: 10px; padding: 10px; border-radius: 14px; border: 1px solid rgba(127,127,127,.25); }
+.lk-pi { position: relative; display: flex; gap: 8px; height: 120px; }
+.lk-img { flex: 1; border-radius: 10px; background-color: #0b0b0b; background-size: cover; background-position: center; }
+.lk-img.sq { flex: 0 0 120px; background-size: contain; background-repeat: no-repeat; background-color: rgba(127,127,127,.1); }
+.lk-img.ban { background-size: auto 100%; background-position: right center; background-repeat: no-repeat; }
+.lk-p.off .lk-img { filter: grayscale(1) brightness(.75); opacity: .55; }
+.lk-lock { position: absolute; top: 8px; left: 8px; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #1a1206; background: #ECB958; padding: 2px 8px; border-radius: 6px; }
+.lk-pt { display: flex; flex-direction: column; gap: 2px; } .lk-pt b { font-size: 15px; } .lk-pt span { font-size: 12.5px; opacity: .65; line-height: 1.4; }
+.lk-pa { display: flex; align-items: center; justify-content: space-between; } .lk-on { font-size: 12.5px; font-weight: 700; color: #13834A; }
+.lk-pa .wz-btn { height: 34px; padding: 0 14px; font-size: 13px; }
+.lk-more { margin-top: 16px; font-size: 13.5px; opacity: .8; } .lk-more a { color: #2F5BFF; font-weight: 600; }
+@media (max-width: 720px) { .lk-grid { grid-template-columns: 1fr; } .lk-up { flex-direction: column; align-items: flex-start; } }

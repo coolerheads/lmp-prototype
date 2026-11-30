@@ -190,6 +190,7 @@
     }
     if (NAV) NAV.decorate((G.nav || 'compact') !== 'classic');
     frameClasses();
+    if (window.LMPLK) window.LMPLK.decorate(root, { who: (PAGE.whoKey && comp.state[PAGE.whoKey]) || G.who || 'commish', tier: tierNow() });
     flexLetters();
     titleCase();
   }
