@@ -184,5 +184,7 @@
     return H;
   }
   function trend(h) { var s = h.s, ch = (s[6] - s[3]) / s[3]; return ch > .03 ? ['up', 'Rising', '+' + (ch * 100).toFixed(1) + '% over 3 weeks'] : ch < -.03 ? ['dn', 'Falling', (ch * 100).toFixed(1) + '% over 3 weeks'] : ['fl', 'Steady', (ch >= 0 ? '+' : '') + (ch * 100).toFixed(1) + '% over 3 weeks']; }
-  window.LMPDV = { trend: trend, compute: compute, history: history, keys: KEYS, names: NAMES, growth: growth };
+  // a team's roster for other pages: [pos, name, nfl], QB-RB-WR-TE, best first
+  function roster(k) { var O = { QB: 0, RB: 1, WR: 2, TE: 3 }; return R[k].slice().sort(function (a, b) { return (O[a[0]] - O[b[0]]) || (b[4] - a[4]); }).map(function (r) { return [r[0], r[1], r[2]]; }); }
+  window.LMPDV = { trend: trend, roster: roster, rec: REC, moved: MOVED, compute: compute, history: history, keys: KEYS, names: NAMES, growth: growth };
 })();

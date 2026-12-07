@@ -841,25 +841,27 @@ var pcP = isLt ? { QB: '#E0446A', RB: '#0FA37E', WR: '#2B80D9', TE: '#E07A16', K
 : { QB: '#FF7A93', RB: '#3EE0B4', WR: '#62B0FF', TE: '#FFAE5C', K: '#E8D867', DST: '#A3ADC2' };
 var fmt = st.fmt || 'dynasty', dyn = fmt === 'dynasty', rev = st.rev || 'none';
 var tt = st.tt || 'block', withK = st.with || null;
-var ROST = {
-syndicate: [['QB', 'Jalen Hurts', 'PHI'], ['RB', 'Bijan Robinson', 'ATL'], ['RB', 'Jonathan Taylor', 'IND'], ['WR', 'CeeDee Lamb', 'DAL'], ['WR', 'Tyreek Hill', 'MIA'], ['WR', 'DK Metcalf', 'SEA'], ['TE', 'Travis Kelce', 'KC'], ['RB', 'Jahmyr Gibbs', 'DET'], ['QB', 'C.J. Stroud', 'HOU'], ['K', 'Justin Tucker', 'BAL'], ['DST', 'Ravens D/ST', 'BAL'], ['RB', 'Saquon Barkley', 'PHI'], ['QB', 'Dak Prescott', 'DAL'], ['RB', 'James Cook', 'BUF'], ['TE', 'Sam LaPorta', 'DET'], ['WR', 'Rashod Bateman', 'BAL'], ['WR', "Ja'Marr Chase", 'CIN'], ['RB', 'Chase Brown', 'CIN']],
-kelce: [['QB', 'Josh Allen', 'BUF'], ['RB', 'Christian McCaffrey', 'SF'], ['RB', 'Josh Jacobs', 'GB'], ['WR', 'Garrett Wilson', 'NYJ'], ['WR', 'Nico Collins', 'HOU'], ['WR', 'DeVonta Smith', 'PHI'], ['TE', 'George Kittle', 'SF'], ['RB', 'Rachaad White', 'TB'], ['QB', 'Jordan Love', 'GB'], ['K', 'Harrison Butker', 'KC'], ['DST', '49ers D/ST', 'SF']],
-airplane: [['QB', 'Patrick Mahomes', 'KC'], ['RB', 'Breece Hall', 'NYJ'], ['RB', "D'Andre Swift", 'CHI'], ['WR', 'Justin Jefferson', 'MIN'], ['WR', 'Jaylen Waddle', 'MIA'], ['WR', 'Zay Flowers', 'BAL'], ['TE', 'Trey McBride', 'ARI'], ['WR', 'Jordan Addison', 'MIN'], ['QB', 'Kyler Murray', 'ARI'], ['K', 'Jake Bates', 'DET']],
-jj: [['QB', 'Lamar Jackson', 'BAL'], ['RB', 'Alvin Kamara', 'NO'], ['RB', 'James Conner', 'ARI'], ['WR', 'Mike Evans', 'TB'], ['WR', 'Chris Olave', 'NO'], ['WR', 'DJ Moore', 'CHI'], ['TE', 'Mark Andrews', 'BAL'], ['RB', 'Tony Pollard', 'TEN'], ['QB', 'Baker Mayfield', 'TB'], ['K', 'Brandon Aubrey', 'DAL']],
-mustards: [['QB', 'Joe Burrow', 'CIN'], ['RB', 'Chuba Hubbard', 'CAR'], ['RB', 'Aaron Jones', 'MIN'], ['WR', 'Amon-Ra St. Brown', 'DET'], ['WR', 'Tee Higgins', 'CIN'], ['WR', 'Courtland Sutton', 'DEN'], ['TE', 'Jonnu Smith', 'PIT'], ['RB', 'Javonte Williams', 'DAL'], ['QB', 'Bo Nix', 'DEN'], ['K', "Ka'imi Fairbairn", 'HOU']],
-hurts: [['QB', 'Tua Tagovailoa', 'MIA'], ['RB', 'Travis Etienne', 'JAX'], ['RB', "De'Von Achane", 'MIA'], ['WR', 'Amari Cooper', 'BUF'], ['WR', 'Stefon Diggs', 'NE'], ['WR', 'Adam Thielen', 'CAR'], ['TE', 'Dalton Kincaid', 'BUF'], ['RB', 'Khalil Herbert', 'CHI'], ['QB', 'Baker Mayfield', 'TB'], ['K', 'Younghoe Koo', 'ATL'], ['DST', 'Steelers D/ST', 'PIT'], ['QB', 'Bryce Young', 'CAR'], ['RB', 'Zach Charbonnet', 'SEA'], ['RB', 'Tyjae Spears', 'TEN'], ['TE', 'Mark Andrews', 'BAL'], ['WR', 'Jerry Jeudy', 'CLE'], ['WR', 'Jakobi Meyers', 'LV'], ['WR', 'Rome Odunze', 'CHI']],
-lamb: [['QB', 'Jayden Daniels', 'WAS'], ['RB', 'Bucky Irving', 'TB'], ['RB', 'Omarion Hampton', 'LAC'], ['WR', 'Malik Nabers', 'NYG'], ['WR', 'Brian Thomas Jr.', 'JAX'], ['WR', 'Ladd McConkey', 'LAC'], ['TE', 'Tucker Kraft', 'GB'], ['RB', 'Rhamondre Stevenson', 'NE'], ['QB', 'Caleb Williams', 'CHI'], ['K', 'Tyler Bass', 'BUF'], ['WR', 'Jauan Jennings', 'SF']],
-henrys: [['QB', 'Justin Herbert', 'LAC'], ['RB', 'Ashton Jeanty', 'LV'], ['RB', 'Kareem Hunt', 'KC'], ['WR', 'Rome Odunze', 'CHI'], ['WR', 'Xavier Worthy', 'KC'], ['WR', 'Jameson Williams', 'DET'], ['TE', 'Evan Engram', 'DEN'], ['RB', 'Jaylen Warren', 'PIT'], ['QB', 'Geno Smith', 'LV'], ['K', 'Chris Boswell', 'PIT'], ['RB', 'Bhayshul Tuten', 'JAX']],
-chubb: [['QB', 'Trevor Lawrence', 'JAX'], ['RB', 'Kyren Williams', 'LAR'], ['RB', 'Joe Mixon', 'HOU'], ['WR', 'Jaxon Smith-Njigba', 'SEA'], ['WR', 'Jerry Jeudy', 'CLE'], ['WR', 'Calvin Ridley', 'TEN'], ['TE', 'David Njoku', 'CLE'], ['RB', 'Nick Chubb', 'HOU'], ['QB', 'Tua Tagovailoa', 'MIA'], ['K', 'Wil Lutz', 'DEN'], ['QB', 'Joe Flacco', 'CIN']],
-purdy: [['QB', 'Brock Purdy', 'SF'], ['RB', 'David Montgomery', 'DET'], ['RB', 'Travis Etienne', 'JAX'], ['WR', 'Drake London', 'ATL'], ['WR', 'Marvin Harrison Jr.', 'ARI'], ['WR', 'Joshua Palmer', 'BUF'], ['TE', 'Brock Bowers', 'LV'], ['WR', 'Romeo Doubs', 'GB'], ['QB', 'Justin Fields', 'NYJ'], ['K', 'Jason Myers', 'SEA'], ['WR', 'Jayden Reed', 'GB']],
-puka: [['QB', 'Sam Darnold', 'SEA'], ['RB', 'Kenneth Walker III', 'SEA'], ['RB', 'Najee Harris', 'LAC'], ['WR', 'Puka Nacua', 'LAR'], ['WR', 'Keenan Allen', 'LAC'], ['WR', 'Jakobi Meyers', 'LV'], ['TE', 'T.J. Hockenson', 'MIN'], ['RB', 'Tyrone Tracy Jr.', 'NYG'], ['QB', 'Aaron Rodgers', 'PIT'], ['K', 'Younghoe Koo', 'ATL']],
-goff: [['QB', 'Michael Penix Jr.', 'ATL'], ['RB', 'TreVeyon Henderson', 'NE'], ['RB', 'Will Shipley', 'PHI'], ['WR', 'Tetairoa McMillan', 'CAR'], ['WR', 'Emeka Egbuka', 'TB'], ['WR', 'Travis Hunter', 'JAX'], ['TE', 'Colston Loveland', 'CHI'], ['RB', 'RJ Harvey', 'DEN'], ['QB', 'J.J. McCarthy', 'MIN'], ['K', 'Brandon McManus', 'GB']]
+// rosters come from the Dynasty Values engine (one source for every page); kickers and defenses are added here
+var KDST = {
+syndicate: [['K', 'Justin Tucker', 'BAL'], ['DST', 'Ravens D/ST', 'BAL']],
+kelce: [['K', 'Harrison Butker', 'KC'], ['DST', '49ers D/ST', 'SF']],
+airplane: [['K', 'Jake Bates', 'DET']],
+jj: [['K', 'Brandon Aubrey', 'DAL']],
+mustards: [['K', "Ka'imi Fairbairn", 'HOU']],
+hurts: [['K', 'Younghoe Koo', 'ATL'], ['DST', 'Steelers D/ST', 'PIT']],
+lamb: [['K', 'Tyler Bass', 'BUF']],
+henrys: [['K', 'Chris Boswell', 'PIT']],
+chubb: [['K', 'Wil Lutz', 'DEN']],
+purdy: [['K', 'Jason Myers', 'SEA']],
+puka: [['K', 'Cameron Dicker', 'LAC']],
+goff: [['K', 'Brandon McManus', 'GB']]
 };
+var ROST = {}; Object.keys(KDST).forEach(function (k) { ROST[k] = window.LMPDV.roster(k).concat(KDST[k]); });
 var KEYS = ['syndicate', 'kelce', 'airplane', 'jj', 'mustards', 'hurts', 'lamb', 'henrys', 'chubb', 'purdy', 'puka', 'goff'];
-var REC = { syndicate: '5-1', kelce: '4-2', airplane: '3-3', jj: '2-4', mustards: '3-3', hurts: '2-4', lamb: '5-1', henrys: '4-2', chubb: '3-3', purdy: '1-5', puka: '2-4', goff: '2-4' };
+var REC = window.LMPDV.rec;
 var FAAB = { syndicate: 62, kelce: 40, airplane: 71, jj: 55, mustards: 88, hurts: 23, lamb: 47, henrys: 30, chubb: 66, purdy: 51, puka: 79, goff: 12 };
 // picks: id = 'YYYY Rn origKey'; MOVED maps id -> current owner
-var MOVED = { '2027 R2 hurts': 'syndicate', '2028 R3 syndicate': 'kelce', '2027 R1 goff': 'lamb', '2028 R2 lamb': 'airplane', '2027 R3 kelce': 'henrys' };
+var MOVED = window.LMPDV.moved;
 function picksOf(k) {
 var out = [];
 KEYS.forEach(function (o) { [2027, 2028].forEach(function (y) { for (var r = 1; r <= 4; r++) { var id = y + ' R' + r + ' ' + o, own = MOVED[id] || o; if (own === k) out.push(id); } }); });
@@ -874,15 +876,15 @@ var BLOCK = {
 syndicate: [myBlock, 'WR depth or a 2027 1st'],
 kelce: [['Jordan Love', 'Rachaad White'], 'An RB1'],
 airplane: [['Kyler Murray', '2028 R2 lamb'], 'Running back help'],
-jj: [['Tony Pollard', 'Mark Andrews'], 'TE upgrade'],
-mustards: [['Javonte Williams', 'Bo Nix'], ''],
+jj: [['Tony Pollard', 'Kyle Pitts'], 'TE upgrade'],
+mustards: [['Mike Gesicki'], 'Win-now help: a TE or a WR3'],
 hurts: [['Mark Andrews', 'Stefon Diggs', '2027 R1 hurts'], 'A young RB, 2027 picks'],
-lamb: [['Caleb Williams', '2027 R1 goff'], 'Proven WR2'],
+lamb: [['Caleb Williams', 'Rhamondre Stevenson'], 'Proven WR2'],
 henrys: [['Geno Smith', 'Xavier Worthy'], ''],
-chubb: [['Joe Mixon'], 'Anything at TE'],
-purdy: [['Justin Fields', 'Travis Etienne', '2027 R2 purdy'], 'Win-now pieces'],
+chubb: [['Nick Chubb'], 'Anything at TE'],
+purdy: [['Justin Fields', 'Romeo Doubs', '2027 R2 purdy'], 'Young players and picks'],
 puka: [['Aaron Rodgers'], ''],
-goff: [[], '']
+goff: [['Javonte Williams'], 'Picks and players under 25']
 };
 var blkP = st.blkpos || 'ALL', editing = !!st.editBlk;
 var pro = st.pro !== 'off', myLook = st.myLook == null ? 'WR depth or a 2027 1st' : st.myLook;
