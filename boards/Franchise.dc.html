@@ -820,7 +820,7 @@ button{font-family:inherit;cursor:pointer}
 <div><small>{{hv.sub}}</small><div class="nm d">{{hv.name}}</div></div>
 <span class="sp"></span>
 <sc-if value="{{me}}"><button class="btn rs-customize" type="button">Customize team</button><button class="btn" type="button" onClick="{{openSet}}">Team settings</button></sc-if>
-<sc-if value="{{other}}"><a class="btn" href="/trades">Propose a Trade</a><button class="btn" type="button" onClick="{{msg}}">Message</button></sc-if>
+<sc-if value="{{other}}"><a class="btn" href="{{tb.href}}">Propose a Trade</a><button class="btn" type="button" onClick="{{msg}}">Message</button></sc-if>
 <div class="kpis"><sc-for list="{{hv.kpis}}" as="k" hint-placeholder-count="4"><span><b class="d">{{k.v}}</b>{{k.l}}</span></sc-for></div>
 </div>
 <sc-if value="{{showEditorMe}}" hint-placeholder-val="{{ true }}"><div class="bed" aria-label="Team badge"><span class="lab"><b>Team badge</b><small>Free for every team: pick a color and up to 4 characters</small></span><span class="{{rs.monoA.cls}}" style="background: {{rs.monoA.bg}}" aria-hidden="true">{{rs.monoA.t}}</span><label for="bdg">Text <input id="bdg" type="text" maxlength="4" value="{{rs.abbr}}" onInput="{{rs.setAbbr}}"></label><div class="sw" role="group" aria-label="Badge color"><sc-for list="{{rs.swatches}}" as="w" hint-placeholder-count="12"><button type="button" class="{{w.cls}}" style="background: {{w.c}}" aria-label="{{w.aria}}" onClick="{{w.pick}}"></button></sc-for></div></div></sc-if>
@@ -1006,7 +1006,19 @@ button{font-family:inherit;cursor:pointer}
 </section>
 <!-- SIDE: available players -->
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<sc-if value="{{other}}"><section class="card h2h"><h2 class="h2">You vs {{hv.abbr}}</h2><div class="h2hs"><div><b>{{h2h.rec}}</b><span>Your all-time record</span></div><div><b>{{h2h.last}}</b><span>{{h2h.lastLbl}}</span></div><div><b>{{h2h.next}}</b><span>Next meeting</span></div></div><div class="h2hn">{{h2h.note}}</div><a class="h2ha" href="/trades">See their trade block →</a></section></sc-if>
+<sc-if value="{{other}}"><section class="card h2h"><h2 class="h2">You vs {{hv.abbr}}</h2><div class="h2hs"><div><b>{{h2h.rec}}</b><span>Your all-time record</span></div><div><b>{{h2h.last}}</b><span>{{h2h.lastLbl}}</span></div><div><b>{{h2h.next}}</b><span>Next meeting</span></div></div><div class="h2hn">{{h2h.note}}</div></section>
+<section class="card tbm"><div class="tbmh"><h2 class="h2">Trade Block</h2><span class="{{tb.modeCls}}">{{tb.mode}}</span></div>
+<div class="tbmw">{{tb.modeNote}}</div>
+<div class="tbml">On the block</div>
+<sc-if value="{{tb.hasBlock}}"><div class="tbmb"><sc-for list="{{tb.block}}" as="p" hint-placeholder-count="3"><div class="tbmp"><span class="{{p.cls}}">{{p.pos}}</span><span class="tbmn"><b>{{p.name}}</b><small>{{p.sub}}</small></span></div></sc-for></div></sc-if>
+<sc-if value="{{tb.noBlock}}"><div class="tbme">Nothing on their block. Everyone is available for the right offer.</div></sc-if>
+<div class="tbml">Looking for</div><div class="tbmlf">{{tb.look}}</div>
+<div class="tbml">Roster by position <em>league rank, 1–12</em></div>
+<div class="tbmg"><sc-for list="{{tb.groups}}" as="g" hint-placeholder-count="4"><div class="{{g.cls}}"><span class="{{g.pc}}">{{g.pos}}</span><span class="tbmbar"><i style="width: {{g.w}}"></i></span><b>{{g.rk}}</b></div></sc-for></div>
+<ul class="tbmn2"><sc-for list="{{tb.notes}}" as="n" hint-placeholder-count="2"><li>{{n}}</li></sc-for></ul>
+<div class="tbmfit"><b>Fit with your roster</b><span>{{tb.fit}}</span></div>
+<a class="btnp tbmgo" href="{{tb.href}}">Propose a Trade</a>
+</section></sc-if>
 <sc-if value="{{me}}"><section class="card" style="padding: 18px 18px 10px">
 <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px">
 <h2 class="h2">Free Agents</h2>
@@ -1345,7 +1357,12 @@ var TV_T = {
 };
 // slot, name, team, pos, opp, kick, state (f final / l live / p pending), opp rank, rank class, proj, avg
 var TV = {
-  hurts: { since: 2021, kpis: [['2-4', '5th · Barbarians'], ['630.5', 'Points for · 12th'], ['L2', 'Streak'], ['3-1', 'You lead the series']],
+  hurts: { since: 2021,
+    tb: { look: 'A young RB and 2027 picks', mode: ['Seller', 'sell', '2-4 and 2 games back of the playoff line with the 12th-most points. Likely to sell veterans for picks.'],
+      block: [['TE', 'Mark Andrews', 'BAL', 'Bench · 9.9 avg'], ['WR', 'Stefon Diggs', 'NE', 'Starter · 12.1 avg'], ['PICK', '2027 1st', '', 'Their own']],
+      groups: [['QB', 9, 'mid'], ['RB', 11, 'weak'], ['WR', 7, 'mid'], ['TE', 4, 'strong']],
+      notes: ['Thin at RB: Achane and Etienne are their only startable backs.', 'WRs are 14% under projection over the last three weeks.'],
+      fit: 'James Cook (on your block) fills their RB hole. Ask for Andrews plus their 2027 1st.' }, kpis: [['2-4', '5th · Barbarians'], ['630.5', 'Points for · 12th'], ['L2', 'Streak'], ['3-1', 'You lead the series']],
     h2h: ['3-1', 'W 139.6–93.5', 'You, this week (live)', 'Week 14', 'You’ve won the last three, including this week (still live). Their only win came in 2024 Week 9.'],
     lt: [['QB', 'Tua Tagovailoa', 'MIA', 'QB', 'at IND', 'Final', 'f', '14th vs QB', 'mid', '17.2', '16.0'],
       ['RB', 'Travis Etienne', 'JAX', 'RB', 'vs TEN', 'Final', 'f', '11th vs RB', 'mid', '13.5', '12.9'],
@@ -1372,7 +1389,12 @@ var TV = {
       ['ad', 'Week 5', 'Sat 9:40 AM', [['+', 'Younghoe Koo', 'K', 'ATL'], ['-', 'Cairo Santos', 'K', 'CHI']], 'Free agent · no waiver period', 'Completed'],
       ['ir', 'Week 4', 'Sun 11:02 AM', [['>', 'Kendre Miller', 'RB', 'NO']], 'Moved to IR (out, hamstring)', 'Completed'],
       ['faab', 'Week 2', 'Wed 3:00 AM', [['+', 'Bryce Young', 'QB', 'CAR'], ['-', 'Mac Jones', 'QB', 'SF']], 'Won for $4 · 1 other bid', 'Won']] },
-  kelce: { since: 2019, kpis: [['4-2', '3rd · Barbarians'], ['762.8', 'Points for · 4th'], ['W2', 'Streak'], ['4-3', 'You lead the series']],
+  kelce: { since: 2019,
+    tb: { look: 'An RB1', mode: ['Buyer', 'buy', '4-2 and in playoff position with the 4th-most points. Built to win now and adding for a title run.'],
+      block: [['QB', 'Jordan Love', 'GB', 'SFLEX starter · 16.5 avg'], ['RB', 'Rachaad White', 'TB', 'FLEX starter · 10.9 avg']],
+      groups: [['QB', 2, 'strong'], ['RB', 8, 'mid'], ['WR', 5, 'strong'], ['TE', 3, 'strong']],
+      notes: ['Deep at QB with Allen, Love and Levis: they can spare one.', 'RB2 is the weak spot: Jacobs is 18% under projection.'],
+      fit: 'Bijan Robinson or James Cook gets their attention. Jordan Love would be a strong SFLEX for you.' }, kpis: [['4-2', '3rd · Barbarians'], ['762.8', 'Points for · 4th'], ['W2', 'Streak'], ['4-3', 'You lead the series']],
     h2h: ['4-3', 'W 161.2–134.0', 'You, Week 4', 'Playoffs?', 'You beat them in Week 4. They took a Travis Kelce trade from you on Tuesday for Garrett Wilson and Rachaad White.'],
     lt: [['QB', 'Josh Allen', 'BUF', 'QB', 'vs NYJ', 'Final', 'f', '28th vs QB', 'good', '23.4', '24.1'],
       ['RB', 'Christian McCaffrey', 'SF', 'RB', 'vs DAL', 'Final', 'f', '15th vs RB', 'mid', '19.8', '21.2'],
@@ -1398,7 +1420,12 @@ var TV = {
       ['faab', 'Week 6', 'Wed 3:00 AM', [['+', 'Tyler Lockett', 'WR', 'TEN'], ['-', 'Darius Slayton', 'WR', 'NYG']], 'Won for $5 · 2 other bids', 'Won'],
       ['ad', 'Week 4', 'Fri 2:10 PM', [['+', 'Cade Otton', 'TE', 'TB'], ['-', 'Hunter Henry', 'TE', 'NE']], 'Free agent · no waiver period', 'Completed'],
       ['faab', 'Week 2', 'Wed 3:00 AM', [['+', 'Jaylen Wright', 'RB', 'MIA'], ['-', 'Zack Moss', 'RB', 'CIN']], 'Won for $17 · 5 other bids', 'Won']] },
-  airplane: { since: 2019, kpis: [['1-5', '6th · Barbarians'], ['704.4', 'Points for · 8th'], ['L4', 'Streak'], ['5-2', 'You lead the series']],
+  airplane: { since: 2019,
+    tb: { look: 'Running back help', mode: ['Rebuilding', 'rebuild', '1-5 and 3 games back. Their pitch for Lamb and Bijan suggests they’re still trying, but the record says rebuild.'],
+      block: [['QB', 'Kyler Murray', 'ARI', 'SFLEX starter · 18.8 avg'], ['PICK', '2028 2nd', '', 'Via CMC Hammer']],
+      groups: [['QB', 3, 'strong'], ['RB', 12, 'weak'], ['WR', 2, 'strong'], ['TE', 6, 'mid']],
+      notes: ['Last in RB points: Hall and Swift are both under 11 a week.', 'Loaded at WR: Jefferson, Waddle, Flowers and Addison.'],
+      fit: 'They want RBs and have WRs to spare. Saquon Barkley for Jaylen Waddle is a starting point.' }, kpis: [['1-5', '6th · Barbarians'], ['704.4', 'Points for · 8th'], ['L4', 'Streak'], ['5-2', 'You lead the series']],
     h2h: ['5-2', 'W 143.7–139.9', 'You, Week 5', 'Week 12', 'You won by 3.8 in Week 5. They sent you an offer this morning: Justin Jefferson for CeeDee Lamb and Bijan Robinson.'],
     lt: [['QB', 'Patrick Mahomes', 'KC', 'QB', 'at DEN', 'Q4 1:40', 'l', '6th vs QB', 'bad', '21.2', '20.4'],
       ['RB', 'Breece Hall', 'NYJ', 'RB', 'at BUF', 'Final', 'f', '8th vs RB', 'bad', '15.6', '14.8'],
@@ -1448,7 +1475,7 @@ function teamView(host, v) {
     if (kit) { v.rs.prem = true; v.rs.basic = false; v.rs.bandArt = 'url(/a/t-' + key + '-hero.webp)'; v.rs.bandCls = 'band art'; }
     else { v.rs.prem = false; v.rs.basic = true; v.rs.bandArt = ''; v.rs.bandCls = 'band std edge'; v.rs.monoA = v.hv.mono; }
   }
-  if (me) { v.luTitle = 'Set lineup'; v.luSub = 'Week 7 · players lock at their kickoff · Tucker and Ravens D/ST lock Sun 8:20 PM'; v.ptsLbl = 'Your points'; v.txTitle = 'My transactions'; v.txSub = 'Everything you tried this season, including what didn\'t go through · newest first'; v.spk = SPK_ME; return v; }
+  if (me) { v.luTitle = 'Set lineup'; v.luSub = 'Week 7 · players lock at their kickoff · Tucker and Ravens D/ST lock Sun 8:20 PM'; v.tb = { href: '/trades' }; v.ptsLbl = 'Your points'; v.txTitle = 'My transactions'; v.txSub = 'Everything you tried this season, including what didn\'t go through · newest first'; v.spk = SPK_ME; return v; }
   var T = TV[key];
   v.luTitle = 'Week 7 lineup'; v.luSub = 'Set by ' + r[4] + ' · live vs ' + (key === 'hurts' ? 'The Gridiron Syndicate' : key === 'kelce' ? 'Threat Level Midnight' : 'By the Beard of Zeus');
   v.ptsLbl = r[1] + ' points'; v.txTitle = 'Recent transactions'; v.txSub = 'Completed moves only · newest first';
@@ -1486,6 +1513,12 @@ function teamView(host, v) {
   v.txs = T.tx.filter(function (t) { return txf === 'all' || t[0] === txf; }).map(function (t) {
     return { type: TYPE[t[0]], typeCls: 'ty ' + t[0], wk: t[1], day: t[2], toks: t[3].map(tk), note: t[4], status: t[5], stCls: STC[t[5]] || 'stp ok', hasBids: false, bidsTxt: '', openBids: function () {}, actions: false, grade: '' };
   });
+  var RANKW = function (r) { return Math.round((13 - r) / 12 * 100) + '%'; };
+  v.tb = { href: '/trades?with=' + key, look: T.tb.look, mode: T.tb.mode[0], modeCls: 'tbmm ' + T.tb.mode[1], modeNote: T.tb.mode[2],
+    block: T.tb.block.map(function (p) { return { pos: p[0], cls: p[0] === 'PICK' ? 'tbmpos pk' : 'tbmpos tp-' + p[0], name: p[1] + (p[2] ? ' ' : ''), sub: (p[2] ? p[2] + ' · ' : '') + p[3] }; }),
+    hasBlock: T.tb.block.length > 0, noBlock: !T.tb.block.length,
+    groups: T.tb.groups.map(function (g) { return { pos: g[0], pc: 'tbmpos tp-' + g[0], rk: (g[1] === 1 ? '1st' : g[1] === 2 ? '2nd' : g[1] === 3 ? '3rd' : g[1] + 'th'), w: RANKW(g[1]), cls: 'tbmgr ' + g[2] }; }),
+    notes: T.tb.notes, fit: T.tb.fit };
   v.h2h = { rec: T.h2h[0], last: T.h2h[1], lastLbl: T.h2h[2], next: T.h2h[3], note: T.h2h[4] };
   return v;
 }

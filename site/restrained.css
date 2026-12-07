@@ -735,3 +735,33 @@ body.rs .rs-tlink:hover { text-decoration-color: currentColor; }
 body.rs .h2hs b { font-size: 17px; line-height: 1.15; }
 /* other teams' backdrops: size the layer to the image so the fade ends where the image does */
 body.rs.pg-franchise.bd-custom.tm-other .rs-page::before { height: auto; aspect-ratio: 16 / 9; background-size: 100% 100%; -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 96%); mask-image: linear-gradient(180deg, #000 40%, transparent 96%); }
+/* Other team's franchise page: Trade Block module */
+body.rs .tbm { padding: 18px 20px 18px; display: flex; flex-direction: column; gap: 8px; }
+body.rs .tbmh { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+body.rs .tbmm { font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; }
+body.rs .tbmm.sell { color: #B45309; background: rgba(245,158,11,.15); }
+body.rs .tbmm.buy { color: var(--up); background: color-mix(in srgb, var(--up) 14%, transparent); }
+body.rs .tbmm.rebuild { color: #6D28D9; background: rgba(139,92,246,.14); }
+body.rs .tbmw { font-size: 13.5px; line-height: 1.5; color: var(--mut2, var(--mut)); }
+body.rs .tbml { margin-top: 8px; font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--mut); }
+body.rs .tbml em { font-style: normal; font-weight: 600; letter-spacing: 0; text-transform: none; margin-left: 4px; }
+body.rs .tbmb { display: flex; flex-direction: column; gap: 6px; }
+body.rs .tbmp { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: var(--sub); }
+body.rs .tbmpos { flex: 0 0 auto; min-width: 34px; height: 22px; padding: 0 6px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
+body.rs .tbmpos.tp-QB { background: color-mix(in srgb, var(--qb, #E0446A) 17%, transparent); color: var(--qb, #E0446A); }
+body.rs .tbmpos.tp-RB { background: color-mix(in srgb, var(--rb, #0FA37E) 17%, transparent); color: var(--rb, #0FA37E); }
+body.rs .tbmpos.tp-WR { background: color-mix(in srgb, var(--wr, #2B80D9) 17%, transparent); color: var(--wr, #2B80D9); }
+body.rs .tbmpos.tp-TE { background: color-mix(in srgb, var(--te, #E07A16) 17%, transparent); color: var(--te, #E07A16); }
+body.rs .tbmpos.pk { background: rgba(139,92,246,.14); color: #7C3AED; }
+body.rs .tbmn { display: flex; flex-direction: column; min-width: 0; } body.rs .tbmn b { font-size: 14.5px; } body.rs .tbmn small { font-size: 12px; color: var(--mut); }
+body.rs .tbme { font-size: 13.5px; color: var(--mut); }
+body.rs .tbmlf { font-size: 14.5px; font-weight: 700; }
+body.rs .tbmg { display: flex; flex-direction: column; gap: 7px; }
+body.rs .tbmgr { display: grid; grid-template-columns: 40px 1fr 36px; align-items: center; gap: 10px; font-size: 13px; }
+body.rs .tbmgr b { text-align: right; font-size: 13px; }
+body.rs .tbmbar { height: 8px; border-radius: 999px; background: var(--sub); overflow: hidden; }
+body.rs .tbmbar i { display: block; height: 100%; border-radius: inherit; background: #9AA3B5; }
+body.rs .tbmgr.strong .tbmbar i { background: var(--up); } body.rs .tbmgr.weak .tbmbar i { background: var(--dn); } body.rs .tbmgr.weak b { color: var(--dn); }
+body.rs .tbmn2 { margin: 6px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.5; color: var(--mut2, var(--mut)); }
+body.rs .tbmfit { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; padding: 10px 12px; border-radius: 10px; background: rgba(47,91,255,.07); font-size: 13.5px; line-height: 1.45; }
+body.rs .tbmgo { margin-top: 8px; display: flex; justify-content: center; align-items: center; height: 42px; border-radius: 10px; text-decoration: none; font-weight: 700; }
