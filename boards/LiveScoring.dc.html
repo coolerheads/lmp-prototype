@@ -736,7 +736,7 @@ button{font-family:inherit;cursor:pointer}
 <div class="rsx"><div class="root {{rs.rootCls}}"><div class="wrap">
 
 <div class="phd">
-<div><div class="eb">The Empire League · Week 7 · Your matchup<span class="lv"><i></i>LIVE</span></div><h1 class="h1 d">Live scoring</h1></div>
+<div><div class="eb">The Empire League · Week 7 · {{rs.ebTxt}}<span class="lv"><i></i>LIVE</span></div><h1 class="h1 d">Live scoring</h1></div>
 <div class="acts">
 <button class="btn" type="button" aria-label="Previous week">‹</button><span class="d" style="font-size: 20px; padding: 0 4px">Week 7</span><button class="btn" type="button" aria-label="Next week">›</button>
 <button class="btn txt" type="button">Other matchups</button>
@@ -753,14 +753,14 @@ button{font-family:inherit;cursor:pointer}
 <div class="strip">
 <div class="tabs" role="tablist"><button class="{{rs.feedCls}}" type="button" role="tab" onClick="{{rs.showFeed}}">Matchup feed</button><button class="{{rs.nflCls}}" type="button" role="tab" onClick="{{rs.showNfl}}">NFL scores</button></div>
 <sc-if value="{{rs.isFeed}}" hint-placeholder-val="{{ true }}">
-<div class="feed"><span><b class="u">+6.1</b> Jahmyr Gibbs 22-yd run to CHI 12<small>DET–CHI · 1m</small></span><span><b class="dn">+1.0</b> DJ Moore 10-yd catch<small>DET–CHI · 3m</small></span><span><b class="u">+7.2</b> C.J. Stroud 31-yd TD pass<small>HOU–NE · 6m</small></span><span><b class="dn">+3.8</b> Stefon Diggs 18-yd catch<small>HOU–NE · 8m</small></span></div>
+<div class="feed"><sc-for list="{{rs.feedItems}}" as="f" hint-placeholder-count="4"><span><b class="{{f.c}}">{{f.v}}</b> {{f.t}}<small>{{f.g}}</small></span></sc-for></div>
 </sc-if>
 <sc-if value="{{rs.isNfl}}" hint-placeholder-val="{{ false }}">
 <div class="feed"><span><b>SEA 20</b> – 17 ARI<small>Q4 3:12</small></span><span><b>KC 21</b> – 16 DEN<small>Q4 1:40</small></span><span><b>DET 14</b> – 7 CHI<small>Q2 4:51</small></span><span>HOU 10 – 10 NE<small>Q2 8:02</small></span><span>BAL – CLE<small>Sun 8:20 PM</small></span><span><b>PHI 31</b> – 17 NYG<small>Final</small></span></div>
 </sc-if>
 </div>
 <div class="rows">
-<div class="rh"><span><sc-if value="{{rs.np}}" hint-placeholder-val="{{ false }}"><span class="np sk-syndicate"><span class="npt">SYN</span>starters</span></sc-if><sc-if value="{{rs.noNp}}" hint-placeholder-val="{{ true }}">Gridiron Syndicate starters</sc-if></span><span></span><span class="r"><sc-if value="{{rs.np}}" hint-placeholder-val="{{ false }}"><span class="np hrt sk-hurts"><span class="npt">HRT</span>starters</span></sc-if><sc-if value="{{rs.noNp}}" hint-placeholder-val="{{ true }}">Hurts Locker starters</sc-if></span></div>
+<div class="rh"><span><sc-if value="{{rs.np}}" hint-placeholder-val="{{ false }}"><span class="{{rs.npA}}"><span class="npt">{{rs.abA}}</span>starters</span></sc-if><sc-if value="{{rs.noNp}}" hint-placeholder-val="{{ true }}">{{rs.nmA}} starters</sc-if></span><span></span><span class="r"><sc-if value="{{rs.np}}" hint-placeholder-val="{{ false }}"><span class="{{rs.npB}}"><span class="npt">{{rs.abB}}</span>starters</span></sc-if><sc-if value="{{rs.noNp}}" hint-placeholder-val="{{ true }}">{{rs.nmB}} starters</sc-if></span></div>
 <sc-for list="{{rs.rows}}" as="r" hint-placeholder-count="8">
 <div class="row">
 <div class="{{rs.pcA}}" style="background-image: {{r.l.glow}}"><span class="{{rs.tileA}}" style="background-image: {{r.l.tile.bg}}"><span class="{{r.l.tile.cls}}"></span></span><div class="pi"><div class="pn">{{r.l.name}}<sc-if value="{{r.l.fld.ball}}" hint-placeholder-val="{{ false }}"><svg class="fb" width="18" height="11" viewBox="0 0 28 18" role="img" aria-label="Team has the ball"><ellipse cx="14" cy="9" rx="13" ry="8" fill="#C8763A"></ellipse><path d="M9 9h10M12 7v4M14 7v4M16 7v4" stroke="#fff" stroke-width="1.4"></path></svg></sc-if><sc-if value="{{r.l.fld.rz}}" hint-placeholder-val="{{ false }}"><span class="rz">RZ</span></sc-if></div><div class="{{r.l.metaCls}}">{{r.l.meta}}</div><div class="pm">{{r.l.stat}}</div><sc-if value="{{r.l.fld.has}}" hint-placeholder-val="{{ false }}"><div class="fld"><span class="trk"><span class="ezn"></span><span class="fill" style="width: {{r.l.fld.w}}; background: {{r.l.fld.c}}"></span><span class="{{r.l.fld.mk}}" style="left: {{r.l.fld.w}}; background: {{r.l.fld.mc}}; border-color: {{r.l.fld.c}}">{{r.l.fld.ab}}</span></span><span class="{{r.l.fld.tc}}">{{r.l.fld.txt}}</span></div></sc-if></div><div class="pt"><span class="pv"><span class="hc"><sc-if value="{{r.l.hot}}" hint-placeholder-val="{{ false }}"><svg width="17" height="20" viewBox="0 0 24 28" role="img" aria-label="Hot: 20% or more over projection"><path d="M12 1c1 5 7 8 7 15a7 7 0 0 1-14 0c0-4 2-6 3-8 0 3 1 4 2 5 0-5 1-8 2-12z" fill="#FF6A2B"></path><path d="M12 13c.6 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 .5 2 1 2.5 0-2.5.4-4.5 1-6.5z" fill="#FFC542"></path></svg></sc-if><sc-if value="{{r.l.cold}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7FD4FF" stroke-width="2" stroke-linecap="round" role="img" aria-label="Cold: finished 20% or more under projection"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"></path><path d="m9 4 3 2 3-2M9 20l3-2 3 2M4 10.5l3.4-.5L6 7M18 14l-1.4 3L20 17.4M4 13.5l3.4.5L6 17M18 10l-1.4-3L20 6.6"></path></svg></sc-if></span><b>{{r.l.pts}}</b></span><small>{{r.l.proj}}</small></div></div>
@@ -768,7 +768,7 @@ button{font-family:inherit;cursor:pointer}
 <div class="{{rs.pcB}}" style="background-image: {{r.r.glow}}"><span class="{{rs.tileB}}" style="background-image: {{r.r.tile.bg}}"><span class="{{r.r.tile.cls}}"></span></span><div class="pi"><div class="pn">{{r.r.name}}<sc-if value="{{r.r.fld.ball}}" hint-placeholder-val="{{ false }}"><svg class="fb" width="18" height="11" viewBox="0 0 28 18" role="img" aria-label="Team has the ball"><ellipse cx="14" cy="9" rx="13" ry="8" fill="#C8763A"></ellipse><path d="M9 9h10M12 7v4M14 7v4M16 7v4" stroke="#fff" stroke-width="1.4"></path></svg></sc-if><sc-if value="{{r.r.fld.rz}}" hint-placeholder-val="{{ false }}"><span class="rz">RZ</span></sc-if></div><div class="{{r.r.metaCls}}">{{r.r.meta}}</div><div class="pm">{{r.r.stat}}</div><sc-if value="{{r.r.fld.has}}" hint-placeholder-val="{{ false }}"><div class="fld"><span class="trk"><span class="ezn"></span><span class="fill" style="width: {{r.r.fld.w}}; background: {{r.r.fld.c}}"></span><span class="{{r.r.fld.mk}}" style="left: {{r.r.fld.w}}; background: {{r.r.fld.mc}}; border-color: {{r.r.fld.c}}">{{r.r.fld.ab}}</span></span><span class="{{r.r.fld.tc}}">{{r.r.fld.txt}}</span></div></sc-if></div><div class="pt"><span class="pv"><span class="hc"><sc-if value="{{r.r.hot}}" hint-placeholder-val="{{ false }}"><svg width="17" height="20" viewBox="0 0 24 28" role="img" aria-label="Hot: 20% or more over projection"><path d="M12 1c1 5 7 8 7 15a7 7 0 0 1-14 0c0-4 2-6 3-8 0 3 1 4 2 5 0-5 1-8 2-12z" fill="#FF6A2B"></path><path d="M12 13c.6 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 .5 2 1 2.5 0-2.5.4-4.5 1-6.5z" fill="#FFC542"></path></svg></sc-if><sc-if value="{{r.r.cold}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7FD4FF" stroke-width="2" stroke-linecap="round" role="img" aria-label="Cold: finished 20% or more under projection"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"></path><path d="m9 4 3 2 3-2M9 20l3-2 3 2M4 10.5l3.4-.5L6 7M18 14l-1.4 3L20 17.4M4 13.5l3.4.5L6 17M18 10l-1.4-3L20 6.6"></path></svg></sc-if></span><b>{{r.r.pts}}</b></span><small>{{r.r.proj}}</small></div></div>
 </div>
 </sc-for>
-<div class="rh bh"><span>Gridiron Syndicate bench <em>{{rs.bTotA}}</em></span><span></span><span class="r"><em>{{rs.bTotB}}</em> Hurts Locker bench</span></div>
+<div class="rh bh"><span>{{rs.nmA}} bench <em>{{rs.bTotA}}</em></span><span></span><span class="r"><em>{{rs.bTotB}}</em> {{rs.nmB}} bench</span></div>
 <sc-for list="{{rs.brows}}" as="r" hint-placeholder-count="7">
 <div class="row bn">
 <div class="{{rs.bpcA}}" style="background-image: {{r.l.glow}}"><span class="{{rs.tileA}}" style="background-image: {{r.l.tile.bg}}"><span class="{{r.l.tile.cls}}"></span></span><div class="pi"><div class="pn">{{r.l.name}}<sc-if value="{{r.l.fld.ball}}" hint-placeholder-val="{{ false }}"><svg class="fb" width="18" height="11" viewBox="0 0 28 18" role="img" aria-label="Team has the ball"><ellipse cx="14" cy="9" rx="13" ry="8" fill="#C8763A"></ellipse><path d="M9 9h10M12 7v4M14 7v4M16 7v4" stroke="#fff" stroke-width="1.4"></path></svg></sc-if><sc-if value="{{r.l.fld.rz}}" hint-placeholder-val="{{ false }}"><span class="rz">RZ</span></sc-if></div><div class="{{r.l.metaCls}}">{{r.l.meta}}</div><div class="pm">{{r.l.stat}}</div><sc-if value="{{r.l.fld.has}}" hint-placeholder-val="{{ false }}"><div class="fld"><span class="trk"><span class="ezn"></span><span class="fill" style="width: {{r.l.fld.w}}; background: {{r.l.fld.c}}"></span><span class="{{r.l.fld.mk}}" style="left: {{r.l.fld.w}}; background: {{r.l.fld.mc}}; border-color: {{r.l.fld.c}}">{{r.l.fld.ab}}</span></span><span class="{{r.l.fld.tc}}">{{r.l.fld.txt}}</span></div></sc-if></div><div class="pt"><span class="pv"><span class="hc"><sc-if value="{{r.l.hot}}" hint-placeholder-val="{{ false }}"><svg width="17" height="20" viewBox="0 0 24 28" role="img" aria-label="Hot: 20% or more over projection"><path d="M12 1c1 5 7 8 7 15a7 7 0 0 1-14 0c0-4 2-6 3-8 0 3 1 4 2 5 0-5 1-8 2-12z" fill="#FF6A2B"></path><path d="M12 13c.6 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 .5 2 1 2.5 0-2.5.4-4.5 1-6.5z" fill="#FFC542"></path></svg></sc-if><sc-if value="{{r.l.cold}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7FD4FF" stroke-width="2" stroke-linecap="round" role="img" aria-label="Cold: finished 20% or more under projection"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"></path><path d="m9 4 3 2 3-2M9 20l3-2 3 2M4 10.5l3.4-.5L6 7M18 14l-1.4 3L20 17.4M4 13.5l3.4.5L6 17M18 10l-1.4-3L20 6.6"></path></svg></sc-if></span><b>{{r.l.pts}}</b></span><small>{{r.l.proj}}</small></div></div>
@@ -841,10 +841,39 @@ return (function () {
       ['Baker Mayfield', '', 'TB', 'QB', 'Final · ATL 24, TB 20', '23/34, 251 YD, 2 TD', 18.4, 16.6, 1]
     ];
     var SLOTS = ['QB', 'RB', 'RB', 'WR', 'WR', 'TE', 'FLEX', 'SFLX'];
+    var MQ = ''; try { MQ = new URLSearchParams(location.search).get('m') || ''; } catch (e) {}
+    var ZT = MQ === 'kelce';
+    var FEED = [['u', '+6.1', 'Jahmyr Gibbs 22-yd run to CHI 12', 'DET–CHI · 1m'], ['dn', '+1.0', 'DJ Moore 10-yd catch', 'DET–CHI · 3m'], ['u', '+7.2', 'C.J. Stroud 31-yd TD pass', 'HOU–NE · 6m'], ['dn', '+3.8', 'Stefon Diggs 18-yd catch', 'HOU–NE · 8m']];
+    if (ZT) {
+      L = [
+        ['Josh Allen', '', 'BUF', 'QB', 'BUF 30, NYJ 10 · Final', '21/29, 254 YD, 2 TD · 6 CAR, 38 YD', 25.8, 23.4, 1],
+        ['Christian McCaffrey', '', 'SF', 'RB', 'SF 27, DAL 23 · Final', '19 CAR, 88 YD, 1 TD · 4/5 REC, 31 YD', 21.9, 19.8, 1],
+        ['Josh Jacobs', '', 'GB', 'RB', 'GB 16 at PIT 19 · Final', '17 CAR, 64 YD · 2/2 REC, 11 YD', 8.5, 15.2, 1],
+        ['Garrett Wilson', '', 'NYJ', 'WR', 'NYJ 10 at BUF 30 · Final', '6/11 REC, 71 YD', 13.1, 14.6, 1],
+        ['Nico Collins', '', 'HOU', 'WR', 'HOU 10, NE 10 · Q2 8:02', '3/4 REC, 49 YD', 7.9, 15.9, 0],
+        ['George Kittle', '', 'SF', 'TE', 'SF 27, DAL 23 · Final', '5/6 REC, 58 YD', 10.8, 12.4, 1],
+        ['Rachaad White', '', 'TB', 'RB', 'TB 20 at ATL 24 · Final', '9 CAR, 34 YD · 4/4 REC, 29 YD', 10.3, 11.6, 1],
+        ['Jordan Love', '', 'GB', 'QB', 'GB 16 at PIT 19 · Final', '19/31, 198 YD, 1 TD · 1 INT', 12.5, 17.8, 1]
+      ];
+      R = [
+        ['Patrick Mahomes', '', 'KC', 'QB', 'Q4 1:40 · KC 21 at DEN 16', '24/35, 271 YD, 2 TD', 22.8, 21.2, 0],
+        ['Breece Hall', '', 'NYJ', 'RB', 'Final · NYJ 10 at BUF 30', '12 CAR, 41 YD · 3/4 REC, 22 YD', 9.3, 15.6, 1],
+        ["D'Andre Swift", '', 'CHI', 'RB', 'Q2 4:51 · CHI 7 at DET 14', '7 CAR, 35 YD · 1/1 REC, 9 YD', 5.4, 11.9, 0],
+        ['Justin Jefferson', '', 'MIN', 'WR', 'Mon 8:15 PM · MIN vs GB', 'Yet to play', 0, 18.4, 0],
+        ['Jaylen Waddle', '', 'MIA', 'WR', 'Final · MIA 24 at IND 27', '6/8 REC, 81 YD, 1 TD', 20.1, 12.8, 1],
+        ['Trey McBride', '', 'ARI', 'TE', 'Q4 3:12 · ARI 17 at SEA 20', '7/9 REC, 74 YD', 14.4, 13.6, 0],
+        ['Jordan Addison', '', 'MIN', 'WR', 'Mon 8:15 PM · MIN vs GB', 'Yet to play', 0, 12.2, 0],
+        ['Kyler Murray', '', 'ARI', 'QB', 'Q4 3:12 · ARI 17 at SEA 20', '17/26, 188 YD, 1 TD · 7 CAR, 41 YD', 19.4, 19.5, 0]
+      ];
+      FEED = [['u', '+4.2', 'Trey McBride 22-yd catch', 'ARI–SEA · 2m'], ['dn', '+6.0', 'Josh Allen 4-yd TD run', 'BUF–NYJ · 1h'], ['u', '+6.9', 'Patrick Mahomes 29-yd TD pass', 'KC–DEN · 9m'], ['u', '+8.1', 'Jaylen Waddle 41-yd TD catch', 'MIA–IND · 2h']];
+    }
+
     function player(p) {
       var pts = p[6], proj = p[7], live = !p[8];
-      return { name: p[0], tile: tile(p[1], p[2]), meta: p[4], stat: p[5], pts: pts.toFixed(1), proj: 'proj ' + proj.toFixed(1),
+      var o0 = { name: p[0], tile: tile(p[1], p[2]), meta: p[4], stat: p[5], pts: pts.toFixed(1), proj: 'proj ' + proj.toFixed(1),
         hot: pts >= proj * 1.2, cold: !!p[8] && pts <= proj * 0.8, metaCls: live ? 'pm live' : 'pm' };
+      if (p[5] === 'Yet to play') { o0.pts = '—'; o0.hot = false; o0.cold = false; }
+      return o0;
     }
 
     // in-game field position: [player team, has ball, ball spot in yards from the player team's own goal, down & distance text, offense team abbr]
@@ -888,6 +917,22 @@ return (function () {
       ['Jakobi Meyers', '', 'LV', 'WR', 'Final · LV 20, LAC 24', '4/6 REC, 39 YD', 7.9, 9.1, 1],
       ['Rome Odunze', '', 'CHI', 'WR', 'Q2 4:51 · CHI 7 at DET 14', '0/2 REC', 0.0, 10.2, 0]
     ];
+    if (ZT) {
+      BL = [
+        ['Will Levis', '', 'TEN', 'QB', 'TEN 13 at JAX 23 · Final', '18/30, 176 YD, 1 TD', 11.0, 14.1, 1],
+        ['Jaylen Wright', '', 'MIA', 'RB', 'MIA 24 at IND 27 · Final', '8 CAR, 37 YD', 3.7, 7.4, 1],
+        ['Tyler Lockett', '', 'TEN', 'WR', 'TEN 13 at JAX 23 · Final', '4/5 REC, 52 YD', 9.2, 8.2, 1],
+        ['Cade Otton', '', 'TB', 'TE', 'TB 20 at ATL 24 · Final', '3/3 REC, 27 YD', 5.7, 6.9, 1],
+        ['Austin Ekeler', '', 'WAS', 'RB', 'WAS · Bye', 'Bye week', 0, 0, 'b']
+      ];
+      BR = [
+        ['Anthony Richardson', '', 'IND', 'QB', 'Final · IND 27, MIA 24', '14/27, 211 YD, 1 TD · 5 CAR, 33 YD', 16.7, 15.2, 1],
+        ['Tyler Allgeier', '', 'ATL', 'RB', 'Final · ATL 24, TB 20', '9 CAR, 47 YD, 1 TD', 10.7, 8.1, 1],
+        ['Gus Edwards', '', 'LAC', 'RB', 'Final · LAC 24, LV 20', '6 CAR, 19 YD', 1.9, 6.2, 1],
+        ['Jalen Tolbert', '', 'DAL', 'WR', 'Final · DAL 23 at SF 27', '3/5 REC, 44 YD', 7.4, 7.0, 1],
+        ['Pat Freiermuth', '', 'PIT', 'TE', 'Final · PIT 19, GB 16', '4/4 REC, 39 YD', 7.9, 6.8, 1]
+      ];
+    }
     function benchPlayer(p) {
       var pend = p[8] === 'p' || p[8] === 'b', o = player([p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], pend ? 1 : p[8]]);
       o.meta = p[3] + ' · ' + p[4];
@@ -909,6 +954,13 @@ return (function () {
     var sides = this.props.sides ?? 'Syndicate left', flip = sides === 'Syndicate right';
     var TA = { key: 'syn', prem: prem, name: prem ? 'SYN' : 'The Gridiron Syndicate', full: 'The Gridiron Syndicate', rec: '@coolerheads · 6-1 (1st)', sc: '139.6', win: true, mono: monoA, artL: 'url(/a/8e8513da401ed6760afe2f450149f773.webp)', artR: 'url(/a/1ded12be5a54e0c7bf476c11c426be93.webp)', foot: 'proj 172.0 · 5 final, 4 playing, 2 yet to play', wp: 88 };
     var TB = { key: 'hrt', prem: hrtPrem, name: hrtPrem ? 'HRT' : 'Hurts Locker', full: 'Hurts Locker', rec: '@mscott44 · 2-5 (6th)', sc: '93.5', win: false, mono: monoB, artL: 'url(/a/a8697593590152b8b50563d3f5b594ad.webp)', artR: 'url(/a/6d2de6a03e0075a68b2360327ce62a48.webp)', foot: '7 final, 3 playing, 1 yet to play · proj 118.0', wp: 12 };
+    var npA = 'np sk-syndicate', npB = 'np hrt sk-hurts';
+    if (ZT) {
+      var zPrem = hdr === 'Premium', tPrem = hdr !== 'Standard';
+      TA = { key: 'kelce', prem: zPrem, name: zPrem ? 'ZEU' : 'By the Beard of Zeus', full: 'By the Beard of Zeus', rec: '@kapp_attack · 4-2 (3rd)', sc: '112.8', win: true, mono: { t: 'ZEU', bg: '#b3202f', cls: 'mono' }, artL: 'url(/a/t-kelce-L.webp)', artR: 'url(/a/t-kelce-R.webp)', foot: 'proj 128.4 · 9 final, 0 playing, 2 yet to play', wp: 52 };
+      TB = { key: 'airplane', prem: tPrem, name: tPrem ? 'TLM' : 'Threat Level Midnight', full: 'Threat Level Midnight', rec: '@jetpackjeff · 1-5 (6th)', sc: '108.6', win: false, mono: { t: 'TLM', bg: '#5b2aa6', cls: 'mono' }, artL: 'url(/a/t-airplane-L.webp)', artR: 'url(/a/t-airplane-R.webp)', foot: '3 final, 5 playing, 3 yet to play · proj 131.0', wp: 48 };
+      npA = 'np sk-kelce'; npB = 'np sk-airplane';
+    }
     function hh(t, side) {
       var tp = t.prem, edge = 'inset 0 3px 0 ' + t.mono.bg;
       return { cls: 'half ' + side + ' ' + (t.win ? 'win' : 'lose') + (tp ? ' art' : (prem ? ' plate' : '')),
@@ -917,11 +969,13 @@ return (function () {
         mono: t.mono, name: t.name, full: t.full, rec: t.rec, sc: t.sc, scCls: 'sc d ' + (t.win ? 'win' : 'lose'), foot: t.foot, fcls: 'hfoot ' + side + ' t-' + (tp ? t.key : 'std') };
     }
     var hL = hh(flip ? TB : TA, 'a'), hR = hh(flip ? TA : TB, 'b');
-    var wpL = flip ? 12 : 88;
+    var wpL = ZT ? 52 : (flip ? 12 : 88);
     var wp = { cls: flip ? 'wp flip' : 'wp', l: wpL, r: 100 - wpL, aria: 'Win probability ' + wpL + ' to ' + (100 - wpL) };
     var setAbbr = function (e) { self.setState({ abbr: String(e.target.value || '').toUpperCase().replace(/[^A-Z0-9&]/g, '').slice(0, 4) }); };
 
-    return { brows: brows, bTotA: btot(BL), bTotB: btot(BR), bpcA: 'pc bnc', bpcB: 'pc r bnc', hL: hL, hR: hR, wp: wp, bandArt: prem ? 'url(/a/1dc28e7e1cf8ca0e61714bd4aac72941.webp)' : '', prem: prem, basic: !prem, heroCls: prem ? 'mtile prem' : (stdEdge ? 'mtile std edge' : 'mtile std'), monoA: monoA, monoB: monoB, swatches: swatches, setAbbr: setAbbr, abbr: abbr, showEditor: !prem && custom, np: prem && extras === 'Column nameplates', noNp: !(prem && extras === 'Column nameplates'), pcA: prem && extras === 'Card edge' ? 'pc ea' : 'pc', pcB: prem && extras === 'Card edge' ? 'pc r eb' : 'pc r', tileA: prem && extras === 'Skin tiles' ? 'tile sk-syndicate' : 'tile', tileB: prem && extras === 'Skin tiles' ? 'tile sk-hurts' : 'tile', nameA: prem ? 'SYN' : 'The Gridiron Syndicate', nameB: prem ? 'HRT' : 'Hurts Locker', footA: (prem ? '· ' : '') + 'proj 172.0 · 5 final, 4 playing, 2 yet to play', footB: '7 final, 3 playing, 1 yet to play · proj 118.0' + (prem ? ' ·' : ''), skA: prem ? 'sk-syndicate' : '', skB: prem ? 'sk-hurts' : '', bandCls: prem ? 'band art' : (stdEdge ? 'band std edge' : 'band std'), rootCls: (dark ? 'dk' : 'lt') + (type === 'Barlow' ? ' ty-barlow' : ' ty-saira'), rows: rows, isFeed: strip === 'feed', isNfl: strip === 'nfl',
+    var feedItems = FEED.map(function (f) { return { c: f[0], v: f[1], t: f[2], g: f[3] }; });
+    if (ZT) { try { document.body.classList.add('lv-other'); } catch (e) {} }
+    return { ebTxt: ZT ? 'By the Beard of Zeus vs Threat Level Midnight' : 'Your matchup', npA: npA, npB: npB, abA: TA.mono.t, abB: TB.mono.t, nmA: TA.full.replace(/^The /, ''), nmB: TB.full, feedItems: feedItems, brows: brows, bTotA: btot(BL), bTotB: btot(BR), bpcA: 'pc bnc', bpcB: 'pc r bnc', hL: hL, hR: hR, wp: wp, bandArt: prem ? 'url(/a/1dc28e7e1cf8ca0e61714bd4aac72941.webp)' : '', prem: prem, basic: !prem, heroCls: prem ? 'mtile prem' : (stdEdge ? 'mtile std edge' : 'mtile std'), monoA: monoA, monoB: monoB, swatches: swatches, setAbbr: setAbbr, abbr: abbr, showEditor: !prem && custom, np: prem && extras === 'Column nameplates', noNp: !(prem && extras === 'Column nameplates'), pcA: prem && extras === 'Card edge' ? 'pc ea' : 'pc', pcB: prem && extras === 'Card edge' ? 'pc r eb' : 'pc r', tileA: prem && extras === 'Skin tiles' ? 'tile sk-syndicate' : 'tile', tileB: prem && extras === 'Skin tiles' ? 'tile sk-hurts' : 'tile', nameA: prem ? 'SYN' : 'The Gridiron Syndicate', nameB: prem ? 'HRT' : 'Hurts Locker', footA: (prem ? '· ' : '') + 'proj 172.0 · 5 final, 4 playing, 2 yet to play', footB: '7 final, 3 playing, 1 yet to play · proj 118.0' + (prem ? ' ·' : ''), skA: prem ? 'sk-syndicate' : '', skB: prem ? 'sk-hurts' : '', bandCls: prem ? 'band art' : (stdEdge ? 'band std edge' : 'band std'), rootCls: (dark ? 'dk' : 'lt') + (type === 'Barlow' ? ' ty-barlow' : ' ty-saira'), rows: rows, isFeed: strip === 'feed', isNfl: strip === 'nfl',
       feedCls: strip === 'feed' ? 'tab on' : 'tab', nflCls: strip === 'nfl' ? 'tab on' : 'tab',
       showFeed: function () { self.setState({ strip: 'feed' }); }, showNfl: function () { self.setState({ strip: 'nfl' }); } };
   }).call(shim);

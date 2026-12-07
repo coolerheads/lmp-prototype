@@ -970,7 +970,7 @@ button{font-family:inherit;cursor:pointer}
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(480px, 1fr)); gap: 20px">
 <sc-for list="{{games}}" as="g" hint-placeholder-count="6">
 <div class="mcard">
-<a href="#" class="mtile" style="color: #EEF1F6">
+<a href="{{g.href}}" class="mtile" style="color: #EEF1F6" title="Open live scoring">
 <sc-if value="{{g.ta.b}}"><div class="half sk-{{g.ta.key}}"><span class="bx s44 shp-{{g.ta.shape}}"><span class="ring" style="background: {{g.ta.ring}}"></span><span class="in sk-{{g.ta.key}}"></span><span class="ic ic-{{g.ta.key}}"></span></span><span class="nm"><span class="pn">{{g.ta.abbr}}</span><span class="un">{{g.ta.user}}</span></span><span class="{{g.aT}}">{{g.as}}</span></div></sc-if>
 <sc-if value="{{g.ta.nb}}"><div class="half flat" style="background: {{g.ta.hue}}"><span class="fbd s44" style="background: rgba(0,0,0,.25)">{{g.ta.init}}</span><span class="nm"><span class="pn">{{g.ta.abbr}}</span><span class="un">{{g.ta.user}}</span></span><span class="{{g.aT}}">{{g.as}}</span></div></sc-if>
 <sc-if value="{{g.tb.b}}"><div class="half r sk-{{g.tb.key}}"><span class="bx s44 shp-{{g.tb.shape}}"><span class="ring" style="background: {{g.tb.ring}}"></span><span class="in sk-{{g.tb.key}}"></span><span class="ic ic-{{g.tb.key}}"></span></span><span class="nm"><span class="pn">{{g.tb.abbr}}</span><span class="un">{{g.tb.user}}</span></span><span class="{{g.bT}}">{{g.bs}}</span></div></sc-if>
@@ -1243,6 +1243,7 @@ ap = p + '%'; bp = (100 - p) + '%';
 return {
 at: at, bt: bt, atc: atc, btc: btc, ap: ap, bp: bp,
 ta: ta, as: g[1], tb: tb, bs: g[3], st: g[4], seam: g[5],
+href: g[0] === 'syndicate' ? '/live' : (g[0] === 'kelce' ? '/live?m=kelce' : '#'),
 seamCls: g[6] ? 'seam live' : 'seam', stColor: g[6] ? '#6A8CFF' : '#8B93A5',
 cellCls: g[7] ? 'cell mine' : 'cell',
 aS: aw ? 's' : 's lose', bS: aw ? 's lose' : 's', aT: aw ? 'sc' : 'sc lose', bT: aw ? 'sc lose' : 'sc',
