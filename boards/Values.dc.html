@@ -906,6 +906,14 @@ button.wv:hover{background:rgba(255,181,71,.32)}
 .pz-pi.i-time{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='4' width='7' height='7' rx='1.5'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1.5'/%3E%3Cpath d='M15 17.5l2 2 4-4'/%3E%3C/svg%3E")}
 .pz-pi.i-val{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12l3 6-9 12L3 9z'/%3E%3Cpath d='M3 9h18M9 3l3 18 3-18'/%3E%3C/svg%3E")}
 /* ---- Dynasty Values ---- */
+.dv-key{display:flex;flex-wrap:wrap;gap:6px 14px;margin:-2px 0 8px;padding:9px 12px;border-radius:10px;background:var(--sub);font-size:12.5px;color:var(--mut2)}
+.dv-key b{color:var(--tx)}
+.dv-key i,.dv-hk i{display:inline-block;width:14px;height:8px;margin:0 5px 0 2px;border-radius:3px;vertical-align:0}
+.dv-key i.n,.dv-hk i.n{background:#2F5BFF}.dv-key i.f,.dv-hk i.f{background:#9DB0FF}
+.dv-hk{margin-left:10px;font-style:normal;font-weight:700;letter-spacing:.03em;color:var(--mut)}
+.dv-hk i.f{margin-left:8px}
+.dv-dl i{font-style:normal;margin-right:5px;font-size:10px}
+
 .dv-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .dv-crumb{font-size:13px;color:var(--mut)}
 .dv-crumb a{color:var(--vt)}
@@ -914,13 +922,13 @@ button.wv:hover{background:rgba(255,181,71,.32)}
 .dv-w{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .dv-wl{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--dim)}
 .dv-free{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:12px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--tintbd);font-size:14px}
-.dv-free span{flex:1}
+.dv-free>span:nth-child(2){flex:1}.dv-free .pz-mk{flex:0 0 auto}
 .dv-free a{flex:0 0 auto}
 .dv-card{padding:18px 20px 16px}
 .dv-ch{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .dv-ch p{margin:4px 0 0;font-size:13px;color:var(--mut)}
 .dv-pro{display:inline-flex;align-items:center;height:18px;padding:0 6px;margin-left:8px;border-radius:5px;background:linear-gradient(90deg,#2F5BFF,#7B5CFF);color:#fff;font-family:'Saira',sans-serif;font-size:10px;font-weight:800;letter-spacing:.05em;vertical-align:5px}
-.dv-row,.dv-hd{display:grid;grid-template-columns:34px minmax(200px,1.6fr) minmax(170px,1.4fr) 82px 82px 70px 64px 104px;gap:12px;align-items:center}
+.dv-row,.dv-hd{display:grid;grid-template-columns:34px minmax(200px,1.5fr) minmax(220px,1.5fr) 78px 78px 66px 84px 104px;gap:12px;align-items:center}
 .dv-hd{padding:8px 10px;border-bottom:1px solid var(--ln);font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--dim)}
 .dv-hd .r,.dv-row .r{text-align:right}
 .dv-row{width:100%;padding:9px 10px;border:0;border-bottom:1px solid var(--ln);background:transparent;color:var(--tx);text-align:left;font:inherit}
@@ -933,13 +941,13 @@ button.wv:hover{background:rgba(255,181,71,.32)}
 .dv-tm small{display:block;font-size:12px;color:var(--mut)}
 .dv-tot{display:flex;align-items:center;gap:10px}
 .dv-tot b{min-width:58px;font-family:'Saira Condensed',sans-serif;font-weight:900;font-size:20px;font-variant-numeric:tabular-nums;text-align:right}
-.dv-bar{flex:1;display:flex;height:10px;gap:2px}
+.dv-trk{flex:1;min-width:0}.dv-bar{display:flex;height:10px;gap:2px}
 .dv-bar i{display:block;height:100%;border-radius:4px}
 .dv-bar i.n{background:#2F5BFF}
 .dv-bar i.f{background:#9DB0FF}
 .dv-n{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
 .dv-dl{font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
-.dv-dl.up{color:var(--up)}.dv-dl.dn{color:var(--dn)}.dv-dl.fl{color:var(--dim)}
+.dv-dl{white-space:nowrap}.dv-dl.up{color:var(--up)}.dv-dl.dn{color:var(--dn)}.dv-dl.fl{color:var(--mut)}
 .dv-q{justify-self:end;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
 .q-con{background:rgba(20,137,74,.12);color:var(--up)}
 .q-now{background:rgba(217,130,43,.15);color:#9A5A12}
@@ -1144,33 +1152,32 @@ button.wv:hover{background:rgba(255,181,71,.32)}
 <main class="{{mainCls}}" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 24px 32px 80px; display: flex; flex-direction: column; gap: 20px">
 <div class="dv-top">
 <div>
-<div class="dv-crumb"><a href="/standings">Standings</a> · Dynasty Values</div>
+<div class="dv-crumb">The Empire League · records through Week 6 · values updated this morning</div>
 <h1 class="dv-h1">Dynasty Values<span class="dv-pro">PRO</span></h1>
-<div class="dv-sub">Every player, pick and team in The Empire League, valued for superflex PPR over the next four seasons. Records through Week 6; values updated this morning.</div>
 </div>
-<sc-if value="{{pro}}">
-<div class="dv-w"><span class="dv-wl">WEIGHT THE FUTURE</span><div class="seg sm"><sc-for list="{{dOpts}}" as="o" hint-placeholder-count="5"><button class="{{o.cls}}" onClick="{{o.pick}}" title="{{o.tip}}">{{o.label}}</button></sc-for></div></div>
-</sc-if>
+<div class="seg" role="tablist"><button onClick="{{toStd}}">Standings</button><button onClick="{{toAdv}}">Advanced</button><button class="on">Dynasty Values</button></div>
 </div>
 <sc-if value="{{free}}">
 <div class="dv-free"><span class="pz-mk">PRO</span><span><b>Team totals are free.</b> Pro opens every player and pick, win-now vs future, the contender map, value over time and the trade calculator.</span><a class="btnp sm" href="/pro">Get Pro</a></div>
 </sc-if>
 <section class="card dv-card">
-<div class="dv-ch"><div><h2 class="h2">League Value Board</h2><p>Total value = win-now (this season’s best lineup) + future (the next three seasons, plus picks).</p></div><sc-if value="{{pro}}"><span style="font-size: 12px; color: var(--mut)">Tap a team to open its roster</span></sc-if></div>
-<div class="dv-hd"><span></span><span>TEAM</span><span>TOTAL VALUE</span><span class="r">WIN-NOW</span><span class="r">FUTURE</span><span class="r">PICKS</span><span class="r">WEEK</span><span class="r">OUTLOOK</span></div>
+<div class="dv-ch"><div><h2 class="h2">League Value Board</h2><p>Every player, pick and team, valued for superflex PPR over the next four seasons.<sc-if value="{{pro}}"> Tap a team to open its roster.</sc-if></p></div>
+<sc-if value="{{pro}}"><div class="dv-w"><span class="dv-wl">VALUE TEAMS FOR</span><div class="seg sm"><sc-for list="{{dOpts}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{o.pick}}" title="{{o.tip}}">{{o.label}}</button></sc-for></div></div></sc-if></div>
+<div class="dv-key"><span><b>Total value</b> = </span><span><i class="n"></i><b>Win-now</b> (this season’s best lineup)</span><span>+ <i class="f"></i><b>Future</b> (the next three seasons, plus picks)</span><sc-if value="{{free}}"><span>· the split is part of Pro</span></sc-if></div>
+<div class="dv-hd"><span></span><span>TEAM</span><span>TOTAL VALUE</span><span class="r">WIN-NOW</span><span class="r">FUTURE</span><span class="r">PICKS</span><span class="r">TREND</span><span class="r">OUTLOOK</span></div>
 <sc-for list="{{board}}" as="t" hint-placeholder-count="12">
 <button class="{{t.cls}}" onClick="{{t.pick}}">
 <span class="dv-rk">{{t.rank}}</span>
 <span class="dv-tm"><span class="bx s24 shp-{{t.shape}}"><span class="ring" style="background: {{t.ring}}"></span><span class="in sk-{{t.key}}"></span><span class="ic ic-{{t.key}}"></span></span><span style="min-width: 0"><b>{{t.name}}</b><small>{{t.rec}} · {{t.user}}</small></span></span>
-<span class="dv-tot"><b>{{t.total}}</b><span class="dv-bar" style="width: {{t.barW}}"><i class="n" style="width: {{t.nowW}}"></i><i class="f" style="width: {{t.futW}}"></i></span></span>
+<span class="dv-tot" title="{{t.barTip}}"><b>{{t.total}}</b><span class="dv-trk"><span class="dv-bar" style="width: {{t.barW}}"><i class="n" style="width: {{t.nowW}}"></i><i class="f" style="width: {{t.futW}}"></i></span></span></span>
 <span class="{{t.pcl}}">{{t.now}}</span>
 <span class="{{t.pcl}}">{{t.future}}</span>
 <span class="{{t.pcl}}">{{t.picks}}</span>
-<span class="{{t.dcl}}">{{t.dl}}</span>
+<span class="{{t.dcl}}" title="{{t.trTip}}"><i>{{t.trIc}}</i>{{t.trLbl}}</span>
 <span class="{{t.qcl}}">{{t.quad}}</span>
 </button>
 </sc-for>
-<sc-if value="{{pro}}"><div class="dv-leg"><span><i style="background: #2F5BFF"></i>Win-now</span><span><i style="background: #9DB0FF"></i>Future and picks</span></div></sc-if>
+
 </section>
 <div class="{{lockCls}}">
 <div class="dv-in" style="display: flex; flex-direction: column; gap: 20px">
@@ -1299,7 +1306,7 @@ var off = st.off || 0, maxOff = games.length - 2;
 var pc = { QB: '#FF7A93', RB: '#3EE0B4', WR: '#62B0FF', TE: '#FFAE5C', K: '#E8D867' };
 // ===== Dynasty Values =====
 var DV = window.LMPDV, PS = window.LMPPRO ? window.LMPPRO() : 'trial', pro = PS !== 'free';
-var D_OPTS = [[.5, 'Win now', 'Next season counts half as much as this one'], [.65, 'Lean now', ''], [.75, 'Balanced', 'Default: each season counts 75% of the one before'], [.85, 'Lean future', ''], [.9, 'Rebuild', 'Later seasons count almost as much as this one']];
+var D_OPTS = [[.45, 'Win Now', 'This season counts most; each later season counts less than half as much'], [.75, 'Balanced', 'Default: each season counts 75% of the one before'], [.92, 'Rebuild', 'Later seasons count almost as much as this one']];
 var dv = pro && st.dv != null ? +st.dv : .75;
 var res = DV.compute({ d: dv }), TM = res.teams, H = DV.history(res);
 var ME = 'syndicate', sel = pro && st.dsel && TM[st.dsel] ? st.dsel : (pro ? 'airplane' : ME);
@@ -1307,10 +1314,11 @@ function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
 function sgn(n) { return (n > 0 ? '+' : n < 0 ? '−' : '±') + fmt(Math.abs(n)); }
 var maxTot = Math.max.apply(null, res.keys.map(function (k) { return TM[k].total; }));
 var board = res.ranked.map(function (k) {
-var t = TM[k], o = tm(k), h = H[k].s, dl = h[6] - h[5];
+var t = TM[k], o = tm(k), tr = DV.trend(H[k]);
 return { key: k, rank: t.rank, name: o.name, user: o.user, shape: o.shape, ring: o.ring, rec: t.rec, total: fmt(t.total), now: fmt(t.now), future: fmt(t.futPlayers), picks: fmt(t.pickV),
 barW: (t.total / maxTot * 100).toFixed(1) + '%', nowW: pro ? (t.now / t.total * 100).toFixed(1) + '%' : '100%', futW: pro ? (t.future / t.total * 100).toFixed(1) + '%' : '0%',
-dl: sgn(dl), dcl: 'r dv-dl ' + (pro ? '' : 'dv-blur ') + (dl > 40 ? 'up' : dl < -40 ? 'dn' : 'fl'), quad: t.quad[0], qcl: 'dv-q ' + t.quad[1] + (pro ? '' : ' dv-blur'), pcl: 'r dv-n' + (pro ? '' : ' dv-blur'),
+trIc: tr[0] === 'up' ? '▲' : tr[0] === 'dn' ? '▼' : '–', trLbl: tr[1], trTip: tr[2], dcl: 'r dv-dl ' + (pro ? '' : 'dv-blur ') + tr[0],
+barTip: pro ? 'Win-now ' + fmt(t.now) + ' (' + Math.round(t.now / t.total * 100) + '%) · Future ' + fmt(t.futPlayers) + ' · Picks ' + fmt(t.pickV) : 'Total value ' + fmt(t.total), quad: t.quad[0], qcl: 'dv-q ' + t.quad[1] + (pro ? '' : ' dv-blur'), pcl: 'r dv-n' + (pro ? '' : ' dv-blur'),
 cls: 'dv-row' + (k === ME ? ' me' : '') + (pro && k === sel && k !== ME ? ' dvsel' : ''), pick: function () { if (pro) self.setState({ dsel: k }); } };
 });
 // contender map
@@ -1377,6 +1385,7 @@ partners: res.keys.filter(function (k) { return k !== ME; }).map(function (k) { 
 mine: mineA.map(function (a) { var on = give.indexOf(a.id) > -1; return { name: a.name, v: fmt(a.v), cls: 'dv-a' + (on ? ' on' : ''), pick: function () { toggle(give, a.id, 'cg'); } }; }),
 theirs: theirA.map(function (a) { var on = get.indexOf(a.id) > -1; return { name: a.name, v: fmt(a.v), cls: 'dv-a' + (on ? ' on' : ''), pick: function () { toggle(get, a.id, 'ct'); } }; }) };
 var cs = {
+toStd: function () { location.href = '/standings'; }, toAdv: function () { location.href = '/standings?view=adv'; },
 pro: pro, free: !pro, board: board, map: map, line: line, rc: rc, calc: calc, selName: TM[sel].name,
 lockCls: 'dv-lockw' + (pro ? '' : ' locked'), repl: { QB: res.repl.QB.toFixed(1), RB: res.repl.RB.toFixed(1), WR: res.repl.WR.toFixed(1), TE: res.repl.TE.toFixed(1) }, dTxt: dv.toFixed(2),
 dOpts: D_OPTS.map(function (o) { return { label: o[1], tip: o[2] || ('d = ' + o[0]), cls: o[0] === dv ? 'on' : '', pick: function () { self.setState({ dv: o[0] }); } }; }),

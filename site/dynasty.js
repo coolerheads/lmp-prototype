@@ -8,8 +8,8 @@
   // [pos, name, nfl, age, ppg, avail, rookie?: [draftRound, careerGames]]
   var R = {
     syndicate: [['QB', 'Jalen Hurts', 'PHI', 28, 21.5, .92], ['RB', 'Bijan Robinson', 'ATL', 24, 20.8, .95], ['RB', 'Jahmyr Gibbs', 'DET', 24, 20.1, .94], ['WR', "Ja'Marr Chase", 'CIN', 26, 21.0, .95], ['WR', 'CeeDee Lamb', 'DAL', 27, 17.6, .93],
-      ['RB', 'Jonathan Taylor', 'IND', 27, 17.9, .88], ['QB', 'C.J. Stroud', 'HOU', 25, 16.8, .92], ['QB', 'Dak Prescott', 'DAL', 33, 17.5, .8], ['RB', 'Saquon Barkley', 'PHI', 29, 17.2, .88], ['RB', 'James Cook', 'BUF', 27, 15.9, .92],
-      ['WR', 'DK Metcalf', 'SEA', 28, 13.1, .88], ['WR', 'Tyreek Hill', 'MIA', 32, 12.4, .85], ['TE', 'Sam LaPorta', 'DET', 25, 10.9, .88], ['TE', 'Travis Kelce', 'KC', 37, 9.8, .9], ['WR', 'Rashod Bateman', 'BAL', 27, 11.2, .9], ['RB', 'Chase Brown', 'CIN', 26, 14.6, .92]],
+      ['RB', 'Jonathan Taylor', 'IND', 27, 17.9, .88], ['QB', 'C.J. Stroud', 'HOU', 25, 16.8, .92], ['QB', 'Dak Prescott', 'DAL', 33, 17.5, .8], ['RB', 'James Cook', 'BUF', 27, 15.9, .92],
+      ['WR', 'DK Metcalf', 'SEA', 28, 13.1, .88], ['TE', 'Sam LaPorta', 'DET', 25, 10.9, .88], ['TE', 'Travis Kelce', 'KC', 37, 9.8, .9], ['WR', 'Rashod Bateman', 'BAL', 27, 11.2, .9], ['RB', 'Chase Brown', 'CIN', 26, 14.6, .92]],
     kelce: [['QB', 'Josh Allen', 'BUF', 30, 24.1, .95], ['RB', 'Christian McCaffrey', 'SF', 30, 16.5, .7], ['RB', 'Josh Jacobs', 'GB', 28, 15.8, .9], ['WR', 'Garrett Wilson', 'NYJ', 26, 14.9, .92], ['WR', 'Nico Collins', 'HOU', 27, 15.8, .85],
       ['WR', 'DeVonta Smith', 'PHI', 28, 12.8, .9], ['TE', 'George Kittle', 'SF', 33, 12.6, .82], ['RB', 'Rachaad White', 'TB', 27, 9.1, .9], ['QB', 'Jordan Love', 'GB', 28, 17.4, .88], ['WR', 'Jalen McMillan', 'TB', 25, 8.4, .88],
       ['TE', 'Dallas Goedert', 'PHI', 31, 8.9, .82], ['RB', 'Isaac Guerendo', 'SF', 26, 7.5, .85], ['QB', 'Kirk Cousins', 'ATL', 38, 6.0, .8], ['WR', 'Keon Coleman', 'BUF', 23, 8.2, .88]],
@@ -19,9 +19,9 @@
     jj: [['QB', 'Lamar Jackson', 'BAL', 29, 23.2, .92], ['RB', 'Alvin Kamara', 'NO', 31, 13.6, .85], ['RB', 'James Conner', 'ARI', 31, 12.1, .78], ['WR', 'Mike Evans', 'TB', 33, 12.9, .8], ['WR', 'Chris Olave', 'NO', 26, 13.0, .8],
       ['WR', 'DJ Moore', 'CHI', 29, 11.4, .92], ['TE', 'Kyle Pitts', 'ATL', 26, 9.6, .9], ['RB', 'Tony Pollard', 'TEN', 29, 11.2, .92], ['QB', 'Anthony Richardson', 'IND', 24, 12.0, .7], ['RB', 'Tyler Allgeier', 'ATL', 26, 7.9, .92],
       ['WR', 'Josh Downs', 'IND', 25, 11.0, .88], ['TE', 'Hunter Henry', 'NE', 34, 8.2, .88], ['WR', 'Jalen Coker', 'CAR', 25, 7.0, .9]],
-    mustards: [['QB', 'Joe Burrow', 'CIN', 30, 22.4, .85], ['RB', 'Chuba Hubbard', 'CAR', 27, 14.2, .92], ['RB', 'Aaron Jones', 'MIN', 32, 11.8, .85], ['WR', 'Amon-Ra St. Brown', 'DET', 27, 19.8, .95], ['WR', 'Tee Higgins', 'CIN', 27, 14.0, .82],
-      ['WR', 'Courtland Sutton', 'DEN', 31, 13.2, .92], ['TE', 'Jonnu Smith', 'PIT', 31, 9.9, .9], ['RB', 'Javonte Williams', 'DAL', 26, 13.1, .9], ['QB', 'Bo Nix', 'DEN', 26, 19.6, .95], ['WR', "Wan'Dale Robinson", 'NYG', 25, 11.9, .9],
-      ['RB', 'Jaylen Wright', 'MIA', 23, 7.2, .88], ['TE', 'Ben Sinnott', 'WAS', 24, 4.8, .9], ['QB', 'Will Levis', 'TEN', 27, 9.0, .75], ['WR', 'Michael Wilson', 'ARI', 26, 9.4, .9]],
+    mustards: [['QB', 'Joe Burrow', 'CIN', 30, 22.4, .85], ['QB', 'Matthew Stafford', 'LAR', 39, 17.2, .9], ['RB', 'Derrick Henry', 'BAL', 33, 18.6, .92], ['RB', 'Chuba Hubbard', 'CAR', 27, 14.2, .92], ['RB', 'Aaron Jones', 'MIN', 32, 13.8, .85],
+      ['RB', 'Joe Mixon', 'HOU', 30, 13.5, .82], ['WR', 'Amon-Ra St. Brown', 'DET', 27, 19.8, .95], ['WR', 'Davante Adams', 'LAR', 34, 15.0, .9], ['WR', 'Tee Higgins', 'CIN', 27, 14.0, .82], ['WR', 'Courtland Sutton', 'DEN', 31, 13.2, .92],
+      ['TE', 'Jonnu Smith', 'PIT', 31, 9.9, .9], ['TE', 'Mike Gesicki', 'CIN', 31, 7.5, .9], ['RB', 'Saquon Barkley', 'PHI', 29, 17.2, .88], ['WR', 'Tyreek Hill', 'MIA', 32, 12.4, .85]],
     hurts: [['QB', 'Baker Mayfield', 'TB', 31, 21.0, .92], ['QB', 'Tua Tagovailoa', 'MIA', 28, 15.9, .8], ['QB', 'Bryce Young', 'CAR', 25, 15.2, .9], ['RB', "De'Von Achane", 'MIA', 25, 18.9, .88], ['RB', 'Travis Etienne', 'JAX', 27, 14.8, .9],
       ['RB', 'Zach Charbonnet', 'SEA', 25, 10.8, .9], ['RB', 'Tyjae Spears', 'TEN', 25, 8.7, .85], ['RB', 'Khalil Herbert', 'CHI', 28, 5.0, .85], ['WR', 'Rome Odunze', 'CHI', 24, 12.6, .92], ['WR', 'Jerry Jeudy', 'CLE', 27, 12.3, .92],
       ['WR', 'Stefon Diggs', 'NE', 33, 12.1, .82], ['WR', 'Jakobi Meyers', 'LV', 30, 12.0, .92], ['WR', 'Adam Thielen', 'CAR', 36, 9.0, .85], ['WR', 'Amari Cooper', 'BUF', 32, 7.2, .85], ['TE', 'Mark Andrews', 'BAL', 31, 10.4, .85], ['TE', 'Dalton Kincaid', 'BUF', 27, 10.1, .85]],
@@ -31,7 +31,7 @@
     henrys: [['QB', 'Justin Herbert', 'LAC', 28, 19.8, .92], ['RB', 'Ashton Jeanty', 'LV', 22, 17.2, .95, [1, 23]], ['RB', 'Kareem Hunt', 'KC', 31, 9.6, .9], ['WR', 'Rashee Rice', 'KC', 26, 16.2, .8], ['WR', 'Xavier Worthy', 'KC', 23, 12.8, .92],
       ['WR', 'Jameson Williams', 'DET', 25, 14.0, .9], ['TE', 'Evan Engram', 'DEN', 32, 8.6, .8], ['RB', 'Jaylen Warren', 'PIT', 28, 11.4, .92], ['QB', 'Geno Smith', 'LV', 36, 15.0, .88], ['RB', 'Bhayshul Tuten', 'JAX', 23, 9.0, .9, [4, 23]],
       ['WR', 'Quentin Johnston', 'LAC', 25, 11.0, .9], ['TE', 'Jake Ferguson', 'DAL', 27, 9.8, .9], ['RB', 'Audric Estime', 'DEN', 23, 4.5, .9]],
-    chubb: [['QB', 'Trevor Lawrence', 'JAX', 27, 17.0, .85], ['RB', 'Kyren Williams', 'LAR', 26, 17.4, .92], ['RB', 'Joe Mixon', 'HOU', 30, 13.5, .82], ['WR', 'Jaxon Smith-Njigba', 'SEA', 24, 19.4, .95], ['WR', 'Christian Watson', 'GB', 27, 10.2, .75],
+    chubb: [['QB', 'Trevor Lawrence', 'JAX', 27, 17.0, .85], ['RB', 'Kyren Williams', 'LAR', 26, 17.4, .92], ['RB', 'Isiah Pacheco', 'KC', 27, 11.5, .85], ['WR', 'Jaxon Smith-Njigba', 'SEA', 24, 19.4, .95], ['WR', 'Christian Watson', 'GB', 27, 10.2, .75],
       ['WR', 'Calvin Ridley', 'TEN', 32, 10.6, .88], ['TE', 'David Njoku', 'CLE', 30, 10.4, .85], ['RB', 'Nick Chubb', 'HOU', 31, 8.2, .82], ['QB', 'Daniel Jones', 'IND', 29, 16.4, .9], ['QB', 'Joe Flacco', 'CIN', 41, 13.0, .8],
       ['WR', 'Michael Pittman', 'IND', 29, 11.2, .92], ['RB', 'Blake Corum', 'LAR', 25, 7.4, .9], ['TE', 'Luke Musgrave', 'GB', 26, 4.1, .85]],
     purdy: [['QB', 'Brock Purdy', 'SF', 27, 18.4, .8], ['RB', 'David Montgomery', 'DET', 29, 13.2, .88], ['RB', 'Braelon Allen', 'NYJ', 22, 8.5, .9], ['WR', 'Drake London', 'ATL', 25, 17.0, .92], ['WR', 'Marvin Harrison Jr.', 'ARI', 24, 14.2, .92],
@@ -42,14 +42,15 @@
       ['WR', 'Darius Slayton', 'NYG', 30, 7.0, .9], ['RB', 'Antonio Gibson', 'NE', 28, 6.2, .9], ['TE', 'Zach Ertz', 'WAS', 36, 8.5, .9]],
     goff: [['QB', 'Michael Penix Jr.', 'ATL', 26, 16.6, .9], ['RB', 'TreVeyon Henderson', 'NE', 24, 13.4, .92, [2, 23]], ['RB', 'RJ Harvey', 'DEN', 25, 11.0, .9, [2, 23]], ['WR', 'Tetairoa McMillan', 'CAR', 23, 14.0, .92, [1, 23]], ['WR', 'Emeka Egbuka', 'TB', 24, 14.6, .92, [1, 23]],
       ['WR', 'Travis Hunter', 'JAX', 23, 11.2, .9, [1, 23]], ['TE', 'Colston Loveland', 'CHI', 22, 9.8, .9, [1, 23]], ['QB', 'J.J. McCarthy', 'MIN', 23, 15.0, .85], ['RB', 'Will Shipley', 'PHI', 24, 6.2, .9], ['WR', 'Jermaine Burton', 'CIN', 25, 5.0, .85],
-      ['TE', 'Isaiah Likely', 'BAL', 26, 8.8, .9], ['TE', "Ja'Tavion Sanders", 'CAR', 23, 5.8, .9], ['RB', 'MarShawn Lloyd', 'GB', 25, 4.0, .75]]
+      ['TE', 'Isaiah Likely', 'BAL', 26, 8.8, .9], ['TE', "Ja'Tavion Sanders", 'CAR', 23, 5.8, .9], ['RB', 'MarShawn Lloyd', 'GB', 25, 4.0, .75],
+      ['QB', 'Bo Nix', 'DEN', 26, 19.6, .95], ['WR', "Wan'Dale Robinson", 'NYG', 25, 11.9, .9], ['RB', 'Jaylen Wright', 'MIA', 23, 7.2, .88], ['RB', 'Javonte Williams', 'DAL', 26, 13.1, .9], ['TE', 'Ben Sinnott', 'WAS', 24, 4.8, .9]]
   };
   var KEYS = ['syndicate', 'kelce', 'airplane', 'jj', 'mustards', 'hurts', 'lamb', 'henrys', 'chubb', 'purdy', 'puka', 'goff'];
   var NAMES = { syndicate: ['The Gridiron Syndicate', 'SYN'], kelce: ['By the Beard of Zeus', 'ZEU'], airplane: ['Threat Level Midnight', 'TLM'], jj: ['Kind of a Big Deal', 'KBD'], mustards: ['To Infinity & Bijan', 'BIJ'], hurts: ['Hurts Locker', 'HRT'],
     lamb: ['CMC Hammer', 'CMC'], henrys: ['Stroud 9', 'STR'], chubb: ['Feats of Strength', 'FOS'], purdy: ['Los Pollos Hermanos', 'LPH'], puka: ['Sex Panthers', 'SXP'], goff: ['You Underestimate My Bowers', 'YUB'] };
   var REC = { syndicate: '5-1', kelce: '4-2', airplane: '1-5', jj: '3-3', mustards: '5-1', hurts: '2-4', lamb: '5-1', henrys: '4-2', chubb: '3-3', purdy: '1-5', puka: '2-4', goff: '1-5' }; // through Week 6, from Standings
   // picks moved by trade: id -> current owner
-  var MOVED = { '2027 R2 hurts': 'syndicate', '2028 R3 syndicate': 'kelce', '2027 R1 goff': 'lamb', '2028 R2 lamb': 'airplane', '2027 R3 kelce': 'henrys' };
+  var MOVED = { '2027 R2 hurts': 'syndicate', '2028 R3 syndicate': 'kelce', '2027 R1 mustards': 'goff', '2027 R2 mustards': 'goff', '2028 R1 mustards': 'goff', '2028 R2 mustards': 'purdy', '2028 R2 lamb': 'airplane', '2027 R3 kelce': 'henrys' };
   // league-market adjustment (Fanball trades + startup ADP); 1 = market agrees with the model
   var MARKET = { 'Malik Nabers': 1.12, 'Brock Bowers': 1.1, 'Ashton Jeanty': 1.12, 'Drake Maye': 1.1, 'Travis Hunter': 1.15, 'Christian McCaffrey': 0.85, 'Aaron Rodgers': 0.6, 'Joe Flacco': 0.6, 'Geno Smith': 0.8, 'Travis Kelce': 0.8, 'Puka Nacua': 1.06, 'Jayden Daniels': 1.06 };
 
@@ -166,8 +167,8 @@
     return { d: d, teams: T, keys: KEYS, ranked: ranked, repl: Rp, medNow: mNow, medFut: mFut, players: all };
   }
   // weekly team value, Weeks 1-7 (illustrative history; Week 7 = today's value). Trades mark the week value moved.
-  var EVENTS = { lamb: [3, 'Got YUB’s 2027 1st'], goff: [3, 'Sent 2027 1st to CMC'], syndicate: [4, 'Got HRT’s 2027 2nd'], hurts: [4, 'Sent 2027 2nd to SYN'], airplane: [5, 'Got CMC’s 2028 2nd'] };
-  var DRIFT = { syndicate: -.05, kelce: .07, airplane: .1, jj: .09, mustards: .02, hurts: .08, lamb: -.08, henrys: -.04, chubb: .01, purdy: .03, puka: .02, goff: -.06 };
+  var EVENTS = { mustards: [4, 'Sent 2027 and 2028 1sts to YUB for Derrick Henry and Davante Adams; got Saquon and Tyreek from SYN'], goff: [4, 'Got BIJ’s 2027 and 2028 1sts'], syndicate: [5, 'Got HRT’s 2027 2nd'], hurts: [5, 'Sent 2027 2nd to SYN'], airplane: [3, 'Got CMC’s 2028 2nd'] };
+  var DRIFT = { syndicate: -.05, kelce: .07, airplane: .1, jj: .09, mustards: .1, hurts: .08, lamb: -.08, henrys: -.04, chubb: .01, purdy: .03, puka: .02, goff: -.12 };
   function history(res) {
     var H = {};
     res.keys.forEach(function (k, ki) {
@@ -175,12 +176,13 @@
       for (var w = 1; w <= 7; w++) {
         var back = (7 - w) / 6, noise = Math.sin(ki * 3.1 + w * 1.7) * .012;
         var v = now * (1 + DRIFT[k] * back + noise * (w < 7 ? 1 : 0));
-        if (ev && w < ev[0]) v *= (k === 'lamb' || k === 'syndicate' || k === 'airplane') ? .955 : 1.045;
+        if (ev && w < ev[0]) v *= (k === 'goff' || k === 'syndicate' || k === 'airplane') ? .93 : 1.06;
         s.push(Math.round(v));
       }
       H[k] = { s: s, ev: ev || null };
     });
     return H;
   }
-  window.LMPDV = { compute: compute, history: history, keys: KEYS, names: NAMES, growth: growth };
+  function trend(h) { var s = h.s, ch = (s[6] - s[3]) / s[3]; return ch > .03 ? ['up', 'Rising', '+' + (ch * 100).toFixed(1) + '% over 3 weeks'] : ch < -.03 ? ['dn', 'Falling', (ch * 100).toFixed(1) + '% over 3 weeks'] : ['fl', 'Steady', (ch >= 0 ? '+' : '') + (ch * 100).toFixed(1) + '% over 3 weeks']; }
+  window.LMPDV = { trend: trend, compute: compute, history: history, keys: KEYS, names: NAMES, growth: growth };
 })();

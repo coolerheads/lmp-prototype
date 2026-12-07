@@ -242,6 +242,14 @@ button{font-family:inherit;cursor:pointer}
 .xb{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#FFB547;color:#0A0C10;font-size:12px;font-weight:800}
 .xpro{display:inline-flex;align-items:center;height:16px;padding:0 5px;margin-left:5px;border-radius:4px;background:linear-gradient(90deg,#2F5BFF,#7B5CFF);color:#fff;font-size:9px;font-weight:800;letter-spacing:.04em;vertical-align:2px}
 .ci .xbd{position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#FFB547;color:#0A0C10;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.sth.dvc,.sr.dvc{grid-template-columns:34px minmax(200px,1fr) 62px 46px 72px 58px 60px 66px 72px 56px 54px 50px 86px}
+.dvc-v{display:flex;align-items:center;justify-content:flex-end;gap:6px;color:var(--tx);text-decoration:none;font-family:'Saira Condensed',sans-serif}
+.dvc-v b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.dvc-v i{font-style:normal;font-size:10px}
+.dvc-v i.up{color:var(--up)}.dvc-v i.dn{color:var(--dn)}.dvc-v i.fl{color:var(--dim)}
+.dvc-v:hover b{color:var(--vt)}
+.dvc-t{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--mut2)}
+.dvc-tag{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:5px;background:rgba(201,162,74,.18);color:#8A6A1C;font-size:9px;font-weight:800;letter-spacing:.06em}
 .dvtab-p{display:inline-flex;align-items:center;height:16px;margin-left:4px;padding:0 5px;border-radius:4px;background:linear-gradient(90deg,#2F5BFF,#7B5CFF);color:#fff;font-size:9px;font-weight:800;letter-spacing:.04em;vertical-align:1px}
 </style>
 </helmet>
@@ -404,11 +412,12 @@ button{font-family:inherit;cursor:pointer}
 <sc-for list="{{groupings}}" as="v" hint-placeholder-count="2"><button class="{{v.cls}}" onClick="{{v.pick}}">{{v.label}}</button></sc-for>
 </div>
 <span style="font-size: 12px; color: var(--mut)">Click any column to sort · All-play = your record if you played every team every week</span>
+<sc-if value="{{isComm}}"><span class="dvc-t"><span class="dvc-tag">COMMISSIONER</span>Dynasty value column<span class="seg sm"><sc-for list="{{dvColOpts}}" as="o" hint-placeholder-count="2"><button class="{{o.cls}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></span></span></sc-if>
 </div>
 <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
 <sc-if value="{{g.plainHead}}"><div class="divh"><span class="dvbar" style="background: {{g.c}}"></span>{{g.name}}<span>{{g.sub}}</span></div></sc-if>
 <sc-if value="{{g.bannerHead}}"><div class="{{g.banCls}}"><sc-if value="{{g.isBarb}}"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#3a2a1a" stroke-width="3" stroke-linecap="round"><path d="M9 33 31 9"></path><path d="M31 33 9 9"></path></g><path d="M27 6c4-1 8 3 7 7l-5 1-3-3z" fill="#c9c2b6" stroke="#7a1410" stroke-width="1.4"></path><path d="M13 6C9 5 5 9 6 13l5 1 3-3z" fill="#c9c2b6" stroke="#7a1410" stroke-width="1.4"></path></svg></sc-if><sc-if value="{{g.isGlad}}"><svg width="40" height="34" viewBox="0 0 44 36" fill="#e9c063" aria-hidden="true"><path d="M22 33C12 31 6 23 7 12" fill="none" stroke="#e9c063" stroke-width="1.8"></path><path d="M22 33c10-2 16-10 15-21" fill="none" stroke="#e9c063" stroke-width="1.8"></path><ellipse cx="7" cy="12" rx="2.2" ry="4.2" transform="rotate(-10 7 12)"></ellipse><ellipse cx="8" cy="19" rx="2.2" ry="4.2" transform="rotate(-35 8 19)"></ellipse><ellipse cx="12" cy="25" rx="2.2" ry="4.2" transform="rotate(-55 12 25)"></ellipse><ellipse cx="17" cy="30" rx="2.2" ry="4.2" transform="rotate(-75 17 30)"></ellipse><ellipse cx="37" cy="12" rx="2.2" ry="4.2" transform="rotate(10 37 12)"></ellipse><ellipse cx="36" cy="19" rx="2.2" ry="4.2" transform="rotate(35 36 19)"></ellipse><ellipse cx="32" cy="25" rx="2.2" ry="4.2" transform="rotate(55 32 25)"></ellipse><ellipse cx="27" cy="30" rx="2.2" ry="4.2" transform="rotate(75 27 30)"></ellipse></svg></sc-if><span class="dn">{{g.bname}}</span><span class="ds">{{g.sub}}</span></div></sc-if>
-<div class="sth">
+<div class="{{sthCls}}">
 <sc-for list="{{stdCols}}" as="c" hint-placeholder-count="12"><button class="{{c.cls}}" onClick="{{c.pick}}" title="{{c.tip}}">{{c.label}}<span class="ar">{{c.arrow}}</span></button></sc-for>
 </div>
 <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="6">
@@ -426,6 +435,7 @@ button{font-family:inherit;cursor:pointer}
 <span class="c">{{r.apPct}}</span>
 <span class="c">{{r.faab}}</span>
 <span class="c"><span class="{{r.stkCls}}">{{r.stk}}</span></span>
+<sc-if value="{{r.showDv}}"><a class="dvc-v" href="/values" title="{{r.dvTip}}"><b>{{r.dvV}}</b><i class="{{r.dvTc}}">{{r.dvTi}}</i></a></sc-if>
 </div>
 </sc-for>
 </sc-for>
@@ -608,7 +618,12 @@ var STD = [['rank', '#', 'l', null], ['team', 'Team', 'l', null], ['wl', 'W-L', 
 ['pf', 'PTS', '', function (s) { return s.pf; }], ['pb', 'PB', '', function (s) { return s.pf; }], ['avg', 'AVG', '', function (s) { return s.pf; }],
 ['pa', 'AVG PA', '', function (s) { return -s.pa; }], ['ap', 'ALL-PLAY', '', function (s) { return s.app; }], ['app', 'AP %', '', function (s) { return s.app; }],
 ['faab', 'FAAB', '', function (s) { return FAAB[s.k]; }], ['stk', 'STRK', '', function (s) { return (s.stk[0] === 'W' ? 1 : -1) * parseInt(s.stk.slice(1), 10); }]];
-var TIPS = { gb: 'Games behind the leader', pb: 'Points behind the leader', pa: 'Average points against', ap: 'All-play record: your record if you played every team every week', app: 'All-play win %', faab: 'FAAB remaining of $100', stk: 'Current streak' };
+var GL = {}; try { GL = JSON.parse(localStorage.getItem('lmp_global') || '{}') || {}; } catch (e) {}
+var dvOn = GL.dvcol !== 'off' && !!window.LMPDV, isComm = (GL.who || 'commish') === 'commish';
+var DVR = dvOn ? window.LMPDV.compute({}) : null, DVH = dvOn ? window.LMPDV.history(DVR) : null;
+function dvK(v) { return v >= 10000 ? (v / 1000).toFixed(1) + 'k' : v.toLocaleString('en-US'); }
+if (dvOn) STD.push(['dv', 'DYN VALUE', '', function (s) { return DVR.teams[s.k].total; }]);
+var TIPS = { dv: 'Dynasty value: this season plus the next three, and picks. Opens Dynasty Values.', gb: 'Games behind the leader', pb: 'Points behind the leader', pa: 'Average points against', ap: 'All-play record: your record if you played every team every week', app: 'All-play win %', faab: 'FAAB remaining of $100', stk: 'Current streak' };
 function cols(defs, prefix) {
 return defs.map(function (c) {
 var on = sk === c[0], sortable = !!c[3] || c[0] === 'rank';
@@ -627,7 +642,9 @@ var s = S[k], L = S[lead];
 var gb = ((L.w - s.w) + (s.l - L.l)) / 2, pb = L.pf - s.pf;
 return { rank: i + 1, t: tmS(k), wl: rec(s.w, s.l), gb: gb === 0 ? '—' : (gb % 1 ? gb.toFixed(1) : gb), pf: f1(s.pf), pb: pb <= 0 ? '—' : f1(pb),
 avg: f1(s.pf / NW), avgPa: f1(s.pa / NW), ap: rec(s.apw, s.apl), apPct: pct(s.app), faab: '$' + FAAB[k], stk: s.stk, stkCls: 'stk ' + (s.stk[0] === 'W' ? 'w' : 'l'),
-cls: 'sr' + (plates ? ' pl' : '') + (k === 'syndicate' ? ' me' : ''), divLead: false, cutAbove: showCut };
+cls: 'sr' + (dvOn ? ' dvc' : '') + (plates ? ' pl' : '') + (k === 'syndicate' ? ' me' : ''), divLead: false, cutAbove: showCut,
+showDv: dvOn, dvV: dvOn ? dvK(DVR.teams[k].total) : '', dvTc: dvOn ? window.LMPDV.trend(DVH[k])[0] : '', dvTi: dvOn ? ({ up: '▲', dn: '▼', fl: '–' })[window.LMPDV.trend(DVH[k])[0]] : '',
+dvTip: dvOn ? DVR.teams[k].total.toLocaleString('en-US') + ' · #' + DVR.teams[k].rank + ' in dynasty value · ' + window.LMPDV.trend(DVH[k])[1] + ' (' + window.LMPDV.trend(DVH[k])[2] + ')' : '' };
 }
 var groups;
 if (grouping === 'div') {
@@ -697,6 +714,8 @@ groupings: [['div', 'By division'], ['league', 'League']].map(function (v) { ret
 isStd: view === 'std', isAdv: view === 'adv', prem: prem, plates: plates, noPlates: !plates,
 tiers: [['free', 'Standard'], ['premium', 'Premium']].map(function (k) { return { label: k[1], cls: k[0] === tier ? 'pbtn on' : 'pbtn', pick: function () { self.setState({ tier: k[0] }); } }; }),
 platesT: [['on', 'On'], ['off', 'Off']].map(function (k) { return { label: k[1], cls: ((st.plates || 'on') === k[0]) ? 'pbtn on' : 'pbtn', pick: function () { self.setState({ plates: k[0] }); } }; }),
+sthCls: 'sth' + (dvOn ? ' dvc' : ''), isComm: isComm,
+dvColOpts: [['on', 'Show'], ['off', 'Hide']].map(function (o) { return { label: o[1], cls: (dvOn ? 'on' : 'off') === o[0] ? 'on' : '', pick: function () { try { var g = JSON.parse(localStorage.getItem('lmp_global') || '{}') || {}; g.dvcol = o[0]; localStorage.setItem('lmp_global', JSON.stringify(g)); } catch (e) {} self.setState({ dvc: o[0] }); } }; }),
 stdCols: cols(STD), groups: groups, advCols: cols(ADV), adv: adv, supers: supers,
 grid: grid, gridWeeks: gridWeeks, gridAvg: gridAvg, avgPf: avgPf,
 themes: [['dark', 'Dark'], ['light', 'Light']].map(function (k) { return { label: k[1], cls: k[0] === theme ? 'pbtn on' : 'pbtn', pick: function () { self.setState({ theme: k[0] }); } }; }),
