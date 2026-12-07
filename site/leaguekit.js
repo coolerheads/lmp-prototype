@@ -391,6 +391,24 @@
     ov.addEventListener('click', function (e) { if (e.target === ov) done(); });
   }
 
+  // Pro spots on pages that are otherwise free: labeled, partly blurred, one tap to the Pro page
+  function proLocks(root) {
+    var free = O.pro === 'free';
+    if (location.pathname === '/playoffs') {
+      root.querySelectorAll('.pfth span.r').forEach(function (h) { if (!h.querySelector('.pl-pro')) h.insertAdjacentHTML('afterbegin', '<em class="pl-pro">PRO</em>'); });
+      var path = root.querySelector('aside.pfpath'), pick = null;
+      root.querySelectorAll('section.ctp').forEach(function (sx) { if (!pick && sx.querySelector('.pfpk')) pick = sx; });
+      [[path, 'Your path to the playoffs', 'Your odds, what clinches it and who to root for each week.'], [pick, 'Pick the winners', 'Play out the last weeks and watch the odds, seeds and bracket move.']].forEach(function (x) {
+        var el = x[0]; if (!el) return;
+        el.classList.toggle('pl-locked', free);
+        var lk = el.querySelector(':scope > .pl-lk');
+        if (free && !lk) el.insertAdjacentHTML('beforeend', '<div class="pl-lk"><span class="promk">PRO</span><b>' + x[1] + '</b><span>' + x[2] + '</span><a class="wz-btn" href="/pro">See Fanball Pro</a></div>');
+        if (!free && lk) lk.remove();
+      });
+      root.classList.toggle('pl-free', free);
+    }
+  }
+
   // ---------- per-render hook (called from rt.js) ----------
   // team names that have a franchise page become links to it
   var TLINK = { 'Hurts Locker': 'hurts', 'By the Beard of Zeus': 'kelce', 'Threat Level Midnight': 'airplane', 'The Gridiron Syndicate': 'syndicate', 'Gridiron Syndicate': 'syndicate' };
@@ -407,6 +425,7 @@
     decorate: function (root, o) {
       O = o || O;
       if (O.pro === 'free' && location.pathname !== '/pro' && !offerSeen()) setTimeout(showOffer, 400);
+      proLocks(root);
       linkTeams(root);
       var bell = root.querySelector('header button[aria-label="Notifications"]');
       if (bell && !(bell.previousElementSibling && bell.previousElementSibling.classList.contains('rs-gear'))) {

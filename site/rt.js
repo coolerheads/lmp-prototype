@@ -50,7 +50,7 @@
     'Playoffs': '/playoffs', 'Record book': '/history', 'Offseason': '/offseason', 'LeagueSafe': '/clubhouse?ct=money', 'Review offer': '/trades', 'Review': '/trades', 'Open lineup': '/franchise',
     'Review claims': '/claims', 'Reply': '/clubhouse', 'Opening the Clubhouse': '/clubhouse', 'Team Premium': '/premium', 'Go to Trades': '/trades', 'Open the record book': '/history',
     'Trade': '/trades', 'Propose a trade': '/trades', 'Offer trade': '/trades', 'Trade a pick': '/trades', 'Box score': '/live', 'See the correction': '/commish', 'Closes the card': 'back',
-    'Notification settings': '/notifications?nview=set', 'Fix a record': '/commish'
+    'Notification settings': '/notifications?nview=set', 'Open Game Plan': '/gameplan', 'Fix a record': '/commish'
   };
   var PLAYERS = window.LMP_PLAYERS || {};
 

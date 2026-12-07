@@ -8,7 +8,7 @@
   // [pos, name, nfl, age, ppg, avail, rookie?: [draftRound, careerGames]]
   var R = {
     syndicate: [['QB', 'Jalen Hurts', 'PHI', 28, 21.5, .92], ['RB', 'Bijan Robinson', 'ATL', 24, 20.8, .95], ['RB', 'Jahmyr Gibbs', 'DET', 24, 20.1, .94], ['WR', "Ja'Marr Chase", 'CIN', 26, 21.0, .95], ['WR', 'CeeDee Lamb', 'DAL', 27, 17.6, .93],
-      ['RB', 'Jonathan Taylor', 'IND', 27, 17.9, .88], ['QB', 'C.J. Stroud', 'HOU', 25, 16.8, .92], ['QB', 'Dak Prescott', 'DAL', 33, 17.5, .8], ['RB', 'James Cook', 'BUF', 27, 15.9, .92],
+      ['RB', 'Jonathan Taylor', 'IND', 27, 17.9, .88], ['RB', 'Saquon Barkley', 'PHI', 29, 17.2, .88], ['WR', 'Tyreek Hill', 'MIA', 32, 12.4, .85], ['QB', 'C.J. Stroud', 'HOU', 25, 16.8, .92], ['QB', 'Dak Prescott', 'DAL', 33, 17.5, .8], ['RB', 'James Cook', 'BUF', 27, 15.9, .92],
       ['WR', 'DK Metcalf', 'SEA', 28, 13.1, .88], ['TE', 'Sam LaPorta', 'DET', 25, 10.9, .88], ['TE', 'Travis Kelce', 'KC', 37, 9.8, .9], ['WR', 'Rashod Bateman', 'BAL', 27, 11.2, .9], ['RB', 'Chase Brown', 'CIN', 26, 14.6, .92]],
     kelce: [['QB', 'Josh Allen', 'BUF', 30, 24.1, .95], ['RB', 'Christian McCaffrey', 'SF', 30, 16.5, .7], ['RB', 'Josh Jacobs', 'GB', 28, 15.8, .9], ['WR', 'Garrett Wilson', 'NYJ', 26, 14.9, .92], ['WR', 'Nico Collins', 'HOU', 27, 15.8, .85],
       ['WR', 'DeVonta Smith', 'PHI', 28, 12.8, .9], ['TE', 'George Kittle', 'SF', 33, 12.6, .82], ['RB', 'Rachaad White', 'TB', 27, 9.1, .9], ['QB', 'Jordan Love', 'GB', 28, 17.4, .88], ['WR', 'Jalen McMillan', 'TB', 25, 8.4, .88],
@@ -19,9 +19,9 @@
     jj: [['QB', 'Lamar Jackson', 'BAL', 29, 23.2, .92], ['RB', 'Alvin Kamara', 'NO', 31, 13.6, .85], ['RB', 'James Conner', 'ARI', 31, 12.1, .78], ['WR', 'Mike Evans', 'TB', 33, 12.9, .8], ['WR', 'Chris Olave', 'NO', 26, 13.0, .8],
       ['WR', 'DJ Moore', 'CHI', 29, 11.4, .92], ['TE', 'Kyle Pitts', 'ATL', 26, 9.6, .9], ['RB', 'Tony Pollard', 'TEN', 29, 11.2, .92], ['QB', 'Anthony Richardson', 'IND', 24, 12.0, .7], ['RB', 'Tyler Allgeier', 'ATL', 26, 7.9, .92],
       ['WR', 'Josh Downs', 'IND', 25, 11.0, .88], ['TE', 'Hunter Henry', 'NE', 34, 8.2, .88], ['WR', 'Jalen Coker', 'CAR', 25, 7.0, .9]],
-    mustards: [['QB', 'Joe Burrow', 'CIN', 30, 22.4, .85], ['QB', 'Matthew Stafford', 'LAR', 39, 17.2, .9], ['RB', 'Derrick Henry', 'BAL', 33, 18.6, .92], ['RB', 'Chuba Hubbard', 'CAR', 27, 14.2, .92], ['RB', 'Aaron Jones', 'MIN', 32, 13.8, .85],
-      ['RB', 'Joe Mixon', 'HOU', 30, 13.5, .82], ['WR', 'Amon-Ra St. Brown', 'DET', 27, 19.8, .95], ['WR', 'Davante Adams', 'LAR', 34, 15.0, .9], ['WR', 'Tee Higgins', 'CIN', 27, 14.0, .82], ['WR', 'Courtland Sutton', 'DEN', 31, 13.2, .92],
-      ['TE', 'Jonnu Smith', 'PIT', 31, 9.9, .9], ['TE', 'Mike Gesicki', 'CIN', 31, 7.5, .9], ['RB', 'Saquon Barkley', 'PHI', 29, 17.2, .88], ['WR', 'Tyreek Hill', 'MIA', 32, 12.4, .85]],
+    mustards: [['QB', 'Joe Burrow', 'CIN', 30, 22.4, .85], ['QB', 'Matthew Stafford', 'LAR', 39, 19.4, .92], ['RB', 'Derrick Henry', 'BAL', 33, 20.6, .94], ['RB', 'Chuba Hubbard', 'CAR', 27, 14.2, .92], ['RB', 'Aaron Jones', 'MIN', 32, 13.8, .85],
+      ['RB', 'Joe Mixon', 'HOU', 30, 13.5, .82], ['WR', 'Amon-Ra St. Brown', 'DET', 27, 19.8, .95], ['WR', 'Davante Adams', 'LAR', 34, 16.4, .92], ['WR', 'Tee Higgins', 'CIN', 27, 14.0, .82], ['WR', 'Courtland Sutton', 'DEN', 31, 13.2, .92],
+      ['TE', 'Jonnu Smith', 'PIT', 31, 9.9, .9], ['TE', 'Mike Gesicki', 'CIN', 31, 7.5, .9], ['WR', 'Cooper Kupp', 'SEA', 33, 14.6, .88], ['RB', 'Austin Ekeler', 'WAS', 31, 10.5, .85]],
     hurts: [['QB', 'Baker Mayfield', 'TB', 31, 21.0, .92], ['QB', 'Tua Tagovailoa', 'MIA', 28, 15.9, .8], ['QB', 'Bryce Young', 'CAR', 25, 15.2, .9], ['RB', "De'Von Achane", 'MIA', 25, 18.9, .88], ['RB', 'Travis Etienne', 'JAX', 27, 14.8, .9],
       ['RB', 'Zach Charbonnet', 'SEA', 25, 10.8, .9], ['RB', 'Tyjae Spears', 'TEN', 25, 8.7, .85], ['RB', 'Khalil Herbert', 'CHI', 28, 5.0, .85], ['WR', 'Rome Odunze', 'CHI', 24, 12.6, .92], ['WR', 'Jerry Jeudy', 'CLE', 27, 12.3, .92],
       ['WR', 'Stefon Diggs', 'NE', 33, 12.1, .82], ['WR', 'Jakobi Meyers', 'LV', 30, 12.0, .92], ['WR', 'Adam Thielen', 'CAR', 36, 9.0, .85], ['WR', 'Amari Cooper', 'BUF', 32, 7.2, .85], ['TE', 'Mark Andrews', 'BAL', 31, 10.4, .85], ['TE', 'Dalton Kincaid', 'BUF', 27, 10.1, .85]],
@@ -167,7 +167,7 @@
     return { d: d, teams: T, keys: KEYS, ranked: ranked, repl: Rp, medNow: mNow, medFut: mFut, players: all };
   }
   // weekly team value, Weeks 1-7 (illustrative history; Week 7 = today's value). Trades mark the week value moved.
-  var EVENTS = { mustards: [4, 'Sent 2027 and 2028 1sts to YUB for Derrick Henry and Davante Adams; got Saquon and Tyreek from SYN'], goff: [4, 'Got BIJ’s 2027 and 2028 1sts'], syndicate: [5, 'Got HRT’s 2027 2nd'], hurts: [5, 'Sent 2027 2nd to SYN'], airplane: [3, 'Got CMC’s 2028 2nd'] };
+  var EVENTS = { mustards: [4, 'Sent 2027 and 2028 1sts to YUB for Derrick Henry and Davante Adams'], goff: [4, 'Got BIJ’s 2027 and 2028 1sts'], syndicate: [5, 'Got HRT’s 2027 2nd'], hurts: [5, 'Sent 2027 2nd to SYN'], airplane: [3, 'Got CMC’s 2028 2nd'] };
   var DRIFT = { syndicate: -.05, kelce: .07, airplane: .1, jj: .09, mustards: .1, hurts: .08, lamb: -.08, henrys: -.04, chubb: .01, purdy: .03, puka: .02, goff: -.12 };
   function history(res) {
     var H = {};

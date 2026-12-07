@@ -1397,6 +1397,7 @@ var ATT = [
 ['a1', 'Lineup', '#F59E0B', 'Justin Tucker is questionable tonight', 'Plays at 8:20 PM in your K slot. Free agent Ka’imi Fairbairn projects 8.1.', [['Swap in Fairbairn', 1, 'Done. Fairbairn is your kicker; Tucker was dropped.'], ['Keep Tucker', 0, 'Got it. Tucker stays in your lineup.']], 'all'],
 ['a2', 'Trade offer', '#8B5CF6', '@jetpackjeff sent you an offer', 'Justin Jefferson for CeeDee Lamb and Bijan Robinson. Expires in 22 hours.', [['Review', 1, null], ['Decline', 0, 'Declined. @jetpackjeff was notified.']], 'all'],
 ['a3', 'Commissioner', '#C9A24A', 'A trade needs your review', 'Feats of Strength and Stroud 9. Review window ends Mon 8:00 PM.', [['Approve', 1, 'Approved and posted to the league.'], ['Veto', 0, null]], 'comm'],
+['a5', 'All leagues', '#7B5CFF', 'Travis Kelce is questionable in 2 of your leagues', 'Sunday 4:25 PM game. Sam LaPorta is on your bench in Empire and Superflex' + ((window.LMPPRO && window.LMPPRO() === 'free') ? '. Pro swaps both in one tap.' : ' and projects 9.1.'), (window.LMPPRO && window.LMPPRO() === 'free') ? [['Open Game Plan', 1, null]] : [['Swap Both', 1, 'Done. LaPorta starts in Empire and Superflex.'], ['Open Game Plan', 0, null]], 'all'],
 ['a4', 'Waivers', '#14B8A6', '1 waiver claim pending', 'Tyler Allgeier for $14 FAAB. Waivers run Wed at 3:00 AM.', [['Review claims', 0, null]], 'mem']
 ].filter(function (a) { return a[6] === 'all' || (a[6] === 'comm') === isComm; });
 // alerts: acting on one shows a confirmation for a moment, then it clears out of the strip

@@ -330,6 +330,42 @@ button.wv:hover{background:rgba(255,181,71,.32)}
 .pos.bn,.pos2.bn{background:linear-gradient(#5A6275,#5A6275) left bottom/100% 4px no-repeat,var(--tagbg) !important;color:rgba(255,255,255,.6) !important}
 /* ===== Position tags: smaller size (final) ===== */
 .pos,.pos2{min-width:34px !important;height:18px !important;padding:0 5px 3px !important;border-radius:3px 3px 1px 1px;font-size:9.5px !important;letter-spacing:.04em;background-size:100% 3px,auto !important}
+.fa-adv{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--tintbd)}
+.fa-adv .fa-t{flex:1;min-width:0}.fa-adv b{display:block;font-size:14px}.fa-adv small{display:block;margin-top:2px;font-size:12px;line-height:1.4;color:var(--mut2)}
+.fa-adv.locked .fa-t{filter:blur(4px);user-select:none}
+/* exposure (Pro) */
+.ptab .tpro{display:inline-flex;align-items:center;height:16px;padding:0 5px;border-radius:4px;background:linear-gradient(90deg,#2F5BFF,#7B5CFF);color:#fff;font-family:'Saira',sans-serif;font-size:9px;font-weight:800;letter-spacing:.05em;align-self:center}
+.ex-w{position:relative;padding:14px 0 6px}
+.ex-w.locked .ex-in{filter:blur(6px);pointer-events:none;user-select:none}
+.ex-lk{position:absolute;left:50%;top:120px;transform:translateX(-50%);z-index:3;width:420px;max-width:92%;padding:18px 20px;border-radius:14px;background:var(--card);box-shadow:0 20px 50px -18px rgba(0,0,0,.35),inset 0 0 0 1px var(--ln);text-align:center}
+.ex-lk b{display:block;font-size:16px}.ex-lk p{margin:6px 0 12px;font-size:13px;line-height:1.45;color:var(--mut2)}
+.ex-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ex-tile{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border-radius:12px;background:var(--sub)}
+.ex-tile .ex-k{font-size:11px;font-weight:800;letter-spacing:.07em;color:var(--dim)}
+.ex-tile b{font-size:18px}
+.ex-tile span:last-child{font-size:12.5px;color:var(--mut)}
+.ex-risk{display:flex;align-items:center;gap:12px;margin-top:12px;padding:11px 14px;border-radius:12px;background:rgba(245,165,36,.12);box-shadow:inset 0 0 0 1px rgba(245,165,36,.35);font-size:13.5px}
+.ex-risk>span:nth-child(2){flex:1}
+.ex-pro{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:5px;background:linear-gradient(90deg,#2F5BFF,#7B5CFF);color:#fff;font-size:10px;font-weight:800;letter-spacing:.05em}
+.ex-hd,.ex-r{display:grid;grid-template-columns:minmax(220px,1.4fr) minmax(200px,1.2fr) 84px 76px 84px minmax(160px,1fr);gap:12px;align-items:center}
+.ex-hd{margin-top:14px;padding:8px 4px;border-bottom:1px solid var(--ln);font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--dim)}
+.ex-hd .r,.ex-r .r{text-align:right}
+.ex-r{padding:9px 4px;border-bottom:1px solid var(--ln)}
+.ex-p{display:flex;align-items:center;gap:10px;min-width:0}
+.ex-p b{display:block;font-size:14px}.ex-p small{font-size:12px;color:var(--mut)}
+.ex-pos{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:22px;border-radius:6px;font-size:11px;font-weight:800}
+.ex-pos.QB{background:rgba(224,68,106,.15);color:#C2304F}.ex-pos.RB{background:rgba(15,163,126,.15);color:#0B8566}.ex-pos.WR{background:rgba(43,128,217,.15);color:#1F6CC0}.ex-pos.TE{background:rgba(224,122,22,.16);color:#B9600D}.ex-pos.K,.ex-pos.DST{background:var(--soft);color:var(--mut2)}
+.ex-st{display:inline-flex;align-items:center;height:16px;margin-left:6px;padding:0 5px;border-radius:4px;font-size:9px;font-weight:800;letter-spacing:.05em;vertical-align:1px}
+.ex-st.BYE{background:var(--soft);color:var(--mut2)}.ex-st.OUT{background:rgba(214,58,58,.14);color:var(--dn)}.ex-st.Q{background:rgba(245,165,36,.2);color:#8A5A00}
+.ex-lg{display:flex;flex-wrap:wrap;gap:4px}
+.ex-c{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:22px;padding:0 6px;border-radius:6px;font-size:10.5px;font-weight:800;color:#fff}
+.ex-c.bn{background:transparent!important;color:var(--mut2);box-shadow:inset 0 0 0 1.5px var(--ln2)}
+.ex-n{font-family:'Saira Condensed',sans-serif;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.ex-sh{display:flex;align-items:center;gap:10px}
+.ex-sh>span{flex:1;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.ex-sh i{display:block;height:100%;border-radius:4px;background:#2F5BFF}
+.ex-sh em{min-width:40px;font-style:normal;font-size:13px;font-weight:700;text-align:right}
+.ex-foot{margin-top:10px;font-size:11.5px;color:var(--dim)}
 </style>
 </helmet>
 <div class="ng" style="min-height: 100vh; background: #0F1218">
@@ -520,7 +556,7 @@ button.wv:hover{background:rgba(255,181,71,.32)}
 <!-- PLAYER LISTS: Free agents / Leaders / Trends -->
 <section class="card" style="padding: 0 18px 10px">
 <div class="ptabs" role="tablist">
-<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}<span class="tc">{{t.sub}}</span></button></sc-for>
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}<sc-if value="{{t.pro}}"><span class="tpro">PRO</span></sc-if><span class="tc">{{t.sub}}</span></button></sc-for>
 </div>
 <sc-if value="{{notTrend}}">
 <div class="fbar" style="margin-top: 14px">
@@ -629,6 +665,26 @@ button.wv:hover{background:rgba(255,181,71,.32)}
 </sc-for>
 </div>
 </sc-if>
+<!-- Exposure (Pro) -->
+<sc-if value="{{isExp}}">
+<div class="{{exp.wrap}}">
+<div class="ex-in">
+<div class="ex-tiles">
+<sc-for list="{{exp.tiles}}" as="t" hint-placeholder-count="3"><div class="ex-tile"><span class="ex-k">{{t.k}}</span><b>{{t.v}}</b><span>{{t.d}}</span></div></sc-for>
+</div>
+<sc-if value="{{exp.hasRisk}}"><div class="ex-risk"><span class="ex-pro">PRO</span><span><b>{{exp.riskT}}</b> {{exp.riskD}}</span><a class="btnp sm" href="/gameplan">Fix in Game Plan</a></div></sc-if>
+<div class="ex-hd"><span>PLAYER</span><span>YOUR LEAGUES</span><span class="r">ROSTERED</span><span class="r">STARTING</span><span class="r">WK 8 PTS</span><span>SHARE OF YOUR WEEK</span></div>
+<sc-for list="{{exp.rows}}" as="r" hint-placeholder-count="20">
+<div class="ex-r"><span class="ex-p"><span class="{{r.pcls}}">{{r.pos}}</span><span><b>{{r.name}}<sc-if value="{{r.hasSt}}"><span class="{{r.stCls}}" title="{{r.stTip}}">{{r.st}}</span></sc-if></b><small>{{r.nfl}}</small></span></span>
+<span class="ex-lg"><sc-for list="{{r.lg}}" as="l" hint-placeholder-count="3"><span class="{{l.cls}}" style="{{l.sty}}" title="{{l.tip}}">{{l.k}}</span></sc-for></span>
+<span class="r ex-n">{{r.n}} of 6</span><span class="r ex-n">{{r.starts}}</span><span class="r ex-n">{{r.pts}}</span>
+<span class="ex-sh"><span><i style="width: {{r.w}}"></i></span><em>{{r.share}}</em></span></div>
+</sc-for>
+<div class="ex-foot">Exposure counts every team you own on Fanball. Best ball counts all rostered players. Week 8 projections.</div>
+</div>
+<sc-if value="{{exp.locked}}"><div class="ex-lk"><b>See your exposure across every league</b><p>Which players your week rides on, and where one injury hits more than one lineup. Exposure is part of Fanball Pro.</p><a class="btnp" href="/pro">See Fanball Pro</a></div></sc-if>
+</div>
+</sc-if>
 </section>
 <footer style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 20px; border-top: 1px solid var(--ln); font-size: 13px; color: var(--dim)">
 <span>Fanball · Your league, your way</span>
@@ -649,6 +705,7 @@ button.wv:hover{background:rgba(255,181,71,.32)}
 <sc-if value="{{m.isClaim}}"><span style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span class="bidbox" aria-label="Your bid"><button onClick="{{m.minus}}" aria-label="Lower bid">−</button><span class="num">{{m.bidTxt}}</span><button onClick="{{m.plus}}" aria-label="Raise bid">+</button></span><span style="font-size: 10px; font-weight: 800; letter-spacing: .08em; color: var(--dim)">YOUR BID</span></span></sc-if>
 <sc-if value="{{m.notClaim}}"><span class="num" style="font-size: 20px; font-weight: 800">{{m.pts}}</span></sc-if>
 </div>
+<sc-if value="{{m.isClaim}}"><div class="{{m.adv.cls}}"><span class="ex-pro">PRO</span><span class="fa-t"><b>{{m.adv.t}}</b><small>{{m.adv.d}}</small></span><sc-if value="{{m.adv.can}}"><button class="btns sm" onClick="{{m.adv.use}}">Bid {{m.adv.v}}</button></sc-if><sc-if value="{{m.adv.lock}}"><a class="lnk" href="/pro">Get Pro</a></sc-if></div></sc-if>
 <sc-if value="{{m.isClaim}}">
 <div class="mlab">PUT THIS CLAIM IN</div>
 <div style="display: flex; flex-direction: column; gap: 4px">
@@ -848,6 +905,27 @@ var ROSTER = [
 ['BN', 'Chase Brown', 'RB', 'CIN', 'vs CLE · Sun 1:00 PM', 12.4, 7, '']
 ].filter(function (r) { return !dropped[r[1]]; });
 Object.keys(added).forEach(function (n) { var p = P.filter(function (x) { return x[0] === n; })[0]; if (p) ROSTER.push(['BN', p[0], p[1], p[2], p[4] + ' · ' + p[5], p[7], p[3], p[6]]); });
+// ===== Exposure (Pro): every player you own across your Fanball leagues =====
+function expView() {
+var X = window.LMPMY ? window.LMPMY.exposure() : { list: [], total: 1, leagues: [] }, PS = window.LMPPRO ? window.LMPPRO() : 'trial', locked = PS === 'free';
+var LGH = {}; X.leagues.forEach(function (l) { LGH[l[0]] = l; });
+var maxSh = Math.max.apply(null, X.list.map(function (p) { return p.share; }).concat([.01]));
+var rows = X.list.filter(function (p) { return p.n > 1 || p.share > .02; }).map(function (p) {
+return { name: p.name, pos: p.pos, pcls: 'ex-pos ' + p.pos, nfl: p.nfl, n: p.n, starts: p.starts, pts: p.pts ? p.pts.toFixed(1) : '0.0', share: (p.share * 100).toFixed(1) + '%', w: (p.share / maxSh * 100).toFixed(1) + '%',
+hasSt: !!p.status, st: p.status ? p.status[0] : '', stCls: 'ex-st ' + (p.status ? p.status[0] : ''), stTip: p.status ? p.status[1] : '',
+lg: p.lg.map(function (l) { var L = LGH[l.k]; return { k: l.k, cls: 'ex-c' + (l.start ? '' : ' bn'), sty: 'background: ' + L[3], tip: L[1] + (l.start ? ' · starting' : ' · bench') }; }) };
+});
+// best ball subs automatically, so only set lineups count as at risk
+function setStarts(p) { return p.lg.filter(function (l) { return l.start && l.k !== 'BB'; }).length; }
+var SHORT = { BYE: 'on bye', OUT: 'out', Q: 'questionable' };
+var risky = X.list.filter(function (p) { return p.status && setStarts(p) > 0; }), hit = risky.reduce(function (s, p) { return s + setStarts(p); }, 0);
+var top = X.list[0], big = X.list.slice().sort(function (a, b) { return b.share - a.share; })[0];
+return { wrap: 'ex-w' + (locked ? ' locked' : ''), locked: locked, rows: rows,
+tiles: [{ k: 'MOST EXPOSED', v: top ? top.name : '', d: top ? 'On ' + top.n + ' of your 6 teams, starting in ' + top.starts : '' },
+{ k: 'YOUR WEEK RIDES ON', v: big ? big.name : '', d: big ? (big.share * 100).toFixed(1) + '% of your projected points across every lineup' : '' },
+{ k: 'PROJECTED THIS WEEK', v: X.total.toFixed(1) + ' pts', d: 'Across ' + X.leagues.length + ' teams, Week 8 starters' }],
+hasRisk: hit > 0, riskT: hit + ' lineup spots need a fix:', riskD: risky.map(function (p) { var n = setStarts(p); return p.name + ' is ' + SHORT[p.status[0]] + ' and starting in ' + n + (n === 1 ? ' lineup' : ' lineups'); }).join(' · ') + '.' };
+}
 var mp = st.modal ? P.filter(function (x) { return x[0] === st.modal; })[0] : null, drop = st.drop || null;
 var roster = ROSTER.map(function (r, i) {
 var chip = r[0] === 'FLEX' ? 'pos2 flx' : (r[0] === 'SFLEX' ? 'pos2 sflx' : (r[0] === 'BN' ? 'pos2 bn' : 'pos2 p-' + r[0]));
@@ -863,6 +941,14 @@ if (isClaim) {
 var cm = { name: mp[0], pos: mp[1], pc: pcP[mp[1]], team: mp[2], opp: mp[4], kick: mp[5], pts: mp[7].toFixed(1), isClaim: true, notClaim: false,
 title: 'Place a claim', subT: win === 'claims' ? 'Players are locked until waivers run Wed 3:00 AM' : mp[0] + ' was dropped yesterday, so he is on waivers until Fri 9:00 PM. Claims on him run then.',
 blindTxt: win === 'claims' ? 'blind until waivers run Wed 3:00 AM' : 'blind until Fri 9:00 PM', hasPrev: !!prev, prevTxt: prev ? 'You already have him in group ' + prev.g + ' as choice ' + prev.i + ' at $' + prev.bid + '. This adds a second claim.' : '',
+adv: (function () {
+var PSx = window.LMPPRO ? window.LMPPRO() : 'trial', lockA = PSx === 'free';
+// suggested bid from this league's FAAB history: winning bids for similar adds (position, projection, how fast he is being added)
+var base = Math.max(1, Math.round(mp[7] * .55 + mp[9] * .22 + (mp[1] === 'RB' ? 2 : 0))), lo = Math.max(1, Math.round(base * .7)), hi = Math.round(base * 1.35), comp = mp[9] > 15 ? 3 : mp[9] > 8 ? 2 : 1;
+return { cls: 'fa-adv' + (lockA ? ' locked' : ''), lock: lockA, can: !lockA && bid !== base, v: '$' + base,
+t: 'Suggested bid: $' + base + (bid === base ? ' (your bid)' : ''), d: 'Similar ' + mp[1] + ' adds in The Empire League went for $' + lo + '–$' + hi + '. About ' + comp + (comp === 1 ? ' other team needs' : ' other teams need') + ' a ' + mp[1] + ' and has the FAAB to bid.',
+use: function () { self.setState({ bid: base }); } };
+})(),
 bidTxt: '$' + bid, minus: function () { self.setState({ bid: Math.max(0, bid - 1) }); }, plus: function () { self.setState({ bid: Math.min(FAAB, bid + 1) }); },
 quick: [0, 1, 5, 10, 15].map(function (v) { return { label: '$' + v, cls: 'qbid' + (v === bid ? ' on' : ''), pick: function () { self.setState({ bid: v }); } }; }),
 tgts: [{ k: 'new', label: 'New group', sub: GM.length ? 'Its own group, run after your other ' + GM.length + '. Pick who to drop below.' : 'Pick who to drop below.' }].concat(GM.map(function (g, gi) {
@@ -957,8 +1043,8 @@ posF: POS.map(function (p) { return { label: p, cls: p === posF ? 'on' : '', pic
 modes: [['proj', 'Projection'], ['stats', 'Stats']].map(function (k) { return { label: k[1], cls: k[0] === mode ? 'on' : '', pick: function () { self.setState({ mode: k[0] }); } }; }),
 weekLbl: mode === 'proj' ? 'Week 8' : 'Season',
 countLbl: tab === 'lead' && lview === 'weekly' ? 'Top ' + wrows.length + ' by points · ' + (range === 'season' ? 'Weeks 1–' + CW : 'Weeks ' + (w0 + 1) + '–' + CW) : rows.length + ' players · sorted by ' + ({ pts: 'points', own: '% rostered', add: '% added' })[sortK],
-tabs: [['fa', 'Free agents', 'available now'], ['lead', 'Leaders', 'every player'], ['trend', 'Trends', 'adds and drops']].map(function (t) { return { label: t[1], sub: t[2], cls: t[0] === tab ? 'ptab on' : 'ptab', pick: function () { self.setState({ tab: t[0], sort: 'pts' }); } }; }),
-isLead: tab === 'lead', isTrend: tab === 'trend', notTrend: tab !== 'trend',
+tabs: [['fa', 'Free agents', 'available now'], ['lead', 'Leaders', 'every player'], ['trend', 'Trends', 'adds and drops'], ['exp', 'My Exposure', 'all 6 leagues']].map(function (t) { return { label: t[1], sub: t[2], pro: t[0] === 'exp', cls: t[0] === tab ? 'ptab on' : 'ptab', pick: function () { self.setState({ tab: t[0], sort: 'pts' }); } }; }),
+isLead: tab === 'lead', isTrend: tab === 'trend', notTrend: tab !== 'trend' && tab !== 'exp', isExp: tab === 'exp', exp: expView(),
 showTable: tab === 'fa' || (tab === 'lead' && lview === 'stats'), showWeekly: tab === 'lead' && lview === 'weekly', showModes: tab === 'fa' || (tab === 'lead' && lview === 'stats'),
 lviews: [['weekly', 'Points by week'], ['stats', 'Season stats']].map(function (k) { return { label: k[1], cls: k[0] === lview ? 'on' : '', pick: function () { self.setState({ lview: k[0] }); } }; }),
 ranges: [['last3', 'Last 3'], ['last5', 'Last 5'], ['season', 'Season']].map(function (k) { return { label: k[1], cls: k[0] === range ? 'on' : '', pick: function () { self.setState({ range: k[0] }); } }; }),
