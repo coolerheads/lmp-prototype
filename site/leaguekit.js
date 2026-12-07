@@ -350,6 +350,29 @@
   }
   function flash(m) { var f = document.createElement('div'); f.className = 'dc-flash'; f.textContent = m; document.body.appendChild(f); setTimeout(function () { f.remove(); }, 2800); }
 
+  // ---------- Fanball Pro trial chip (header) + recap popover ----------
+  var RECAP = [['Optimizer', 'Set 4 lineups for you', '+11.6 pts'], ['Game Plan', '14 lineup fixes across 6 leagues', '1 tap each'], ['Trade grades', '3 offers graded before you answered', 'saved you a C\u2212 deal'], ['Waiver targets', 'Rashod Bateman, your top add', 'won at $9']];
+  var pop = null;
+  function closePop() { if (pop) { pop.remove(); pop = null; } }
+  function openPop(btn) {
+    closePop(); var st = O.pro, ending = st === 'ending';
+    pop = document.createElement('div'); pop.className = 'pt-pop' + (ending ? ' end' : '');
+    var head = st === 'free' ? '<b>Your Pro trial has ended</b><span>Everything still works. Pro adds the advice and the one-tap fixes back.</span>'
+      : st === 'pro' ? '<b>Fanball Pro · Season</b><span>Active in all 6 of your leagues through the end of the 2026 regular season.</span>'
+      : '<b>' + (ending ? 'Your Pro trial ends in 2 days' : 'You’re on a Pro trial · 11 days left') + '</b><span>Everything in Pro is on, in all 6 of your leagues. Here’s what it’s done for you so far:</span>';
+    pop.innerHTML = '<div class="pt-h">' + head + '</div>' + (st === 'free' ? '' : '<div class="pt-rc">' + RECAP.map(function (r) { return '<div class="pt-r"><span class="promk">PRO</span><span class="pt-rt"><b>' + esc(r[0]) + '</b><small>' + esc(r[1]) + '</small></span><em>' + esc(r[2]) + '</em></div>'; }).join('') + '</div>') +
+      (st === 'pro' ? '<a class="pt-lnk" href="/pro">Manage Pro</a>' : '<div class="pt-cta"><a class="wz-btn' + (ending || st === 'free' ? ' lk-paybtn' : '') + '" href="/pro">' + (st === 'free' ? 'Get Pro' : 'Keep Pro') + '</a><span>$5.99 a month or $39.99 a season</span></div>');
+    document.body.appendChild(pop);
+    var r = btn.getBoundingClientRect();
+    pop.style.top = (r.bottom + 8) + 'px'; pop.style.left = Math.max(8, Math.min(r.right - pop.offsetWidth, window.innerWidth - pop.offsetWidth - 8)) + 'px';
+  }
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest && e.target.closest('.pt-chip');
+    if (c) { e.preventDefault(); e.stopPropagation(); if (pop) closePop(); else openPop(c); return; }
+    if (pop && !pop.contains(e.target)) closePop();
+  }, true);
+  window.addEventListener('scroll', closePop, { passive: true });
+
   // ---------- per-render hook (called from rt.js) ----------
   // team names that have a franchise page become links to it
   var TLINK = { 'Hurts Locker': 'hurts', 'By the Beard of Zeus': 'kelce', 'Threat Level Midnight': 'airplane', 'The Gridiron Syndicate': 'syndicate', 'Gridiron Syndicate': 'syndicate' };
@@ -371,6 +394,13 @@
         var g = document.createElement('button'); g.type = 'button'; g.className = 'rs-gear';
         g.setAttribute('aria-label', isComm() ? 'League settings' : 'League rules'); g.title = isComm() ? 'League settings' : 'League rules';
         g.innerHTML = GEAR; bell.parentNode.insertBefore(g, bell);
+      }
+      var srch = root.querySelector('header button[aria-label="Search"]');
+      if (srch && !root.querySelector('.pt-chip')) {
+        var st = O.pro || 'trial', ch = document.createElement('button'); ch.type = 'button';
+        ch.className = 'pt-chip ' + st;
+        ch.innerHTML = st === 'pro' ? '<span class="promk">PRO</span>' : st === 'free' ? '<span class="promk">PRO</span>Get Pro' : '<span class="promk">PRO</span>' + (st === 'ending' ? '2 days left' : '11 days');
+        ch.title = 'Fanball Pro'; srch.parentNode.insertBefore(ch, srch);
       }
       var hero = root.querySelector('.rsh');
       if (hero && isComm() && !hero.querySelector('.rs-lkbtn')) {

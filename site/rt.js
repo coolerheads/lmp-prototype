@@ -61,6 +61,9 @@
   var G = jget(GKEY, null) || { theme: 'light', tier: 'premium', moment: 'reg', nav: 'compact' };
   // one-time reset for the redesign: start everyone in light mode (older saved settings defaulted to dark)
   if (G.v !== 2) { G.theme = 'light'; G.v = 2; jset(GKEY, G); }
+  // Fanball Pro: 'trial' (day 3 of the free trial), 'ending' (2 days left), 'free' (trial over, didn't buy), 'pro' (subscriber)
+  function proState() { return ['trial', 'ending', 'free', 'pro'].indexOf(G.pro) > -1 ? G.pro : 'trial'; }
+  window.LMPPRO = function () { return proState(); };
   var MOMENT_IN = PAGE.momentIn || {}, MOMENT_OUT = PAGE.momentOut || {};
   function fromGlobal() {
     var o = {};
@@ -76,8 +79,9 @@
     function put(k, v) { if (v != null && G[k] !== v) { G[k] = v; ch = true; } }
     if ('theme' in st) put('theme', st.theme);
     if ('tier' in st) put('tier', st.tier);
-    if ('plan' in st) put('pro', st.plan === 'free' ? 'free' : 'pro');
-    if ('pro' in st && (st.pro === 'on' || st.pro === 'off')) put('pro', st.pro === 'off' ? 'free' : 'pro');
+    function putPro(on) { if (!on) put('pro', 'free'); else if (proState() === 'free') put('pro', 'pro'); }
+    if ('plan' in st) putPro(st.plan !== 'free');
+    if ('pro' in st && (st.pro === 'on' || st.pro === 'off')) putPro(st.pro !== 'off');
     if (PAGE.modeKey && 'mode' in st) { put('tier', st.mode === 'Free' ? 'free' : 'premium'); put('mixed', st.mode === 'Mixed'); }
     if (PAGE.whoKey && PAGE.whoKey in st) put('who', st[PAGE.whoKey]);
     if (PAGE.momentKey && PAGE.momentKey in st && MOMENT_OUT[st[PAGE.momentKey]]) put('moment', MOMENT_OUT[st[PAGE.momentKey]]);
@@ -196,7 +200,7 @@
     if (NAV) NAV.decorate((G.nav || 'compact') !== 'classic');
     hideOldTiers();
     frameClasses();
-    if (window.LMPLK) window.LMPLK.decorate(root, { who: (PAGE.whoKey && comp.state[PAGE.whoKey]) || G.who || 'commish', tier: tierNow(), look: G.look === 'off' ? 'off' : 'on' });
+    if (window.LMPLK) window.LMPLK.decorate(root, { who: (PAGE.whoKey && comp.state[PAGE.whoKey]) || G.who || 'commish', tier: tierNow(), look: G.look === 'off' ? 'off' : 'on', pro: proState() });
     flexLetters();
     titleCase();
   }
@@ -236,7 +240,7 @@
     hdr: [['Standard', 'Standard'], ['Premium', 'Premium'], ['Mixed', 'Mixed']], sides: [['left', 'Syndicate left'], ['right', 'Syndicate right']],
     wk: [['pre', 'Before lineup lock'], ['live', 'Games live'], ['post', 'Week complete']],
     bd: [['custom', 'Custom'], ['hero', 'From hero'], ['off', 'Off']],
-    look: [['on', 'Purchased'], ['off', 'Standard']], kits: [['all', 'All teams'], ['some', 'Five teams'], ['none', 'None']], pro: [['pro', 'Pro'], ['free', 'Free']] };
+    look: [['on', 'Purchased'], ['off', 'Standard']], kits: [['all', 'All teams'], ['some', 'Five teams'], ['none', 'None']], pro: [['trial', 'Trial · day 3'], ['ending', 'Trial · 2 days left'], ['free', 'Trial over'], ['pro', 'Subscriber']] };
   // ---------- Prototype tier: Free = no custom league or team art; Mixed = a few teams bought kits; Premium = everything ----------
   var KITS = { syndicate: ['SYN', '#7a2323'], kelce: ['ZEU', '#b3202f'], airplane: ['TLM', '#5b2aa6'], jj: ['KBD', '#1d3768'], mustards: ['BIJ', '#9a6f08'], hurts: ['HRT', '#35534b'],
     lamb: ['CMC', '#3d3d3d'], henrys: ['STR', '#3b2590'], chubb: ['FOS', '#7a3b12'], purdy: ['LPH', '#a6335a'], puka: ['SXP', '#1e4f8a'], goff: ['YUB', '#2f7a46'] };
@@ -262,8 +266,8 @@
     var tier = tierNow(); applyTier(tier);
     var bd = PAGE.id === 'franchise' && G.tier !== 'free' ? (G.bd || 'custom') : 'off';
     if (PAGE.id === 'franchise' && document.body.classList.contains('tm-other')) bd = document.body.classList.contains('tm-kit') ? 'custom' : 'off';
-    var c = document.body.classList, cls = ['rs', 'tr-' + tier, 'pg-' + PAGE.id, 'bd-' + bd, 'th-' + (G.theme === 'dark' ? 'dark' : 'light'), 'eb-' + (G.easy || 'rail'), 'lb-' + (G.lbar || 'league'), 'lk-' + (G.look === 'off' ? 'off' : 'on'), 'pv-' + (G.pro === 'free' ? 'free' : 'pro')];
-    [].slice.call(c).forEach(function (x) { if (/^(th|eb|lb|pg|bd|tr|lk|pv)-/.test(x)) c.remove(x); });
+    var c = document.body.classList, cls = ['rs', 'tr-' + tier, 'pg-' + PAGE.id, 'bd-' + bd, 'th-' + (G.theme === 'dark' ? 'dark' : 'light'), 'eb-' + (G.easy || 'rail'), 'lb-' + (G.lbar || 'league'), 'lk-' + (G.look === 'off' ? 'off' : 'on'), 'pv-' + proState(), 'pa-' + (proState() === 'free' ? 'off' : 'on')];
+    [].slice.call(c).forEach(function (x) { if (/^(th|eb|lb|pg|bd|tr|lk|pv|pa)-/.test(x)) c.remove(x); });
     cls.forEach(function (x) { c.add(x); });
   }
   function hideOldTiers() {
@@ -286,7 +290,7 @@
       var el = document.createElement('div'); el.className = 'dc-navsw';
       el.innerHTML = '<span class="dc-dl">' + d[1] + '</span><span class="dc-seg">' + FRAME[d[0]].map(function (o) { return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</span>';
       el.querySelectorAll('button').forEach(function (b) {
-        var cur = d[0] === 'kits' ? (G.tier === 'free' ? 'none' : (G.mixed ? 'some' : 'all')) : d[0] === 'look' ? (G.look || 'on') : d[0] === 'pro' ? (G.pro || 'pro') : d[0] === 'wk' ? (G.wk || 'live') : d[0] === 'hdr' ? (G.tier === 'free' ? 'Standard' : (G.mixed ? 'Mixed' : 'Premium')) : (G[d[0]] || FRAME[d[0]][0][0]);
+        var cur = d[0] === 'kits' ? (G.tier === 'free' ? 'none' : (G.mixed ? 'some' : 'all')) : d[0] === 'look' ? (G.look || 'on') : d[0] === 'pro' ? proState() : d[0] === 'wk' ? (G.wk || 'live') : d[0] === 'hdr' ? (G.tier === 'free' ? 'Standard' : (G.mixed ? 'Mixed' : 'Premium')) : (G[d[0]] || FRAME[d[0]][0][0]);
         if (cur === b.dataset.v) b.classList.add('on');
         b.onclick = function () {
           if (d[0] === 'kits' || d[0] === 'look' || d[0] === 'pro') {

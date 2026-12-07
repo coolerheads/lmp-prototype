@@ -934,11 +934,11 @@ button{font-family:inherit;cursor:pointer}
 <section class="card pbar">
 <span class="pbi"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9l-5.6 1.9L12 16.5l-1.9-5.6L4.5 9l5.6-1.4z"></path><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"></path></svg></span>
 <b class="pbt">Fanball Pro</b>
-<sc-if value="{{prem}}"><span class="lock" style="background: rgba(20,137,74,.12); color: var(--up)">ACTIVE</span></sc-if>
+<sc-if value="{{prem}}"><span class="{{proTagCls}}">{{proTag}}</span></sc-if>
 <span class="pbl">
 <sc-for list="{{pro}}" as="f" hint-placeholder-count="4"><a href="#" class="pbc" title="{{f.tip}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="{{f.icon}}"></path></svg>{{f.chip}}</a></sc-for>
 </span>
-<sc-if value="{{free}}"><button class="btnp pbgo">Try Pro free for 7 days</button></sc-if>
+<sc-if value="{{free}}"><a class="btnp pbgo" href="/pro">Get Pro</a></sc-if>
 <button class="pbx" aria-label="Hide Fanball Pro bar" onClick="{{hidePro}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
 </section>
 </sc-if>
@@ -1015,8 +1015,10 @@ button{font-family:inherit;cursor:pointer}
 <div class="tbml">Looking for</div><div class="tbmlf">{{tb.look}}</div>
 <div class="tbml">Roster by position <em>league rank, 1–12</em></div>
 <div class="tbmg"><sc-for list="{{tb.groups}}" as="g" hint-placeholder-count="4"><div class="{{g.cls}}"><span class="{{g.pc}}">{{g.pos}}</span><span class="tbmbar"><i style="width: {{g.w}}"></i></span><b>{{g.rk}}</b></div></sc-for></div>
+<div class="{{tb.proCls}}"><div class="tbmph"><span class="promk">PRO</span><b>Scouting read</b></div>
 <ul class="tbmn2"><sc-for list="{{tb.notes}}" as="n" hint-placeholder-count="2"><li>{{n}}</li></sc-for></ul>
 <div class="tbmfit"><b>Fit with your roster</b><span>{{tb.fit}}</span></div>
+<sc-if value="{{tb.locked}}"><div class="tbmlock"><b>Pro finds the trade that fits both rosters</b><span>What they’re short on, what’s underperforming, and the offer most likely to land.</span><a class="btnp" href="/pro">See Fanball Pro</a></div></sc-if></div>
 <a class="btnp tbmgo" href="{{tb.href}}">Propose a Trade</a>
 </section></sc-if>
 <sc-if value="{{me}}"><section class="card" style="padding: 18px 18px 10px">
@@ -1518,7 +1520,8 @@ function teamView(host, v) {
     block: T.tb.block.map(function (p) { return { pos: p[0], cls: p[0] === 'PICK' ? 'tbmpos pk' : 'tbmpos tp-' + p[0], name: p[1] + (p[2] ? ' ' : ''), sub: (p[2] ? p[2] + ' · ' : '') + p[3] }; }),
     hasBlock: T.tb.block.length > 0, noBlock: !T.tb.block.length,
     groups: T.tb.groups.map(function (g) { return { pos: g[0], pc: 'tbmpos tp-' + g[0], rk: (g[1] === 1 ? '1st' : g[1] === 2 ? '2nd' : g[1] === 3 ? '3rd' : g[1] + 'th'), w: RANKW(g[1]), cls: 'tbmgr ' + g[2] }; }),
-    notes: T.tb.notes, fit: T.tb.fit };
+    notes: T.tb.notes, fit: T.tb.fit, locked: (window.LMPPRO ? window.LMPPRO() : 'trial') === 'free' };
+  v.tb.proCls = 'tbmpro' + (v.tb.locked ? ' locked' : '');
   v.h2h = { rec: T.h2h[0], last: T.h2h[1], lastLbl: T.h2h[2], next: T.h2h[3], note: T.h2h[4] };
   return v;
 }
@@ -1569,7 +1572,7 @@ aS: aw ? 's' : 's lose', bS: aw ? 's lose' : 's', at: at, bt: bt, atc: atc, btc:
 var off = st.off || 0, maxOff = games.length - 2;
 var pc = { QB: '#FF7A93', RB: '#3EE0B4', WR: '#62B0FF', TE: '#FFAE5C', K: '#E8D867' };
 // ===== My Franchise =====
-var tier = st.tier || 'free', prem = (function () { try { return (JSON.parse(localStorage.getItem('lmp_global') || '{}').pro || 'pro') !== 'free'; } catch (e) { return true; } })();
+var PRO_ST = (window.LMPPRO ? window.LMPPRO() : 'trial'), tier = st.tier || 'free', prem = PRO_ST !== 'free';
 var editing = st.editing === true;
 var teamName = 'The Gridiron Syndicate', abbr = 'SYN';
 var VTc = 'var(--vt)', MUTc = 'var(--mut)';
@@ -1794,6 +1797,7 @@ prem: prem, free: !prem, heroCls: prem ? 'fhero prem sk-syndicate' : 'fhero free
 teamName: teamName, abbr: abbr, editing: editing, notEditing: !editing,
 startEdit: function () { self.setState({ editing: true }); }, stopEdit: function () { self.setState({ editing: false }); },
 optCls: prem ? 'btns' : 'btns locked',
+proTag: PRO_ST === 'pro' ? 'ACTIVE' : PRO_ST === 'ending' ? 'TRIAL · 2 DAYS LEFT' : 'TRIAL · 11 DAYS LEFT', proTagCls: 'lock pst ' + PRO_ST,
 proBlurb: prem ? 'Your Pro tools for The Empire League.' : 'AI-driven help for every lineup, trade and waiver decision.',
 bannerTxt: prem ? 'Syndicate red · Limelight gold lettering' : 'Team color only',
 swatches: swatches.map(function (w, i) { w.pick = function () { self.setState({ sw: i }); }; return w; }),
