@@ -816,17 +816,18 @@ button{font-family:inherit;cursor:pointer}
 <div class="rsx rsx-f"><div class="root {{rs.rootCls}}"><div class="wrap">
 
 <div class="{{rs.bandCls}}" style="--ca: {{rs.monoA.bg}}; background-image: {{rs.bandArt}}">
-<sc-if value="{{rs.prem}}" hint-placeholder-val="{{ false }}"><span class="bx s60 shp-shieldA"><span class="ring" style="background: #c9a24a"></span><span class="in sk-syndicate"></span><span class="ic ic-syndicate"></span></span></sc-if><sc-if value="{{rs.basic}}" hint-placeholder-val="{{ true }}"><span class="{{rs.monoA.cls}}" style="background: {{rs.monoA.bg}}" aria-hidden="true">{{rs.monoA.t}}</span></sc-if>
-<div><small>SYN · @coolerheads · in The Empire League since 2019</small><div class="nm d">The Gridiron Syndicate</div></div>
+<sc-if value="{{rs.prem}}" hint-placeholder-val="{{ false }}"><span class="bx s60 shp-{{hv.shape}}"><span class="ring" style="background: {{hv.ring}}"></span><span class="in sk-{{hv.key}}"></span><span class="ic ic-{{hv.key}}"></span></span></sc-if><sc-if value="{{rs.basic}}" hint-placeholder-val="{{ true }}"><span class="{{hv.mono.cls}}" style="background: {{hv.mono.bg}}" aria-hidden="true">{{hv.mono.t}}</span></sc-if>
+<div><small>{{hv.sub}}</small><div class="nm d">{{hv.name}}</div></div>
 <span class="sp"></span>
-<button class="btn rs-customize" type="button">Customize team</button><button class="btn" type="button" onClick="{{openSet}}">Team settings</button>
-<div class="kpis"><span><b class="d">5-1</b>1st · Barbarians</span><span><b class="d">1,024.2</b>Points for · 1st</span><span><b class="d">W3</b>Streak</span><span><b class="d">$62</b>FAAB left of $100</span></div>
+<sc-if value="{{me}}"><button class="btn rs-customize" type="button">Customize team</button><button class="btn" type="button" onClick="{{openSet}}">Team settings</button></sc-if>
+<sc-if value="{{other}}"><a class="btn" href="/trades">Propose a Trade</a><button class="btn" type="button" onClick="{{msg}}">Message</button></sc-if>
+<div class="kpis"><sc-for list="{{hv.kpis}}" as="k" hint-placeholder-count="4"><span><b class="d">{{k.v}}</b>{{k.l}}</span></sc-for></div>
 </div>
-<sc-if value="{{rs.showEditor}}" hint-placeholder-val="{{ true }}"><div class="bed" aria-label="Team badge"><span class="lab"><b>Team badge</b><small>Free for every team: pick a color and up to 4 characters</small></span><span class="{{rs.monoA.cls}}" style="background: {{rs.monoA.bg}}" aria-hidden="true">{{rs.monoA.t}}</span><label for="bdg">Text <input id="bdg" type="text" maxlength="4" value="{{rs.abbr}}" onInput="{{rs.setAbbr}}"></label><div class="sw" role="group" aria-label="Badge color"><sc-for list="{{rs.swatches}}" as="w" hint-placeholder-count="12"><button type="button" class="{{w.cls}}" style="background: {{w.c}}" aria-label="{{w.aria}}" onClick="{{w.pick}}"></button></sc-for></div></div></sc-if>
+<sc-if value="{{showEditorMe}}" hint-placeholder-val="{{ true }}"><div class="bed" aria-label="Team badge"><span class="lab"><b>Team badge</b><small>Free for every team: pick a color and up to 4 characters</small></span><span class="{{rs.monoA.cls}}" style="background: {{rs.monoA.bg}}" aria-hidden="true">{{rs.monoA.t}}</span><label for="bdg">Text <input id="bdg" type="text" maxlength="4" value="{{rs.abbr}}" onInput="{{rs.setAbbr}}"></label><div class="sw" role="group" aria-label="Badge color"><sc-for list="{{rs.swatches}}" as="w" hint-placeholder-count="12"><button type="button" class="{{w.cls}}" style="background: {{w.c}}" aria-label="{{w.aria}}" onClick="{{w.pick}}"></button></sc-for></div></div></sc-if>
 
 </div></div></div>
 <!-- TEAM SETTINGS (opened from the gear in the hero) -->
-<sc-if value="{{setOpen}}">
+<sc-if value="{{setOpenMe}}">
 <div class="ovl" onClick="{{closeSet}}"></div>
 <section class="{{setCls}}" role="dialog" aria-label="Team settings">
 <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px">
@@ -878,7 +879,7 @@ button{font-family:inherit;cursor:pointer}
 <!-- MAIN -->
 <main class="{{mainCls}}" style="max-width: 1240px; margin: 0 auto; padding: 24px 32px 72px; display: flex; flex-direction: column; gap: 24px">
 <!-- WAIVERS: open (pending claims) -->
-<sc-if value="{{wvOpen}}">
+<sc-if value="{{wvOpenMe}}">
 <section class="card wvm">
 <div class="wvh">
 <span class="wvi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
@@ -906,7 +907,7 @@ button{font-family:inherit;cursor:pointer}
 </section>
 </sc-if>
 <!-- WAIVERS: results -->
-<sc-if value="{{wvShowRes}}">
+<sc-if value="{{wvShowResMe}}">
 <section class="card wvm">
 <div class="wvh">
 <span class="wvi ok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span>
@@ -929,7 +930,7 @@ button{font-family:inherit;cursor:pointer}
 </section>
 </sc-if>
 <!-- FANBALL PRO (slim bar) -->
-<sc-if value="{{proShow}}">
+<sc-if value="{{proShowMe}}">
 <section class="card pbar">
 <span class="pbi"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9l-5.6 1.9L12 16.5l-1.9-5.6L4.5 9l5.6-1.4z"></path><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"></path></svg></span>
 <b class="pbt">Fanball Pro</b>
@@ -946,22 +947,22 @@ button{font-family:inherit;cursor:pointer}
 <section class="card" style="flex: 999 1 640px; min-width: 0; padding: 20px 22px 22px">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px">
 <div>
-<h2 class="h2">Set lineup</h2>
-<div style="margin-top: 6px; font-size: 13px; color: var(--mut)">Week 7 · players lock at their kickoff · Tucker and Ravens D/ST lock Sun 8:20 PM</div>
+<h2 class="h2">{{luTitle}}</h2>
+<div style="margin-top: 6px; font-size: 13px; color: var(--mut)">{{luSub}}</div>
 </div>
-<div style="display: flex; gap: 8px">
+<sc-if value="{{me}}"><div style="display: flex; gap: 8px">
 <button class="{{optCls}}"><sc-if value="{{free}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></sc-if>Optimize</button>
 <button class="btnp">Save lineup</button>
+</div></sc-if>
 </div>
-</div>
-<sc-if value="{{free}}">
+<sc-if value="{{freeMe}}">
 <div class="sugg" style="margin-bottom: 12px">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color: var(--vt); flex: 0 0 auto" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9l-5.6 1.9L12 16.5l-1.9-5.6L4.5 9l5.6-1.4z"></path><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"></path></svg>
 <span><b>1 early suggestion for Week 8.</b> <span class="blur">Start Sam LaPorta over Travis Kelce at TE for +2.6</span></span>
 <span class="lock" style="margin-left: auto">PRO</span>
 </div>
 </sc-if>
-<sc-if value="{{prem}}">
+<sc-if value="{{premMe}}">
 <div class="sugg" style="margin-bottom: 12px">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color: var(--vt); flex: 0 0 auto" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9l-5.6 1.9L12 16.5l-1.9-5.6L4.5 9l5.6-1.4z"></path><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"></path></svg>
 <span><b>Your lineup is set for the rest of Week 7.</b> Both unlocked starters beat every eligible bench option by projection and matchup.</span>
@@ -1005,7 +1006,8 @@ button{font-family:inherit;cursor:pointer}
 </section>
 <!-- SIDE: available players -->
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<section class="card" style="padding: 18px 18px 10px">
+<sc-if value="{{other}}"><section class="card h2h"><h2 class="h2">You vs {{hv.abbr}}</h2><div class="h2hs"><div><b>{{h2h.rec}}</b><span>Your all-time record</span></div><div><b>{{h2h.last}}</b><span>{{h2h.lastLbl}}</span></div><div><b>{{h2h.next}}</b><span>Next meeting</span></div></div><div class="h2hn">{{h2h.note}}</div><a class="h2ha" href="/trades">See their trade block →</a></section></sc-if>
+<sc-if value="{{me}}"><section class="card" style="padding: 18px 18px 10px">
 <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px">
 <h2 class="h2">Free Agents</h2>
 <span class="{{avPillCls}}">{{avPill}}</span>
@@ -1022,7 +1024,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </sc-for>
 <a href="#" class="lnk" style="display: block; margin-top: 6px">See all players →</a>
-</section>
+</section></sc-if>
 </div>
 </div>
 <!-- SEASON PERFORMANCE -->
@@ -1031,7 +1033,7 @@ button{font-family:inherit;cursor:pointer}
 <div>
 <h2 class="h2">Season performance</h2>
 <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; font-size: 12px; color: var(--mut)">
-<span style="display: inline-flex; align-items: center; gap: 6px"><i style="display: block; width: 12px; height: 12px; border-radius: 3px; background: #2F5BFF"></i>Your points</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><i style="display: block; width: 12px; height: 12px; border-radius: 3px; background: #2F5BFF"></i>{{ptsLbl}}</span>
 <span style="display: inline-flex; align-items: center; gap: 6px"><i style="display: block; width: 14px; height: 3px; border-radius: 2px; background: var(--opp)"></i>Opponent</span>
 <span style="display: inline-flex; align-items: center; gap: 6px"><i style="display: block; width: 14px; border-top: 2px dashed var(--mut)"></i>League average that week</span>
 <span style="display: inline-flex; align-items: center; gap: 6px"><i style="display: block; width: 12px; height: 12px; border-radius: 3px; background: repeating-linear-gradient(-45deg, rgba(47,91,255,.35) 0 3px, transparent 3px 6px); box-shadow: inset 0 0 0 1px rgba(47,91,255,.5)"></i>Projected</span>
@@ -1039,11 +1041,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap">
-<span class="kpi"><b>147.4</b><span>Avg points · 1st</span></span>
-<span class="kpi"><b>169.6</b><span>High · Week 2</span></span>
-<span class="kpi"><b>84.6</b><span>Low · Week 3</span></span>
-<span class="kpi"><b>2</b><span>Weekly top scores</span></span>
-<span class="kpi"><b>+19.9</b><span>Avg margin</span></span>
+<sc-for list="{{spk}}" as="k" hint-placeholder-count="5"><span class="kpi"><b>{{k.v}}</b><span>{{k.l}}</span></span></sc-for>
 </div>
 </div>
 <div class="chart">
@@ -1116,8 +1114,8 @@ button{font-family:inherit;cursor:pointer}
 </section>
 </sc-if>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
-<h2 class="h2">My transactions</h2>
-<span style="font-size: 12px; color: var(--mut)">Everything you tried this season, including what didn't go through · newest first</span>
+<h2 class="h2">{{txTitle}}</h2>
+<span style="font-size: 12px; color: var(--mut)">{{txSub}}</span>
 </div>
 <div class="txf">
 <sc-for list="{{txFilters}}" as="f" hint-placeholder-count="7"><button class="{{f.cls}}" onClick="{{f.pick}}">{{f.label}} <span class="c">{{f.n}}</span></button></sc-for>
@@ -1328,8 +1326,171 @@ return (function () {
       showFeed: function () { self.setState({ strip: 'feed' }); }, showNfl: function () { self.setState({ strip: 'nfl' }); } };
   }).call(shim);
 }
+
+// ---- Franchise page for another team (/franchise?team=hurts): what the Syndicate owner sees on someone else's page.
+// Public view: no waivers, no Pro, no free agents, no lineup edits, no private offers. Their premium kit shows if they bought one.
+var TV_T = {
+  syndicate: ['The Gridiron Syndicate', 'SYN', 'shieldA', '#c9a24a', '@coolerheads', '#7a2323'],
+  kelce: ['By the Beard of Zeus', 'ZEU', 'circle', '#ffffff', '@kapp_attack', '#b3202f'],
+  airplane: ['Threat Level Midnight', 'TLM', 'hex', '#ffd84d', '@jetpackjeff', '#5b2aa6'],
+  jj: ['Kind of a Big Deal', 'KBD', 'shieldB', '#efe3bd', '@jj_esq', '#1d3768'],
+  mustards: ['To Infinity & Bijan', 'BIJ', 'square', '#c4161c', '@relishmore', '#9a6f08'],
+  hurts: ['Hurts Locker', 'HRT', 'shieldC', '#f2c230', '@mscott44', '#35534b'],
+  lamb: ['CMC Hammer', 'CMC', 'hex', '#d4af37', '@baaadboy', '#3d3d3d'],
+  henrys: ['Stroud 9', 'STR', 'circle', '#f28c28', '@hhenry', '#3b2590'],
+  chubb: ['Feats of Strength', 'FOS', 'shieldA', '#f6d7a7', '@cigarnick', '#7a3b12'],
+  purdy: ['Los Pollos Hermanos', 'LPH', 'circle', '#ffffff', '@ninerfaithful', '#a6335a'],
+  puka: ['Sex Panthers', 'SXP', 'square', '#ffe89a', '@aloha_ppr', '#1e4f8a'],
+  goff: ['You Underestimate My Bowers', 'YUB', 'shieldB', '#ffffff', '@fore_and_out', '#2f7a46']
+};
+// slot, name, team, pos, opp, kick, state (f final / l live / p pending), opp rank, rank class, proj, avg
+var TV = {
+  hurts: { since: 2021, kpis: [['2-4', '5th · Barbarians'], ['630.5', 'Points for · 12th'], ['L2', 'Streak'], ['3-1', 'You lead the series']],
+    h2h: ['3-1', 'W 139.6–93.5', 'You, this week (live)', 'Week 14', 'You’ve won the last three, including this week (still live). Their only win came in 2024 Week 9.'],
+    lt: [['QB', 'Tua Tagovailoa', 'MIA', 'QB', 'at IND', 'Final', 'f', '14th vs QB', 'mid', '17.2', '16.0'],
+      ['RB', 'Travis Etienne', 'JAX', 'RB', 'vs TEN', 'Final', 'f', '11th vs RB', 'mid', '13.5', '12.9'],
+      ['RB', "De'Von Achane", 'MIA', 'RB', 'at IND', 'Final', 'f', '27th vs RB', 'good', '14.8', '15.6'],
+      ['WR', 'Amari Cooper', 'BUF', 'WR', 'vs NYJ', 'Final', 'f', '20th vs WR', 'mid', '10.1', '9.4'],
+      ['WR', 'Stefon Diggs', 'NE', 'WR', 'at HOU', 'Q2 8:02', 'l', '7th vs WR', 'bad', '14.4', '12.1'],
+      ['WR', 'Adam Thielen', 'CAR', 'WR', 'vs NO', 'Final', 'f', '25th vs WR', 'good', '9.8', '8.7'],
+      ['TE', 'Dalton Kincaid', 'BUF', 'TE', 'vs NYJ', 'Final', 'f', '16th vs TE', 'mid', '9.0', '8.1'],
+      ['FLEX', 'Khalil Herbert', 'CHI', 'RB', 'at DET', 'Q2 4:51', 'l', '3rd vs RB', 'bad', '8.9', '7.4'],
+      ['SFLEX', 'Baker Mayfield', 'TB', 'QB', 'at ATL', 'Final', 'f', '22nd vs QB', 'good', '16.6', '17.9'],
+      ['K', 'Younghoe Koo', 'ATL', 'K', 'vs TB', 'Final', 'f', '18th vs K', 'mid', '8.0', '7.6'],
+      ['DST', 'Steelers D/ST', 'PIT', 'DST', 'vs GB', 'Final', 'f', '12th offense', 'mid', '6.0', '6.8']],
+    lb: [['BN', 'Bryce Young', 'CAR', 'QB', 'vs NO', 'Final', 'f', '19th vs QB', 'mid', '13.0', '12.2'],
+      ['BN', 'Zach Charbonnet', 'SEA', 'RB', 'vs ARI', 'Q4 3:12', 'l', '17th vs RB', 'mid', '6.5', '7.1'],
+      ['BN', 'Tyjae Spears', 'TEN', 'RB', 'at JAX', 'Final', 'f', '9th vs RB', 'bad', '7.0', '6.3'],
+      ['BN', 'Mark Andrews', 'BAL', 'TE', 'vs CLE', 'Sun 8:20 PM', 'p', '24th vs TE', 'good', '9.0', '9.9'],
+      ['BN', 'Jerry Jeudy', 'CLE', 'WR', 'at BAL', 'Sun 8:20 PM', 'p', '28th vs WR', 'good', '7.0', '8.8'],
+      ['BN', 'Jakobi Meyers', 'LV', 'WR', 'at LAC', 'Final', 'f', '6th vs WR', 'bad', '9.1', '9.6'],
+      ['BN', 'Rome Odunze', 'CHI', 'WR', 'at DET', 'Q2 4:51', 'l', '13th vs WR', 'mid', '10.2', '8.3']],
+    wk: [[98.4, 141.2, 116.2, ''], [112.6, 118.0, 121.4, ''], [126.1, 119.4, 112.9, ''], [104.0, 97.3, 124.6, ''], [88.9, 129.6, 118.0, 'lo'], [100.5, 133.0, 109.8, ''], [93.5, 139.6, 0, '']],
+    recent: [['Week 4', 'goff', 'W', '104.0–97.3', 'won by 6.7'], ['Week 5', 'lamb', 'L', '88.9–129.6', 'lost by 40.7'], ['Week 6', 'purdy', 'L', '100.5–133.0', 'lost by 32.5']],
+    next: [['Week 8', 'kelce', '118–131', '4-2 · 3rd in Barbarians'], ['Week 9', 'airplane', '121–120', '1-5 · 6th in Barbarians'], ['Week 10', 'puka', '119–124', '2-4 · 10th in points']],
+    tx: [['faab', 'Week 6', 'Wed 3:00 AM', [['+', 'Jerry Jeudy', 'WR', 'CLE'], ['-', 'Darnell Mooney', 'WR', 'ATL']], 'Won for $12 · 3 other bids', 'Won'],
+      ['ad', 'Week 5', 'Sat 9:40 AM', [['+', 'Younghoe Koo', 'K', 'ATL'], ['-', 'Cairo Santos', 'K', 'CHI']], 'Free agent · no waiver period', 'Completed'],
+      ['ir', 'Week 4', 'Sun 11:02 AM', [['>', 'Kendre Miller', 'RB', 'NO']], 'Moved to IR (out, hamstring)', 'Completed'],
+      ['faab', 'Week 2', 'Wed 3:00 AM', [['+', 'Bryce Young', 'QB', 'CAR'], ['-', 'Mac Jones', 'QB', 'SF']], 'Won for $4 · 1 other bid', 'Won']] },
+  kelce: { since: 2019, kpis: [['4-2', '3rd · Barbarians'], ['762.8', 'Points for · 4th'], ['W2', 'Streak'], ['4-3', 'You lead the series']],
+    h2h: ['4-3', 'W 161.2–134.0', 'You, Week 4', 'Playoffs?', 'You beat them in Week 4. They took a Travis Kelce trade from you on Tuesday for Garrett Wilson and Rachaad White.'],
+    lt: [['QB', 'Josh Allen', 'BUF', 'QB', 'vs NYJ', 'Final', 'f', '28th vs QB', 'good', '23.4', '24.1'],
+      ['RB', 'Christian McCaffrey', 'SF', 'RB', 'vs DAL', 'Final', 'f', '15th vs RB', 'mid', '19.8', '21.2'],
+      ['RB', 'Josh Jacobs', 'GB', 'RB', 'at PIT', 'Final', 'f', '6th vs RB', 'bad', '15.2', '14.4'],
+      ['WR', 'Garrett Wilson', 'NYJ', 'WR', 'at BUF', 'Final', 'f', '10th vs WR', 'mid', '14.6', '13.8'],
+      ['WR', 'Nico Collins', 'HOU', 'WR', 'vs NE', 'Q2 8:02', 'l', '21st vs WR', 'good', '15.9', '16.7'],
+      ['WR', 'DeVonta Smith', 'PHI', 'WR', 'vs NYG', 'Final', 'f', '26th vs WR', 'good', '13.1', '12.0'],
+      ['TE', 'George Kittle', 'SF', 'TE', 'vs DAL', 'Final', 'f', '8th vs TE', 'mid', '12.4', '13.0'],
+      ['FLEX', 'Rachaad White', 'TB', 'RB', 'at ATL', 'Final', 'f', '18th vs RB', 'mid', '11.6', '10.9'],
+      ['SFLEX', 'Jordan Love', 'GB', 'QB', 'at PIT', 'Final', 'f', '5th vs QB', 'bad', '17.8', '16.5'],
+      ['K', 'Harrison Butker', 'KC', 'K', 'at DEN', 'Q4 1:40', 'l', '4th vs K', 'bad', '8.6', '8.2'],
+      ['DST', '49ers D/ST', 'SF', 'DST', 'vs DAL', 'Final', 'f', '14th offense', 'mid', '6.8', '7.4']],
+    lb: [['BN', 'Will Levis', 'TEN', 'QB', 'at JAX', 'Final', 'f', '17th vs QB', 'mid', '14.1', '12.8'],
+      ['BN', 'Jaylen Wright', 'MIA', 'RB', 'at IND', 'Final', 'f', '27th vs RB', 'good', '7.4', '6.9'],
+      ['BN', 'Tyler Lockett', 'TEN', 'WR', 'at JAX', 'Final', 'f', '19th vs WR', 'mid', '8.2', '7.1'],
+      ['BN', 'Cade Otton', 'TB', 'TE', 'at ATL', 'Final', 'f', '21st vs TE', 'good', '6.9', '6.2'],
+      ['BN', 'Austin Ekeler', 'WAS', 'RB', 'Bye week', '—', 'p', '—', 'mid', '0.0', '8.0']],
+    wk: [[131.6, 118.0, 116.2, ''], [125.2, 119.9, 121.4, ''], [108.4, 121.7, 112.9, ''], [134.0, 161.2, 124.6, ''], [128.8, 117.5, 118.0, ''], [134.8, 126.3, 109.8, ''], [112.8, 108.6, 0, '']],
+    recent: [['Week 4', 'syndicate', 'L', '134.0–161.2', 'lost by 27.2'], ['Week 5', 'henrys', 'W', '128.8–117.5', 'won by 11.3'], ['Week 6', 'mustards', 'W', '134.8–126.3', 'won by 8.5']],
+    next: [['Week 8', 'hurts', '131–118', '2-4 · 5th in Barbarians'], ['Week 9', 'lamb', '129–133', '5-1 · 1st in Gladiators'], ['Week 10', 'purdy', '130–122', '1-5 · 6th in Gladiators']],
+    tx: [['trade', 'Week 7', 'Today 7:40 AM', [['+', 'Xavier Worthy', 'WR', 'KC'], ['-', 'Rachaad White', 'RB', 'TB']], 'With Stroud 9 (@hhenry) · in the league review window', 'In review'],
+      ['trade', 'Week 7', 'Tue 4:40 PM', [['+', 'Garrett Wilson', 'WR', 'NYJ'], ['+', 'Rachaad White', 'RB', 'TB'], ['-', 'Travis Kelce', 'TE', 'KC']], 'With The Gridiron Syndicate (@coolerheads)', 'Completed'],
+      ['faab', 'Week 6', 'Wed 3:00 AM', [['+', 'Tyler Lockett', 'WR', 'TEN'], ['-', 'Darius Slayton', 'WR', 'NYG']], 'Won for $5 · 2 other bids', 'Won'],
+      ['ad', 'Week 4', 'Fri 2:10 PM', [['+', 'Cade Otton', 'TE', 'TB'], ['-', 'Hunter Henry', 'TE', 'NE']], 'Free agent · no waiver period', 'Completed'],
+      ['faab', 'Week 2', 'Wed 3:00 AM', [['+', 'Jaylen Wright', 'RB', 'MIA'], ['-', 'Zack Moss', 'RB', 'CIN']], 'Won for $17 · 5 other bids', 'Won']] },
+  airplane: { since: 2019, kpis: [['1-5', '6th · Barbarians'], ['704.4', 'Points for · 8th'], ['L4', 'Streak'], ['5-2', 'You lead the series']],
+    h2h: ['5-2', 'W 143.7–139.9', 'You, Week 5', 'Week 12', 'You won by 3.8 in Week 5. They sent you an offer this morning: Justin Jefferson for CeeDee Lamb and Bijan Robinson.'],
+    lt: [['QB', 'Patrick Mahomes', 'KC', 'QB', 'at DEN', 'Q4 1:40', 'l', '6th vs QB', 'bad', '21.2', '20.4'],
+      ['RB', 'Breece Hall', 'NYJ', 'RB', 'at BUF', 'Final', 'f', '8th vs RB', 'bad', '15.6', '14.8'],
+      ['RB', "D'Andre Swift", 'CHI', 'RB', 'at DET', 'Q2 4:51', 'l', '3rd vs RB', 'bad', '11.9', '10.6'],
+      ['WR', 'Justin Jefferson', 'MIN', 'WR', 'vs GB', 'Mon 8:15 PM', 'p', '23rd vs WR', 'good', '18.4', '17.6'],
+      ['WR', 'Jaylen Waddle', 'MIA', 'WR', 'at IND', 'Final', 'f', '18th vs WR', 'mid', '12.8', '11.9'],
+      ['WR', 'Zay Flowers', 'BAL', 'WR', 'vs CLE', 'Sun 8:20 PM', 'p', '11th vs WR', 'mid', '13.0', '12.4'],
+      ['TE', 'Trey McBride', 'ARI', 'TE', 'at SEA', 'Q4 3:12', 'l', '10th vs TE', 'mid', '13.6', '14.2'],
+      ['FLEX', 'Jordan Addison', 'MIN', 'WR', 'vs GB', 'Mon 8:15 PM', 'p', '23rd vs WR', 'good', '12.2', '11.0'],
+      ['SFLEX', 'Kyler Murray', 'ARI', 'QB', 'at SEA', 'Q4 3:12', 'l', '12th vs QB', 'mid', '19.5', '18.8'],
+      ['K', 'Jake Bates', 'DET', 'K', 'vs CHI', 'Q2 4:51', 'l', '20th vs K', 'good', '8.4', '8.8'],
+      ['DST', 'Chiefs D/ST', 'KC', 'DST', 'at DEN', 'Q4 1:40', 'l', '18th offense', 'mid', '6.4', '5.9']],
+    lb: [['BN', 'Anthony Richardson', 'IND', 'QB', 'vs MIA', 'Final', 'f', '24th vs QB', 'good', '15.2', '13.4'],
+      ['BN', 'Tyler Allgeier', 'ATL', 'RB', 'vs TB', 'Final', 'f', '14th vs RB', 'mid', '8.1', '7.7'],
+      ['BN', 'Gus Edwards', 'LAC', 'RB', 'vs LV', 'Final', 'f', '22nd vs RB', 'good', '6.2', '5.8'],
+      ['BN', 'Jalen Tolbert', 'DAL', 'WR', 'at SF', 'Final', 'f', '4th vs WR', 'bad', '7.0', '6.6'],
+      ['BN', 'Pat Freiermuth', 'PIT', 'TE', 'vs GB', 'Final', 'f', '12th vs TE', 'mid', '6.8', '6.1']],
+    wk: [[109.8, 122.4, 116.2, ''], [131.0, 117.3, 121.4, ''], [118.2, 124.0, 112.9, ''], [113.5, 121.9, 124.6, ''], [139.9, 143.7, 118.0, ''], [92.0, 110.6, 109.8, ''], [108.6, 112.8, 0, '']],
+    recent: [['Week 4', 'chubb', 'L', '113.5–121.9', 'lost by 8.4'], ['Week 5', 'syndicate', 'L', '139.9–143.7', 'lost by 3.8'], ['Week 6', 'goff', 'L', '92.0–110.6', 'lost by 18.6']],
+    next: [['Week 8', 'jj', '124–117', '3-3 · 4th in Barbarians'], ['Week 9', 'hurts', '120–121', '2-4 · 5th in Barbarians'], ['Week 10', 'goff', '123–119', '2-4 · 11th in points']],
+    tx: [['faab', 'Week 6', 'Wed 3:00 AM', [['+', 'Jalen Tolbert', 'WR', 'DAL'], ['-', 'Mike Williams', 'WR', 'PIT']], 'Won for $3 · no other bids', 'Won'],
+      ['ad', 'Week 5', 'Thu 7:55 PM', [['+', 'Jake Bates', 'K', 'DET'], ['-', 'Matt Gay', 'K', 'WAS']], 'Free agent · no waiver period', 'Completed'],
+      ['faab', 'Week 3', 'Wed 3:00 AM', [['+', 'Tyler Allgeier', 'RB', 'ATL'], ['-', 'Ty Chandler', 'RB', 'MIN']], 'Won for $11 · 2 other bids', 'Won'],
+      ['ir', 'Week 2', 'Sun 10:20 AM', [['>', 'Christian Watson', 'WR', 'GB']], 'Moved to IR (out, knee)', 'Completed']] }
+};
+var SPK_ME = [['147.4', 'Avg points · 1st'], ['169.6', 'High · Week 2'], ['84.6', 'Low · Week 3'], ['2', 'Weekly top scores'], ['+19.9', 'Avg margin']].map(function (k) { return { v: k[0], l: k[1] }; });
+function teamView(host, v) {
+  var q = ''; try { q = new URLSearchParams(location.search).get('team') || ''; } catch (e) {}
+  var key = TV[q] ? q : 'syndicate', me = key === 'syndicate';
+  var isLt = v.mainCls === 'th-lt', st = host.state || {};
+  var G = {}; try { G = JSON.parse(localStorage.getItem('lmp_global')) || {}; } catch (e) {}
+  var tier = G.tier === 'free' ? 'free' : (G.mixed ? 'mixed' : 'premium'), MIX = ['syndicate', 'airplane', 'hurts', 'henrys', 'puka'];
+  var kit = tier === 'premium' || (tier === 'mixed' && MIX.indexOf(key) > -1);
+  var b = document.body.classList; [].slice.call(b).forEach(function (c) { if (/^tm-/.test(c)) b.remove(c); });
+  if (!me) { b.add('tm-other'); b.add('tm-' + key); b.add(kit ? 'tm-kit' : 'tm-nokit'); }
+  var r = TV_T[key];
+  var monoMe = v.rs && v.rs.monoA ? v.rs.monoA : { t: 'SYN', bg: '#7a2323', cls: 'mono' };
+  v.hv = { key: key, name: r[0], abbr: r[1], shape: r[2], ring: r[3],
+    mono: me ? monoMe : { t: r[1], bg: r[5], cls: 'mono' },
+    sub: me ? 'SYN · @coolerheads · in The Empire League since 2019' : r[1] + ' · ' + r[4] + ' · in The Empire League since ' + TV[key].since,
+    kpis: (me ? [['5-1', '1st · Barbarians'], ['1,024.2', 'Points for · 1st'], ['W3', 'Streak'], ['$62', 'FAAB left of $100']] : TV[key].kpis).map(function (k) { return { v: k[0], l: k[1] }; }) };
+  v.me = me; v.other = !me;
+  v.showEditorMe = me && v.rs && v.rs.showEditor; v.setOpenMe = me && v.setOpen;
+  v.wvOpenMe = me && v.wvOpen; v.wvShowResMe = me && v.wvShowRes; v.proShowMe = me && v.proShow; v.freeMe = me && v.free; v.premMe = me && v.prem;
+  v.msg = function () { host.setState({ toast: 'Message sent to ' + r[4], toastSub: 'Opens in league chat (prototype)' }); };
+  if (!me && v.rs) {
+    if (kit) { v.rs.prem = true; v.rs.basic = false; v.rs.bandArt = 'url(/a/t-' + key + '-hero.webp)'; v.rs.bandCls = 'band art'; }
+    else { v.rs.prem = false; v.rs.basic = true; v.rs.bandArt = ''; v.rs.bandCls = 'band std edge'; v.rs.monoA = v.hv.mono; }
+  }
+  if (me) { v.luTitle = 'Set lineup'; v.luSub = 'Week 7 · players lock at their kickoff · Tucker and Ravens D/ST lock Sun 8:20 PM'; v.ptsLbl = 'Your points'; v.txTitle = 'My transactions'; v.txSub = 'Everything you tried this season, including what didn\'t go through · newest first'; v.spk = SPK_ME; return v; }
+  var T = TV[key];
+  v.luTitle = 'Week 7 lineup'; v.luSub = 'Set by ' + r[4] + ' · live vs ' + (key === 'hurts' ? 'The Gridiron Syndicate' : key === 'kelce' ? 'Threat Level Midnight' : 'By the Beard of Zeus');
+  v.ptsLbl = r[1] + ' points'; v.txTitle = 'Recent transactions'; v.txSub = 'Completed moves only · newest first';
+  var pl = T.wk.slice(0, 6).map(function (w) { return w[0]; }), hi = Math.max.apply(null, pl), lo = Math.min.apply(null, pl), hiW = pl.indexOf(hi) + 1, loW = pl.indexOf(lo) + 1;
+  var avg = pl.reduce(function (a, x) { return a + x; }, 0) / pl.length, mg = T.wk.slice(0, 6).reduce(function (a, w) { return a + w[0] - w[1]; }, 0) / 6;
+  v.spk = [[avg.toFixed(1), 'Avg points'], [hi.toFixed(1), 'High · Week ' + hiW], [lo.toFixed(1), 'Low · Week ' + loW], [String(T.wk.filter(function (w) { return w[3] === 'hi'; }).length), 'Weekly top scores'], [(mg >= 0 ? '+' : '−') + Math.abs(mg).toFixed(1), 'Avg margin']].map(function (k) { return { v: k[0], l: k[1] }; });
+  var pcF = isLt ? { QB: '#E0446A', RB: '#0FA37E', WR: '#2B80D9', TE: '#E07A16', K: '#A8960F', DST: '#77819A' } : { QB: '#FF7A93', RB: '#3EE0B4', WR: '#62B0FF', TE: '#FFAE5C', K: '#E8D867', DST: '#A3ADC2' };
+  function chip(sl) { return sl === 'FLEX' ? 'pos flx' : (sl === 'SFLEX' ? 'pos sflx' : (sl === 'BN' ? 'pos bn' : 'pos p-' + sl)); }
+  function row(x) { return { slot: x[0], chip: chip(x[0]), name: x[1], hs: 'none', team: x[2], pos: x[3], pc: pcF[x[3]], elig: x[0] === 'FLEX' ? ' · fills FLEX' : (x[0] === 'SFLEX' ? ' · fills SUPERFLEX' : ''),
+    opp: x[4], kick: x[5], kc: x[6] === 'l' ? 'var(--vt)' : 'var(--mut)', rank: x[7], rkCls: 'rk ' + x[8], proj: x[9], avg: x[10], act: '', actCls: 'act none' }; }
+  v.lt = T.lt.map(row); v.lb = T.lb.map(row);
+  // season chart
+  var MAXP = 180; function hp(x) { return (x / MAXP * 100).toFixed(1) + '%'; }
+  var pj = {}; T.next.forEach(function (n, i) { var sc = n[2].split('–'); pj[7 + i] = [+sc[0], +sc[1]]; });
+  v.weeks = []; for (var wi = 0; wi < 14; wi++) {
+    var d = T.wk[wi], live = wi === 6, pp = pj[wi];
+    if (d) { var won = d[0] > d[1], top = Math.max(d[0], d[1]);
+      v.weeks.push({ lab: 'W' + (wi + 1), played: true, hasOpp: true, hasAvg: d[2] > 0, ah: hp(d[2]), h: hp(d[0]), oh: hp(d[1]), vh: 'calc(' + hp(top) + ' + 6px)', pts: d[0].toFixed(1), bvCls: 'bv',
+        hasHl: !!d[3], hl: d[3] === 'hi' ? 'TOP' : 'LOW', hlCls: 'hl ' + d[3], hlh: 'calc(' + hp(top) + ' + 26px)', barCls: live ? 'bar live' : 'bar', wl: live ? '•' : (won ? 'W' : 'L'), wlCls: live ? 'wl live' : (won ? 'wl w' : 'wl l'),
+        tip: 'Week ' + (wi + 1) + ': ' + d[0].toFixed(1) + ' – ' + d[1].toFixed(1) + (live ? ' (live)' : (won ? ' win' : ' loss')) });
+    } else if (pp) { v.weeks.push({ lab: 'W' + (wi + 1), played: true, hasOpp: true, hasAvg: false, ah: '0', h: hp(pp[0]), oh: hp(pp[1]), vh: 'calc(' + hp(Math.max(pp[0], pp[1])) + ' + 6px)', pts: pp[0] + '', bvCls: 'bv proj', hasHl: false, hl: '', hlCls: 'hl', hlh: '0', barCls: 'bar proj', wl: '–', wlCls: 'wl f', tip: 'Week ' + (wi + 1) + ' projection' });
+    } else v.weeks.push({ lab: 'W' + (wi + 1), played: false, hasOpp: false, hasAvg: false, ah: '0', h: '0', oh: '0', vh: '0', pts: '', bvCls: 'bv', hasHl: false, hl: '', hlCls: 'hl', hlh: '0', barCls: 'bar fut', wl: '', wlCls: '', tip: 'Week ' + (wi + 1) });
+  }
+  function tmF(k) { var t = TV_T[k]; return { key: k, name: t[0], abbr: t[1], shape: t[2], ring: t[3], user: t[4] }; }
+  v.recent = T.recent.map(function (x) { return { wk: x[0], t: tmF(x[1]), wl: x[2], wlCls: x[2] === 'W' ? 'wl w' : 'wl l', score: x[3], note: x[4] }; });
+  v.upcoming = T.next.map(function (x) { return { wk: x[0], t: tmF(x[1]), score: x[2], note: x[3] }; });
+  // public transactions
+  var TYPE = { ad: 'ADD / DROP', faab: 'FAAB CLAIM', trade: 'TRADE', ir: 'IR MOVE' }, STC = { Completed: 'stp ok', Won: 'stp ok', 'In review': 'stp wait' };
+  function tk(x) { return { sign: x[0] === '+' ? '+' : (x[0] === '-' ? '−' : '→'), cls: 'tok ' + (x[0] === '+' ? 'add' : (x[0] === '-' ? 'drop' : 'mv')), name: x[1], pos: x[2], pc: pcF[x[2]], team: x[3] }; }
+  var txf = st.txf || 'all';
+  v.txFilters = [['all', 'All'], ['ad', 'Adds / drops'], ['faab', 'FAAB claims'], ['trade', 'Trades'], ['ir', 'IR moves']].map(function (f) {
+    var n = f[0] === 'all' ? T.tx.length : T.tx.filter(function (t) { return t[0] === f[0]; }).length;
+    return { label: f[1], n: n, cls: f[0] === txf ? 'fch on' : 'fch', pick: function () { host.setState({ txf: f[0] }); } };
+  });
+  v.txs = T.tx.filter(function (t) { return txf === 'all' || t[0] === txf; }).map(function (t) {
+    return { type: TYPE[t[0]], typeCls: 'ty ' + t[0], wk: t[1], day: t[2], toks: t[3].map(tk), note: t[4], status: t[5], stCls: STC[t[5]] || 'stp ok', hasBids: false, bidsTxt: '', openBids: function () {}, actions: false, grade: '' };
+  });
+  v.h2h = { rec: T.h2h[0], last: T.h2h[1], lastLbl: T.h2h[2], next: T.h2h[3], note: T.h2h[4] };
+  return v;
+}
 class Component extends DCLogic {
-renderVals() { var v = this._rv(); v.rs = rsVals(this); return v; }
+renderVals() { var v = this._rv(); v.rs = rsVals(this); return teamView(this, v); }
 _rv() {
 var self = this, st = this.state || {};
 var theme = st.theme || 'light', isLt = theme === 'light';

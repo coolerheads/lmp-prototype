@@ -36,6 +36,8 @@
   document.addEventListener('click', function (e) {
     var g = e.target.closest && e.target.closest('.rs-gear');
     if (g) { e.preventDefault(); e.stopPropagation(); if (menu) closeMenu(); else openMenu(g); return; }
+    var tl = e.target.closest && e.target.closest('.rs-tlink');
+    if (tl) { e.preventDefault(); e.stopPropagation(); location.href = tl.dataset.team === 'syndicate' ? '/franchise' : '/franchise?team=' + tl.dataset.team; return; }
     var h = e.target.closest && e.target.closest('.rs-lkbtn');
     if (h) { e.preventDefault(); e.stopPropagation(); openLook(); return; }
     if (menu && !menu.contains(e.target)) closeMenu();
@@ -351,9 +353,21 @@
   function flash(m) { var f = document.createElement('div'); f.className = 'dc-flash'; f.textContent = m; document.body.appendChild(f); setTimeout(function () { f.remove(); }, 2800); }
 
   // ---------- per-render hook (called from rt.js) ----------
+  // team names that have a franchise page become links to it
+  var TLINK = { 'Hurts Locker': 'hurts', 'By the Beard of Zeus': 'kelce', 'Threat Level Midnight': 'airplane', 'The Gridiron Syndicate': 'syndicate', 'Gridiron Syndicate': 'syndicate' };
+  function linkTeams(root) {
+    var here = ''; try { here = location.pathname === '/franchise' ? (new URLSearchParams(location.search).get('team') || 'syndicate') : ''; } catch (e) {}
+    root.querySelectorAll('b, span, a, div, strong, h2, h3, h4, td, p, em, small').forEach(function (el) {
+      if (el.children.length || el.classList.contains('rs-tlink')) return;
+      var k = TLINK[(el.textContent || '').trim()]; if (!k || k === here) return;
+      if (el.closest('button, input, textarea, select, .wz, .lk-menu, .dc-demobar, nav')) return;
+      el.classList.add('rs-tlink'); el.setAttribute('data-team', k); el.setAttribute('title', 'Open ' + el.textContent.trim());
+    });
+  }
   window.LMPLK = {
     decorate: function (root, o) {
       O = o || O;
+      linkTeams(root);
       var bell = root.querySelector('header button[aria-label="Notifications"]');
       if (bell && !(bell.previousElementSibling && bell.previousElementSibling.classList.contains('rs-gear'))) {
         var g = document.createElement('button'); g.type = 'button'; g.className = 'rs-gear';
