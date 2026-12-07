@@ -7,7 +7,7 @@
     home: Object.assign({ file: 'Home', modeKey: true, momentKey: 'moment', momentIn: { reg: 'reg', po: 'po', off: 'off' }, momentOut: { reg: 'reg', po: 'po', off: 'off' } }, WHO),
     franchise: { file: 'Franchise' }, live: { file: 'LiveScoring' }, gameday: { file: 'GameDay' }, standings: { file: 'Standings' }, gameplan: { file: 'Huddle' },
     players: { file: 'Players' }, claims: { file: 'Claims' }, trades: { file: 'Trades' }, clubhouse: Object.assign({ file: 'Clubhouse' }, WHO), wire: { file: 'Wire' },
-    settings: { file: 'Settings' }, premium: { file: 'Premium' }, pro: { file: 'Pro' }, commish: { file: 'Commish' }, operator: { file: 'Operator' }, market: { file: 'Market' }, onboard: { file: 'Onboard' },
+    settings: { file: 'Settings' }, premium: { file: 'Premium' }, pro: { file: 'Pro' }, values: { file: 'Values' }, commish: { file: 'Commish' }, operator: { file: 'Operator' }, market: { file: 'Market' }, onboard: { file: 'Onboard' },
     playoffs: Object.assign({ file: 'Playoffs' }, WHO, MOM_PO), history: Object.assign({ file: 'History' }, WHO), notifications: Object.assign({ file: 'Notifications' }, WHO),
     player: { file: 'PlayerCard' }, offseason: Object.assign({ file: 'Offseason' }, WHO)
   };
@@ -32,7 +32,7 @@
     ['home', 'Home'], ['franchise', 'My Franchise · Set lineup'], ['live', 'Live scoring'], ['gameday', 'Game Day'], ['standings', 'Standings'], ['playoffs', 'Playoffs'],
     ['players', 'Players'], ['claims', 'Waiver claims'], ['trades', 'Trades'], ['clubhouse', 'Clubhouse'], ['history', 'History & Record Book'],
     ['notifications', 'Notifications'], ['player', 'Player card'], ['gameplan', 'Game Plan (all leagues)'], ['wire', 'The Wire'],
-    ['settings', 'League Settings'], ['commish', 'Commissioner Tools'], ['offseason', 'Offseason'], ['premium', 'Fanball Upgrades'], ['pro', 'Fanball Pro'],
+    ['settings', 'League Settings'], ['commish', 'Commissioner Tools'], ['offseason', 'Offseason'], ['premium', 'Fanball Upgrades'], ['pro', 'Fanball Pro'], ['values', 'Dynasty Values'],
     ['onboard', 'Create / find / join a league'], ['operator', 'Operator Console'], ['market', 'Orphan Teams marketplace']
   ];
   function go(url) { location.href = url; }
@@ -41,7 +41,7 @@
     'Playoffs': '/playoffs', 'History': '/history', 'Game Plan': '/gameplan', 'The Wire': '/wire', 'Set lineup': '/franchise', 'Live scoring': '/live', 'Add players': '/players',
     'Find a league': '/onboard?mode=finder', 'Create a league': '/onboard?mode=create', '+ Join': '/onboard?mode=finder', 'My leagues': '/home',
     'All notifications': '/notifications', 'See all notifications': '/notifications', 'League Settings': '/settings', 'Commissioner Tools': '/commish', 'Full table': '/standings',
-    'All scores': '/live', 'Try Pro free for 7 days': '/premium', 'Trade analyzer': '/trades', 'Waiver targets': '/players', 'Playoff picture': '/playoffs', 'Orphan teams': '/market', 'Show 3 more leagues': '/gameplan', 'Record book': '/history', 'Offseason hub': '/offseason'
+    'All scores': '/live', 'Try Pro free for 7 days': '/premium', 'Trade analyzer': '/trades', 'Waiver targets': '/players', 'Playoff picture': '/playoffs', 'Orphan teams': '/market', 'Show 3 more leagues': '/gameplan', 'Record book': '/history', 'Offseason hub': '/offseason', 'Dynasty Values': '/values'
   };
   var NAVPREFIX = [['Waivers run', '/claims'], ['Trade deadline', '/trades'], ['The Empire League', '/home'], ['Game Plan', '/gameplan'], ['The Wire', '/wire'], ['Live scoring', '/live'], ['Set lineup', '/franchise'], ['Standings', '/standings'], ['Add players', '/players'], ['Top add', '/players'], ['2 offers worth', '/trades']];
   var ARIA = { 'Notifications': '/notifications', 'Search': '/players', 'Fanball home': '/home' };
@@ -210,7 +210,7 @@
     var parts = str.split(/(\s+)/), words = parts.filter(function (p) { return /\S/.test(p); }), n = 0;
     return parts.map(function (p) {
       if (!/\S/.test(p)) return p;
-      var i = n++, w = p, m = w.match(/^([^A-Za-z]*)([a-z][\w'’-]*)(.*)$/);
+      var i = n++, w = p, m = /^\d/.test(w) ? null : w.match(/^([^A-Za-z]*)([a-z][\w'’-]*)(.*)$/);
       if (!m) return w;
       if (i > 0 && i < words.length - 1 && SMALL[m[2].toLowerCase()] && !/[:·]$/.test(words[i - 1])) return w;
       return m[1] + m[2].charAt(0).toUpperCase() + m[2].slice(1) + m[3];

@@ -1468,7 +1468,7 @@ function teamView(host, v) {
   v.hv = { key: key, name: r[0], abbr: r[1], shape: r[2], ring: r[3],
     mono: me ? monoMe : { t: r[1], bg: r[5], cls: 'mono' },
     sub: me ? 'SYN · @coolerheads · in The Empire League since 2019' : r[1] + ' · ' + r[4] + ' · in The Empire League since ' + TV[key].since,
-    kpis: (me ? [['5-1', '1st · Barbarians'], ['1,024.2', 'Points for · 1st'], ['W3', 'Streak'], ['$62', 'FAAB left of $100']] : TV[key].kpis).map(function (k) { return { v: k[0], l: k[1] }; }) };
+    kpis: (me ? [['5-1', '1st · Barbarians'], ['1,024.2', 'Points for · 1st'], ['W3', 'Streak'], ['$62', 'FAAB left of $100']] : TV[key].kpis).concat(window.LMPDV ? [(function () { var dt = window.LMPDV.compute({}).teams[key]; return [dt.total.toLocaleString('en-US'), 'Dynasty value · #' + dt.rank]; })()] : []).map(function (k) { return { v: k[0], l: k[1] }; }) };
   v.me = me; v.other = !me;
   v.showEditorMe = me && v.rs && v.rs.showEditor; v.setOpenMe = me && v.setOpen;
   v.wvOpenMe = me && v.wvOpen; v.wvShowResMe = me && v.wvShowRes; v.proShowMe = me && v.proShow; v.freeMe = me && v.free; v.premMe = me && v.prem;

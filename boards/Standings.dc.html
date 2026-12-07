@@ -242,6 +242,7 @@ button{font-family:inherit;cursor:pointer}
 .xb{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#FFB547;color:#0A0C10;font-size:12px;font-weight:800}
 .xpro{display:inline-flex;align-items:center;height:16px;padding:0 5px;margin-left:5px;border-radius:4px;background:linear-gradient(90deg,#2F5BFF,#7B5CFF);color:#fff;font-size:9px;font-weight:800;letter-spacing:.04em;vertical-align:2px}
 .ci .xbd{position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#FFB547;color:#0A0C10;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.dvtab-p{display:inline-flex;align-items:center;height:16px;margin-left:4px;padding:0 5px;border-radius:4px;background:linear-gradient(90deg,#2F5BFF,#7B5CFF);color:#fff;font-size:9px;font-weight:800;letter-spacing:.04em;vertical-align:1px}
 </style>
 </helmet>
 <div class="ng" style="min-height: 100vh; background: #0F1218">
@@ -392,6 +393,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 <div class="seg" role="tablist">
 <sc-for list="{{views}}" as="v" hint-placeholder-count="2"><button class="{{v.cls}}" onClick="{{v.pick}}">{{v.label}}</button></sc-for>
+<button class="dvtab" onClick="{{toValues}}">Dynasty Values <span class="dvtab-p">PRO</span></button>
 </div>
 </div>
 <!-- ===== STANDARD STANDINGS ===== -->
@@ -689,6 +691,7 @@ var gridAvg = []; for (var aw = 0; aw < NW; aw++) gridAvg.push(f1(SC[aw].reduce(
 gridAvg.push(f1(W7.reduce(function (a, p) { return a + p[1] + p[3]; }, 0) / N));
 var avgPf = f1(ORDER.reduce(function (a, k) { return a + S[k].pf; }, 0) / N);
 return {
+toValues: function () { location.href = '/values'; },
 views: [['std', 'Standings'], ['adv', 'Advanced']].map(function (v) { return { label: v[1], cls: v[0] === view ? 'on' : '', pick: function () { self.setState({ view: v[0], sk: 'rank', sd: 1 }); } }; }),
 groupings: [['div', 'By division'], ['league', 'League']].map(function (v) { return { label: v[1], cls: v[0] === grouping ? 'on' : '', pick: function () { self.setState({ grp: v[0] }); } }; }),
 isStd: view === 'std', isAdv: view === 'adv', prem: prem, plates: plates, noPlates: !plates,
