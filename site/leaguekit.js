@@ -373,6 +373,24 @@
   }, true);
   window.addEventListener('scroll', closePop, { passive: true });
 
+  // trial over: a one-time offer on the next visit (choosing free is one click and isn't asked again)
+  function offerSeen() { try { return !!localStorage.getItem('lmp_pro_offer'); } catch (e) { return true; } }
+  function showOffer() {
+    if (document.querySelector('.po-ovl')) return;
+    var ov = document.createElement('div'); ov.className = 'po-ovl';
+    ov.innerHTML = '<div class="po" role="dialog" aria-label="Your Fanball Pro trial is over"><div class="po-top"><span class="promk">PRO</span><span class="po-k">YOUR TRIAL IS OVER</span></div>' +
+      '<h2>Keep the edge you had for two weeks?</h2><p>Fanball still runs all 6 of your leagues for free. Here’s what Pro did while you had it:</p>' +
+      '<div class="pt-rc">' + RECAP.map(function (r) { return '<div class="pt-r"><span class="promk">PRO</span><span class="pt-rt"><b>' + esc(r[0]) + '</b><small>' + esc(r[1]) + '</small></span><em>' + esc(r[2]) + '</em></div>'; }).join('') + '</div>' +
+      '<div class="po-pr"><a class="po-p" href="/pro?pplan=month#plans"><b>$5.99</b><span>a month · cancel anytime</span></a><a class="po-p best" href="/pro?pplan=season#plans"><b>$39.99</b><span>a season · Team Kit included</span></a></div>' +
+      '<div class="po-b"><a class="wz-btn lk-paybtn" href="/pro#plans">Keep Pro</a><button type="button" class="po-free">Continue Free</button></div>' +
+      '<div class="po-fine">Paid by card at Fanball checkout, never from LeagueSafe. You can get Pro anytime from the PRO chip.</div></div>';
+    document.body.appendChild(ov);
+    function done() { try { localStorage.setItem('lmp_pro_offer', '1'); } catch (e) {} ov.remove(); }
+    ov.querySelector('.po-free').onclick = done;
+    ov.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { try { localStorage.setItem('lmp_pro_offer', '1'); } catch (e) {} }); });
+    ov.addEventListener('click', function (e) { if (e.target === ov) done(); });
+  }
+
   // ---------- per-render hook (called from rt.js) ----------
   // team names that have a franchise page become links to it
   var TLINK = { 'Hurts Locker': 'hurts', 'By the Beard of Zeus': 'kelce', 'Threat Level Midnight': 'airplane', 'The Gridiron Syndicate': 'syndicate', 'Gridiron Syndicate': 'syndicate' };
@@ -388,6 +406,7 @@
   window.LMPLK = {
     decorate: function (root, o) {
       O = o || O;
+      if (O.pro === 'free' && location.pathname !== '/pro' && !offerSeen()) setTimeout(showOffer, 400);
       linkTeams(root);
       var bell = root.querySelector('header button[aria-label="Notifications"]');
       if (bell && !(bell.previousElementSibling && bell.previousElementSibling.classList.contains('rs-gear'))) {

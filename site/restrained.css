@@ -793,3 +793,23 @@ body.rs .tbmlock .btnp { margin-top: 4px; height: 36px; display: inline-flex; al
 body.rs.pa-off .tbmpro.locked { min-height: 190px; }
 .lock.pst.trial { background: rgba(47,91,255,.1); color: #2F5BFF; } .lock.pst.ending { background: rgba(201,162,74,.2); color: #8a6d1f; } .lock.pst.pro { background: rgba(20,137,74,.12); color: var(--up); }
 body.rs a.pbgo { display: inline-flex; align-items: center; text-decoration: none; }
+/* header fits on one row with the Pro chip: tighter nav spacing below 1600px */
+@media (max-width: 1600px) { body.rs header .tnav { padding: 18px 9px !important; } body.rs header .tnav.on::after { left: 8px; right: 8px; } body.rs header > div { gap: 12px !important; } }
+/* trial-over offer (one-time) */
+.po-ovl { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(8,10,20,.55); backdrop-filter: blur(3px); }
+.po { width: 480px; max-width: 100%; max-height: calc(100vh - 32px); overflow: auto; padding: 24px 24px 18px; border-radius: 18px; background: #fff; color: #12151B; font-family: 'Saira', sans-serif; box-shadow: 0 40px 90px -30px rgba(0,0,0,.6); }
+.po-top { display: flex; align-items: center; gap: 8px; }
+.po-k { font-size: 11px; font-weight: 800; letter-spacing: .1em; color: #5C6370; }
+.po h2 { margin: 10px 0 0; font-family: 'Saira Condensed', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.05; }
+.po p { margin: 8px 0 12px; font-size: 14px; line-height: 1.45; color: #4A515E; }
+.po .pt-rc { margin: 0; }
+.po-pr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.po-p { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 12px; box-shadow: inset 0 0 0 1.5px #CDD2DA; color: #12151B; text-decoration: none; }
+.po-p b { font-family: 'Saira Condensed', sans-serif; font-weight: 900; font-size: 26px; line-height: 1; }
+.po-p span { font-size: 12px; color: #5C6370; }
+.po-p.best { box-shadow: inset 0 0 0 2px #2F5BFF; background: rgba(47,91,255,.05); }
+.po-p:hover { box-shadow: inset 0 0 0 2px #2F5BFF; }
+.po-b { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+.po-b .wz-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; height: 44px; text-decoration: none; }
+.po-free { height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #EEF0F3; color: #12151B; font: 700 14px 'Saira', sans-serif; cursor: pointer; }
+.po-fine { margin-top: 10px; font-size: 11px; color: #8A909C; text-align: center; }

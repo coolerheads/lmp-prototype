@@ -7,7 +7,7 @@
     home: Object.assign({ file: 'Home', modeKey: true, momentKey: 'moment', momentIn: { reg: 'reg', po: 'po', off: 'off' }, momentOut: { reg: 'reg', po: 'po', off: 'off' } }, WHO),
     franchise: { file: 'Franchise' }, live: { file: 'LiveScoring' }, gameday: { file: 'GameDay' }, standings: { file: 'Standings' }, gameplan: { file: 'Huddle' },
     players: { file: 'Players' }, claims: { file: 'Claims' }, trades: { file: 'Trades' }, clubhouse: Object.assign({ file: 'Clubhouse' }, WHO), wire: { file: 'Wire' },
-    settings: { file: 'Settings' }, premium: { file: 'Premium' }, commish: { file: 'Commish' }, operator: { file: 'Operator' }, market: { file: 'Market' }, onboard: { file: 'Onboard' },
+    settings: { file: 'Settings' }, premium: { file: 'Premium' }, pro: { file: 'Pro' }, commish: { file: 'Commish' }, operator: { file: 'Operator' }, market: { file: 'Market' }, onboard: { file: 'Onboard' },
     playoffs: Object.assign({ file: 'Playoffs' }, WHO, MOM_PO), history: Object.assign({ file: 'History' }, WHO), notifications: Object.assign({ file: 'Notifications' }, WHO),
     player: { file: 'PlayerCard' }, offseason: Object.assign({ file: 'Offseason' }, WHO)
   };
@@ -32,7 +32,7 @@
     ['home', 'Home'], ['franchise', 'My Franchise · Set lineup'], ['live', 'Live scoring'], ['gameday', 'Game Day'], ['standings', 'Standings'], ['playoffs', 'Playoffs'],
     ['players', 'Players'], ['claims', 'Waiver claims'], ['trades', 'Trades'], ['clubhouse', 'Clubhouse'], ['history', 'History & Record Book'],
     ['notifications', 'Notifications'], ['player', 'Player card'], ['gameplan', 'Game Plan (all leagues)'], ['wire', 'The Wire'],
-    ['settings', 'League Settings'], ['commish', 'Commissioner Tools'], ['offseason', 'Offseason'], ['premium', 'Fanball Premium'],
+    ['settings', 'League Settings'], ['commish', 'Commissioner Tools'], ['offseason', 'Offseason'], ['premium', 'Fanball Upgrades'], ['pro', 'Fanball Pro'],
     ['onboard', 'Create / find / join a league'], ['operator', 'Operator Console'], ['market', 'Orphan Teams marketplace']
   ];
   function go(url) { location.href = url; }
@@ -296,6 +296,7 @@
           if (d[0] === 'kits' || d[0] === 'look' || d[0] === 'pro') {
             if (d[0] === 'kits') { G.tier = b.dataset.v === 'none' ? 'free' : 'premium'; G.mixed = b.dataset.v === 'some'; }
             else G[d[0]] = b.dataset.v;
+            if (d[0] === 'pro') { try { localStorage.removeItem('lmp_pro_offer'); } catch (x) {} if (b.dataset.v === 'pro' && !G.proPlan) G.proPlan = 'season'; }
             jset(GKEY, G); try { localStorage.removeItem(SKEY); } catch (x) {} location.reload(); return;
           }
           if (d[0] === 'hdr') { G.tier = b.dataset.v === 'Standard' ? 'free' : 'premium'; G.mixed = b.dataset.v === 'Mixed'; jset(GKEY, G); comp.setState({ tier: G.tier }); return; }

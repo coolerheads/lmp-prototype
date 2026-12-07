@@ -63,7 +63,7 @@
     ];
   }
 
-  function proSeason() { try { return JSON.parse(localStorage.getItem('lmp_global') || '{}').pro === 'pro'; } catch (e) { return false; } }
+  function proSeason() { try { var g = JSON.parse(localStorage.getItem('lmp_global') || '{}'); return g.pro === 'pro' && g.proPlan !== 'month'; } catch (e) { return false; } }
   function packText() {
     return '# ' + S.name + ' (' + S.initials + '): team kit\n\nUse these prompts in ChatGPT, Gemini or any image tool. Attach your favorite hero version and any reference images, then upload the finished images in Team Settings → Upload Your Own.\n\n## Your brief\n' + (S.brief || buildBrief()) +
       '\n\n## Prompts\n' + prompts().map(function (p) { return '### ' + p[0] + '\n' + p[1] + '\n'; }).join('\n') +
