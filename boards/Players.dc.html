@@ -333,6 +333,14 @@ button.wv:hover{background:rgba(255,181,71,.32)}
 .fa-adv{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--tintbd)}
 .fa-adv .fa-t{flex:1;min-width:0}.fa-adv b{display:block;font-size:14px}.fa-adv small{display:block;margin-top:2px;font-size:12px;line-height:1.4;color:var(--mut2)}
 .fa-adv.locked .fa-t{filter:blur(4px);user-select:none}
+.fa-more{display:inline-block;margin-top:4px;font-size:12px}
+.fa-comps{margin-top:6px;padding:10px 12px 8px;border-radius:12px;background:var(--sub)}
+.fa-ch{font-size:10.5px;font-weight:800;letter-spacing:.07em;color:var(--dim);margin-bottom:4px}
+.fa-c{display:flex;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--ln)}
+.fa-ch+.fa-c{border-top:0}
+.fa-wk{flex:0 0 40px;font-size:12px;font-weight:800;color:var(--mut)}
+.fa-nm{flex:1;min-width:0}.fa-nm b{display:block;font-size:13.5px}.fa-nm small{font-size:12px;color:var(--mut)}
+.fa-bid{text-align:right}.fa-bid b{display:block;font-family:'Saira Condensed',sans-serif;font-size:18px;font-weight:900}.fa-bid small{font-size:11px;color:var(--mut)}
 /* exposure (Pro) */
 .ptab .tpro{display:inline-flex;align-items:center;height:16px;padding:0 5px;border-radius:4px;background:linear-gradient(90deg,#2F5BFF,#7B5CFF);color:#fff;font-family:'Saira',sans-serif;font-size:9px;font-weight:800;letter-spacing:.05em;align-self:center}
 .ex-w{position:relative;padding:14px 0 6px}
@@ -705,7 +713,11 @@ button.wv:hover{background:rgba(255,181,71,.32)}
 <sc-if value="{{m.isClaim}}"><span style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span class="bidbox" aria-label="Your bid"><button onClick="{{m.minus}}" aria-label="Lower bid">−</button><span class="num">{{m.bidTxt}}</span><button onClick="{{m.plus}}" aria-label="Raise bid">+</button></span><span style="font-size: 10px; font-weight: 800; letter-spacing: .08em; color: var(--dim)">YOUR BID</span></span></sc-if>
 <sc-if value="{{m.notClaim}}"><span class="num" style="font-size: 20px; font-weight: 800">{{m.pts}}</span></sc-if>
 </div>
-<sc-if value="{{m.isClaim}}"><div class="{{m.adv.cls}}"><span class="ex-pro">PRO</span><span class="fa-t"><b>{{m.adv.t}}</b><small>{{m.adv.d}}</small></span><sc-if value="{{m.adv.can}}"><button class="btns sm" onClick="{{m.adv.use}}">Bid {{m.adv.v}}</button></sc-if><sc-if value="{{m.adv.lock}}"><a class="lnk" href="/pro">Get Pro</a></sc-if></div></sc-if>
+<sc-if value="{{m.isClaim}}"><div class="{{m.adv.cls}}"><span class="ex-pro">PRO</span><span class="fa-t"><b>{{m.adv.t}}</b><small>{{m.adv.d}}</small><sc-if value="{{m.adv.hasComps}}"><button class="lnk fa-more" onClick="{{m.adv.toggle}}">{{m.adv.compsLbl}}</button></sc-if></span><sc-if value="{{m.adv.can}}"><button class="btns sm" onClick="{{m.adv.use}}">Bid {{m.adv.v}}</button></sc-if><sc-if value="{{m.adv.lock}}"><a class="lnk" href="/pro">Get Pro</a></sc-if></div></sc-if>
+<sc-if value="{{m.adv.open}}"><div class="fa-comps"><div class="fa-ch">SIMILAR ADDS THIS SEASON</div>
+<sc-for list="{{m.adv.comps}}" as="c" hint-placeholder-count="4"><div class="fa-c"><span class="fa-wk">{{c.wk}}</span><span class="fa-nm"><b>{{c.name}}</b><small>{{c.team}} · {{c.proj}}</small></span><span class="fa-bid"><b>{{c.bid}}</b><small>{{c.next}}</small></span></div></sc-for>
+<sc-if value="{{m.adv.hasRivals}}"><div class="fa-ch" style="margin-top: 10px">LIKELY TO BID</div><sc-for list="{{m.adv.rivals}}" as="r" hint-placeholder-count="3"><div class="fa-c"><span class="fa-nm"><b>{{r.team}}</b><small>{{r.g}}</small></span><span class="fa-bid"><b>{{r.faab}}</b></span></div></sc-for></sc-if>
+</div></sc-if>
 <sc-if value="{{m.isClaim}}">
 <div class="mlab">PUT THIS CLAIM IN</div>
 <div style="display: flex; flex-direction: column; gap: 4px">
@@ -803,7 +815,7 @@ var P = [
 ['Tank Bigsby', 'RB', 'JAX', 12, 'vs CHI', 'Sun 1:00 PM', '', 10.6, 52, 24.1, [14, 61, 1], [2, 2, 11, 0], null, 'fa', 0],
 ['Will Shipley', 'RB', 'PHI', 5, 'vs WAS', 'Sun 1:00 PM', '', 8.1, 23, 21.3, [11, 47, 0], [2, 3, 14, 0], null, 'goff', 1],
 ['Bears D/ST', 'DST', 'CHI', 7, 'vs NO', 'Sun 1:00 PM', '', 8.2, 55, 19.6, null, null, null, 'fa', 0],
-['Tyjae Spears', 'RB', 'TEN', 10, 'at BUF', 'Sun 1:00 PM', '', 9.8, 41, 18.4, [11, 48, 0], [3, 4, 22, 0], null, 'fa', 0],
+['Tyjae Spears', 'RB', 'TEN', 10, 'at BUF', 'Sun 1:00 PM', '', 9.8, 41, 18.4, [11, 48, 0], [3, 4, 22, 0], null, 'hurts', 0],
 ['Jalen McMillan', 'WR', 'TB', 11, 'at KC', 'Sun 4:25 PM', '', 8.9, 33, 15.2, null, [4, 6, 52, 0], null, 'fa', 0],
 ['Ray Davis', 'RB', 'BUF', 12, 'vs TEN', 'Sun 1:00 PM', '', 5.9, 9, 14.6, [8, 34, 0], [1, 2, 8, 0], null, 'fa', 1],
 ['Isaiah Likely', 'TE', 'BAL', 14, 'at PIT', 'Thu 7:15 PM', '', 7.6, 35, 12.7, null, [4, 5, 41, 0], null, 'fa', 0],
@@ -811,7 +823,7 @@ var P = [
 ['Jaylen Wright', 'RB', 'MIA', 6, 'at ARI', 'Sun 4:05 PM', 'Q', 7.4, 28, 11.0, [9, 44, 0], [1, 2, 6, 0], null, 'fa', 1],
 ['Rashid Shaheed', 'WR', 'NO', 12, 'at CHI', 'Sun 1:00 PM', '', 8.7, 51, 10.1, [1, 6, 0], [3, 6, 58, 0], null, 'fa', 0],
 ['Demond Claiborne', 'RB', 'MIN', 6, 'vs LAR', 'Sun 1:00 PM', '', 6.2, 12, 9.8, [9, 37, 0], [1, 1, 6, 0], null, 'fa', 1],
-['Drake Maye', 'QB', 'NE', 14, 'at NYJ', 'Sun 1:00 PM', '', 16.8, 44, 9.2, [5, 31, 0], null, [21, 33, 231, 1], 'fa', 0],
+['Drake Maye', 'QB', 'NE', 14, 'at NYJ', 'Sun 1:00 PM', '', 16.8, 44, 9.2, [5, 31, 0], null, [21, 33, 231, 1], 'airplane', 0],
 ['Chase McLaughlin', 'K', 'TB', 11, 'at KC', 'Sun 4:25 PM', '', 8.4, 38, 6.0, null, null, null, 'fa', 0],
 ['Romeo Doubs', 'WR', 'GB', 10, 'at DET', 'Sun 1:00 PM', '', 8.1, 47, 6.3, null, [4, 6, 49, 0], null, 'fa', 0],
 ['Xavier Legette', 'WR', 'CAR', 11, 'vs ATL', 'Sun 1:00 PM', '', 6.4, 22, 3.0, null, [3, 5, 38, 0], null, 'w', 1],
@@ -820,7 +832,7 @@ var P = [
 ['Kenneth Gainwell', 'RB', 'PIT', 5, 'vs BAL', 'Thu 7:15 PM', '', 6.0, 18, 3.4, [6, 24, 0], [2, 3, 15, 0], null, 'fa', 0],
 ['Cade Otton', 'TE', 'TB', 11, 'at KC', 'Sun 4:25 PM', 'D', 6.8, 30, 2.2, null, [4, 5, 37, 0], null, 'fa', 0],
 ['Mason Rudolph', 'QB', 'TEN', 10, 'at BUF', 'Sun 1:00 PM', '', 12.4, 8, 5.5, [2, 6, 0], null, [19, 31, 205, 1], 'fa', 0],
-['Bo Nix', 'QB', 'DEN', 14, 'vs NO', 'Sun 4:05 PM', '', 18.8, 81, 2.6, [5, 28, 0], null, [22, 34, 238, 2], 'lamb', 0],
+['Bo Nix', 'QB', 'DEN', 14, 'vs NO', 'Sun 4:05 PM', '', 18.8, 81, 2.6, [5, 28, 0], null, [22, 34, 238, 2], 'goff', 0],
 ['Saquon Barkley', 'RB', 'PHI', 5, 'vs WAS', 'Sun 1:00 PM', '', 16.9, 99.8, 0.1, [18, 86, 1], [2, 3, 15, 0], null, 'syndicate', 0],
 ['Garrett Wilson', 'WR', 'NYJ', 12, 'vs NE', 'Sun 1:00 PM', '', 13.1, 98, 0.2, null, [6, 9, 71, 0], null, 'kelce', 0],
 ['Jaylen Waddle', 'WR', 'MIA', 6, 'at ARI', 'Sun 4:05 PM', '', 12.8, 97, 0.3, null, [5, 7, 66, 0], null, 'airplane', 0],
@@ -833,7 +845,7 @@ var P = [
 ['C.J. Stroud', 'QB', 'HOU', 6, 'at IND', 'Sun 1:00 PM', '', 19.6, 99, 0.1, [3, 12, 0], null, [21, 33, 251, 2], 'syndicate', 0],
 ['Jahmyr Gibbs', 'RB', 'DET', 5, 'vs GB', 'Sun 1:00 PM', '', 17.2, 100, 0.0, [15, 82, 1], [3, 4, 24, 0], null, 'syndicate', 0],
 ['Bijan Robinson', 'RB', 'ATL', 12, 'at CAR', 'Sun 1:00 PM', '', 19.8, 100, 0.0, [17, 88, 1], [4, 5, 31, 0], null, 'syndicate', 0],
-['Derrick Henry', 'RB', 'BAL', 14, 'at PIT', 'Thu 7:15 PM', '', 17.9, 100, 0.0, [21, 104, 1], [1, 1, 6, 0], null, 'hurts', 0],
+['Derrick Henry', 'RB', 'BAL', 14, 'at PIT', 'Thu 7:15 PM', '', 17.9, 100, 0.0, [21, 104, 1], [1, 1, 6, 0], null, 'mustards', 0],
 ['Jonathan Taylor', 'RB', 'IND', 14, 'vs HOU', 'Sun 1:00 PM', '', 15.4, 99, 0.0, [19, 81, 1], [2, 2, 14, 0], null, 'syndicate', 0],
 ['Kenneth Walker III', 'RB', 'SEA', 10, 'vs LAR', 'Sun 4:25 PM', '', 15.6, 98, 0.2, [17, 79, 1], [2, 3, 17, 0], null, 'puka', 0],
 ["Ja'Marr Chase", 'WR', 'CIN', 7, 'vs CLE', 'Sun 1:00 PM', '', 17.5, 100, 0.0, null, [7, 10, 94, 1], null, 'syndicate', 0],
@@ -943,10 +955,33 @@ title: 'Place a claim', subT: win === 'claims' ? 'Players are locked until waive
 blindTxt: win === 'claims' ? 'blind until waivers run Wed 3:00 AM' : 'blind until Fri 9:00 PM', hasPrev: !!prev, prevTxt: prev ? 'You already have him in group ' + prev.g + ' as choice ' + prev.i + ' at $' + prev.bid + '. This adds a second claim.' : '',
 adv: (function () {
 var PSx = window.LMPPRO ? window.LMPPRO() : 'trial', lockA = PSx === 'free';
-// suggested bid from this league's FAAB history: winning bids for similar adds (position, projection, how fast he is being added)
-var base = Math.max(1, Math.round(mp[7] * .55 + mp[9] * .22 + (mp[1] === 'RB' ? 2 : 0))), lo = Math.max(1, Math.round(base * .7)), hi = Math.round(base * 1.35), comp = mp[9] > 15 ? 3 : mp[9] > 8 ? 2 : 1;
+// The Empire League's FAAB history this season: [week, player, pos, winner, winning bid, next-highest bid, his projection that week]
+var HIST = [
+[2, 'Braelon Allen', 'RB', 'purdy', 15, 11, 10.4], [3, 'Zamir White', 'RB', 'purdy', 6, 4, 7.9], [4, 'Jonathon Brooks', 'RB', 'goff', 8, 7, 8.6], [5, 'Isaac Guerendo', 'RB', 'kelce', 12, 9, 9.8], [6, 'Blake Corum', 'RB', 'chubb', 10, 6, 9.1], [6, 'Audric Estime', 'RB', 'henrys', 3, 2, 5.4],
+[2, 'Justin Fields', 'QB', 'purdy', 14, 12, 17.1], [3, 'Daniel Jones', 'QB', 'chubb', 11, 8, 15.8], [4, 'Gardner Minshew', 'QB', 'lamb', 9, 5, 13.4],
+[2, 'Darius Slayton', 'WR', 'puka', 3, 2, 7.4], [3, 'Jalen Coker', 'WR', 'jj', 4, 3, 7.8], [4, 'Jauan Jennings', 'WR', 'lamb', 7, 6, 10.6], [5, 'Quentin Johnston', 'WR', 'henrys', 5, 4, 9.9], [5, 'Jalen Tolbert', 'WR', 'puka', 5, 3, 8.4], [6, 'Ricky Pearsall', 'WR', 'airplane', 6, 5, 8.8],
+[3, 'Cole Kmet', 'TE', 'lamb', 4, 2, 6.2], [4, "Ja'Tavion Sanders", 'TE', 'goff', 3, 2, 5.9], [5, 'Brenton Strange', 'TE', 'goff', 6, 5, 7.8], [6, 'Mike Gesicki', 'TE', 'mustards', 5, 3, 7.1],
+[3, 'Cameron Dicker', 'K', 'puka', 1, 0, 8.0], [5, 'Bears D/ST', 'DST', 'jj', 1, 1, 7.5]];
+var TNAME = { syndicate: 'The Gridiron Syndicate', kelce: 'By the Beard of Zeus', airplane: 'Threat Level Midnight', jj: 'Kind of a Big Deal', mustards: 'To Infinity & Bijan', hurts: 'Hurts Locker', lamb: 'CMC Hammer', henrys: 'Stroud 9', chubb: 'Feats of Strength', purdy: 'Los Pollos Hermanos', puka: 'Sex Panthers', goff: 'You Underestimate My Bowers' };
+var LFAAB = { syndicate: 62, kelce: 71, airplane: 44, jj: 88, mustards: 35, hurts: 81, lamb: 51, henrys: 18, chubb: 66, purdy: 79, puka: 57, goff: 93 };
+// the 4 adds most like this one: same position, closest projection
+var comps = HIST.filter(function (h) { return h[2] === mp[1]; }).sort(function (x, y) { return Math.abs(x[6] - mp[7]) - Math.abs(y[6] - mp[7]); }).slice(0, 4).sort(function (x, y) { return y[0] - x[0]; });
+var bids = comps.map(function (h) { return h[4]; }).sort(function (x, y) { return x - y; }), lo = bids[0] || 0, hi = bids[bids.length - 1] || 0;
+var med = bids.length ? (bids[Math.floor((bids.length - 1) / 2)] + bids[Math.ceil((bids.length - 1) / 2)]) / 2 : 1;
+var cProj = comps.length ? comps.reduce(function (t, h) { return t + h[6]; }, 0) / comps.length : mp[7];
+var base = Math.max(lo, Math.min(hi + 2, Math.round(med * mp[7] / cProj * (mp[9] > 15 ? 1.15 : 1))));
+// teams likely to bid: weakest at this position (Dynasty Values grades) with the FAAB to beat the suggestion
+var rivals = [];
+if (window.LMPDV && /QB|RB|WR|TE/.test(mp[1])) { var DT = window.LMPDV.compute({}).teams;
+rivals = Object.keys(LFAAB).filter(function (k) { return k !== 'syndicate' && DT[k].grades[mp[1]].rk > 6 && LFAAB[k] >= base; }).sort(function (x, y) { return DT[y].grades[mp[1]].rk - DT[x].grades[mp[1]].rk; }).slice(0, 3); }
+var nR = rivals.length, art = /^[AEIOUR]/.test(mp[1]) ? 'an ' : 'a ';
+var open = !!st.comps;
 return { cls: 'fa-adv' + (lockA ? ' locked' : ''), lock: lockA, can: !lockA && bid !== base, v: '$' + base,
-t: 'Suggested bid: $' + base + (bid === base ? ' (your bid)' : ''), d: 'Similar ' + mp[1] + ' adds in The Empire League went for $' + lo + '–$' + hi + '. About ' + comp + (comp === 1 ? ' other team needs' : ' other teams need') + ' a ' + mp[1] + ' and has the FAAB to bid.',
+t: 'Suggested bid: $' + base + (bid === base ? ' (your bid)' : ''),
+d: 'The ' + comps.length + ' most similar ' + mp[1] + ' adds in The Empire League went for $' + lo + '–$' + hi + '.' + (nR ? ' ' + nR + (nR === 1 ? ' other team is' : ' other teams are') + ' thin at ' + mp[1] + ' and ' + (nR === 1 ? 'has' : 'have') + ' the FAAB to bid.' : ''),
+hasComps: !lockA && comps.length > 0, compsLbl: open ? 'Hide the adds' : 'See the ' + comps.length + ' adds', toggle: function () { self.setState({ comps: !open }); }, open: open && !lockA,
+comps: comps.map(function (h) { return { wk: 'Wk ' + h[0], name: h[1], team: TNAME[h[3]], bid: '$' + h[4], next: h[5] ? 'next bid $' + h[5] : 'no other bids', proj: h[6].toFixed(1) + ' proj' }; }),
+hasRivals: rivals.length > 0, rivals: rivals.map(function (k) { return { team: TNAME[k], faab: '$' + LFAAB[k] + ' left', g: mp[1] + ' grade ' + window.LMPDV.compute({}).teams[k].grades[mp[1]].g }; }),
 use: function () { self.setState({ bid: base }); } };
 })(),
 bidTxt: '$' + bid, minus: function () { self.setState({ bid: Math.max(0, bid - 1) }); }, plus: function () { self.setState({ bid: Math.min(FAAB, bid + 1) }); },
