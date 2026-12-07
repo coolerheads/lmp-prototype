@@ -63,6 +63,7 @@
     ];
   }
 
+  function proSeason() { try { return (JSON.parse(localStorage.getItem('lmp_global') || '{}').pro || 'pro') === 'pro'; } catch (e) { return false; } }
   function packText() {
     return '# ' + S.name + ' (' + S.initials + '): team kit\n\nUse these prompts in ChatGPT, Gemini or any image tool. Attach your favorite hero version and any reference images, then upload the finished images in Team Settings → Upload Your Own.\n\n## Your brief\n' + (S.brief || buildBrief()) +
       '\n\n## Prompts\n' + prompts().map(function (p) { return '### ' + p[0] + '\n' + p[1] + '\n'; }).join('\n') +
@@ -103,10 +104,11 @@
       (S.busy ? '' : (!S.paidNow && S.heroRedo < 1 && S.fb !== 'hero' ? KR.gateHTML({ sel: S.hero, price: PRICE, what: 'your team kit', rest: 'your badge, matchup banners and page backdrop', more: PAID_REDOS, noun: 'hero' }) : KR.retryHTML({ kind: 'hero', open: S.fb === 'hero', text: S.fbText, left: S.heroRedo })) + KR.exportLink(S.paidNow));
     if (st === UNL) return '<h3>' + (S.diy ? 'Unlock and finish it yourself' : S.refine ? 'Unlock and keep refining' : 'Unlock your team kit') + '</h3><p class="wz-sub">' + (S.diy ? 'You get the download right away: your drafts, the brief and every prompt. Upload the finished images in Team Settings when they’re ready.' : S.refine ? 'You get ' + PAID_REDOS + ' more hero rounds right away, then your badge and the rest of the kit, all built to match.' : 'Next we build your badge, matchup banners and page backdrop to match this hero, then everything renders in full resolution.') + '</p>' +
       '<div class="lk-sum"><span class="wz-img v' + ((S.heroes[S.hero] || { v: 0 }).v) + '" style="background-image:url(' + A.hero + ')"></span><div><b>' + esc(S.name) + '</b><span>Hero · badge · two matchup banners · page backdrop</span></div></div>' +
+      (proSeason() ? '<div class="kr-proinc"><b>Included with your Fanball Pro season</b><span>Your Team Kit is free with a season of Pro. Nothing to pay.</span></div>' : '<div class="kr-proinc up"><b>Free with a season of Fanball Pro</b><span>$39.99 a season covers Pro in every league, and your Team Kit is included. <a href="/pro">See Pro</a></span></div>' +
       KR.payHTML({ sel: S.pay || 'me', item: 'Team Kit · ' + S.name, price: PRICE, due: PRICE, scope: 'team', opts: [
         { id: 'me', title: 'Card on file', sub: 'Visa ending 4242 · Change', amt: PRICE, detail: 'Charged now. The receipt shows in Team Settings → Billing.' },
-        { id: 'ls', title: 'My LeagueSafe balance', sub: '$62.40 available', amt: PRICE, detail: 'Comes out of your personal LeagueSafe balance (winnings and refunds), not your league’s pot. $57.41 left after this.' }
-      ] }) +
+        { id: 'new', title: 'Another card', sub: 'Visa, Mastercard, Amex, Discover', amt: PRICE, detail: 'Charged now. Upgrades are paid by card, separate from LeagueSafe.' }
+      ] })) +
       '<div class="kr-incl"><b>Included</b><span>' + (S.refine ? PAID_REDOS + ' more hero rounds · ' : '') + (S.diy ? 'drafts, brief and prompts download · upload your own · ' : '') + 'badge with a redo · matchup banners · page backdrop · full-resolution finals · upload your own any time</span></div>';
     if (st === BDG) return '<h3>Choose your badge</h3><p class="wz-sub">Drawn from your hero. It shows next to your team everywhere: standings, scores, news.</p>' +
       KR.draftNote() + (S.busy ? spinner('Drawing your badge from your hero') : '') +
@@ -135,9 +137,9 @@
   function render() {
     var st = S.step, last = st === STEPS.length - 1;
     var canNext = !S.busy && (st !== HERO || S.hero != null) && (st !== BDG || S.badge != null) && (st !== 0 || (S.name.trim() && S.initials.trim().length >= 2));
-    var cta = last ? 'Use This Kit' : st === 5 ? 'Create My Hero' : st === UNL ? 'Pay ' + PRICE + ' & ' + (S.diy ? 'Download' : S.refine ? 'Keep Refining' : 'Continue') : st === HERO && !S.paidNow ? 'Unlock & Continue' : 'Next';
+    var cta = last ? 'Use This Kit' : st === 5 ? 'Create My Hero' : st === UNL ? (proSeason() ? 'Unlock Free & ' : 'Pay ' + PRICE + ' & ') + (S.diy ? 'Download' : S.refine ? 'Keep Refining' : 'Continue') : st === HERO && !S.paidNow ? 'Unlock & Continue' : 'Next';
     el.innerHTML = '<div class="wz-card" role="dialog" aria-modal="true" aria-label="Customize your team">' +
-      '<div class="wz-top"><div><small>Premium · Customize your team</small><b>' + esc(STEPS[st]) + '</b></div><button type="button" class="wz-x" data-a="close" aria-label="Close">✕</button></div>' +
+      '<div class="wz-top"><div><small>Team Kit · Customize your team</small><b>' + esc(STEPS[st]) + '</b></div><button type="button" class="wz-x" data-a="close" aria-label="Close">✕</button></div>' +
       '<div class="wz-steps">' + STEPS.map(function (n, i) { return '<span class="' + (i < st ? 'done' : i === st ? 'on' : '') + '">' + (i + 1) + '</span>'; }).join('') + '</div>' +
       '<div class="wz-body">' + body() + '</div>' +
       '<div class="wz-foot">' + (st ? '<button type="button" class="wz-btn ghost" data-a="back">Back</button>' : '<span></span>') +
@@ -179,7 +181,7 @@
       if (d.a === 'next') { if (!t.classList.contains('off')) { if (S.step === HERO) S.refine = false; go(1); } return; }
       if (d.pay) { S.pay = d.pay; return render(); }
       if (d.a === 'unlock' || d.a === 'unlock-refine' || d.a === 'unlock-diy') { if (t.classList.contains('off')) return; S.refine = d.a === 'unlock-refine'; S.diy = d.a === 'unlock-diy'; S.step = UNL; S.fb = null; render(); return; }
-      if (d.a === 'pay') { S.paidNow = true; S.heroRedo += PAID_REDOS; flash('Team kit unlocked. ' + PRICE + (S.pay === 'ls' ? ' paid from your LeagueSafe balance' : ' charged to Visa ending 4242') + ' (mock)');
+      if (d.a === 'pay') { S.paidNow = true; S.heroRedo += PAID_REDOS; flash(proSeason() ? 'Team Kit unlocked, included with your Pro season (mock)' : 'Team Kit unlocked. ' + PRICE + ' charged to ' + (S.pay === 'new' ? 'your new card' : 'Visa ending 4242') + ' (mock)');
         if (S.diy) { S.diy = false; KR.download('gridiron-syndicate-kit.md', packText()); S.step = HERO; render(); return; }
         if (S.refine) { S.refine = false; S.step = HERO; S.fb = 'hero'; S.fbText = ''; render(); el.querySelector('.wz-body').scrollTop = 9999; var tq = el.querySelector('[data-fb]'); if (tq) tq.focus(); } else { S.step = UNL; go(1); }
         return; }

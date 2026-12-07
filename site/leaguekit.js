@@ -8,7 +8,7 @@
     barb: '/a/div-barb.webp', glad: '/a/div-glad.webp', trophy: '/a/el-trophy.webp' };
   var GEAR = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>';
   var PRICE = '$15.00', TEAMS = 12, PER = '$1.25';
-  var O = { who: 'commish', tier: 'premium' };
+  var O = { who: 'commish', look: 'on' };
   function isComm() { return O.who !== 'member'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -20,13 +20,13 @@
     var items = isComm()
       ? [['/settings', 'League Settings', 'Scoring, rosters, waivers, trades, schedule'],
          ['/commish', 'Commissioner Tools', 'Approvals, dues, lineup fixes'],
-         ['#look', 'Customize League Look', O.tier === 'premium' ? 'Header, badge, division banners, trophy' : 'Header, badge, division banners, trophy · ' + PRICE],
+         ['#look', 'Customize League Look', O.look !== 'off' ? 'Header, badge, division banners, trophy' : 'Header, badge, division banners, trophy · ' + PRICE],
          ['/settings?sec=members', 'Members & Invites', 'Owners, co-commissioners, open spots']]
       : [['/settings', 'League Rules', 'Scoring, rosters, waivers and trades (view only)'],
          ['/settings?sec=money', 'Dues & Payouts', 'LeagueSafe dues and prize structure']];
     menu = document.createElement('div'); menu.className = 'lk-menu';
     menu.innerHTML = '<div class="lk-mh">' + (isComm() ? 'Commissioner' : 'The Empire League') + '</div>' + items.map(function (i) {
-      return '<a href="' + i[0] + '" class="lk-mi"' + (i[0] === '#look' ? ' data-look="1"' : '') + '><b>' + esc(i[1]) + (i[0] === '#look' && O.tier !== 'premium' ? ' <em>Premium</em>' : '') + '</b><span>' + esc(i[2]) + '</span></a>';
+      return '<a href="' + i[0] + '" class="lk-mi"' + (i[0] === '#look' ? ' data-look="1"' : '') + '><b>' + esc(i[1]) + (i[0] === '#look' && O.look === 'off' ? ' <em>Premium</em>' : '') + '</b><span>' + esc(i[2]) + '</span></a>';
     }).join('');
     document.body.appendChild(menu);
     var r = btn.getBoundingClientRect();
@@ -52,12 +52,12 @@
     ['trophy', 'Championship Trophy', 'The Playoffs champion card and the Wall of Champions.', A.trophy, 'wide']
   ];
   function openLook() {
-    var prem = O.tier === 'premium', w = document.createElement('div');
+    var prem = O.look !== 'off', w = document.createElement('div');
     w.className = 'wz lk'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', 'Customize League Look');
     w.innerHTML = '<div class="wz-card"><div class="wz-top"><div><small>Commissioner · The Empire League</small><b>League Look</b></div><button type="button" class="wz-x" aria-label="Close">✕</button></div>' +
       '<div class="wz-body">' +
       (prem ? '<p class="wz-sub">Your league kit shows for every member. Replace any piece, or turn one off to fall back to the standard look.</p>'
-            : '<div class="lk-up"><div><b>Give the league its own look <span class="lk-price">' + PRICE + ' one-time</span></b><span>A custom header, league badge, division banners and championship trophy, made in a few minutes with a guided builder. Try the header free; pay only when you love it. Pay it yourself or split it across the league’s LeagueSafe dues (' + PER + ' a team).</span></div><button type="button" class="wz-btn lk-build">Build Our League Look</button></div>') +
+            : '<div class="lk-up"><div><b>Give the league its own look <span class="lk-price">' + PRICE + ' one-time</span></b><span>A custom header, league badge, division banners and championship trophy, made in a few minutes with a guided builder. Try the header free; pay only when you love it. Paid by card, separate from LeagueSafe.</span></div><button type="button" class="wz-btn lk-build">Build Our League Look</button></div>') +
       '<div class="lk-grid">' + PIECES.map(function (p) {
         var img = '<span class="lk-img ' + p[4] + '" style="background-image: url(' + p[3] + ')"></span>' + (p[5] ? '<span class="lk-img ' + p[4] + '" style="background-image: url(' + p[5] + ')"></span>' : '');
         return '<div class="lk-p' + (prem ? '' : ' off') + '"><div class="lk-pi">' + img + (prem ? '' : '<span class="lk-lock">Premium</span>') + '</div><div class="lk-pt"><b>' + esc(p[1]) + '</b><span>' + esc(p[2]) + '</span></div>' +
@@ -158,11 +158,9 @@
       (S.busy ? spinner(S.v.hero.length > 2 ? 'Painting two new versions…' : 'Painting two headers…') : pieceBlock('hero', '', 'h2') + KR.exportLink(S.paidNow));
     if (st === UNL) return '<h3>' + (S.diy ? 'Unlock and finish it yourself' : S.refine ? 'Unlock and keep refining' : 'Unlock the full league look') + '</h3><p class="wz-sub">' +
       (S.diy ? 'You get the download right away: your drafts, the brief and every prompt. Upload the finished images in League Look when they’re ready.' : S.refine ? 'You get ' + PAID_REDOS + ' more header rounds right away, then the badge, division banners and trophy, all built to match.' : 'Next we build the badge, small shield, division banners and trophy to match this header, then everything renders in full resolution.') + '</p>' + summary() +
-      KR.payHTML({ sel: S.pay, item: 'League Look · The Empire League', price: PRICE, due: S.pay === 'dues' ? '$0.00' : PRICE, dueNote: S.pay === 'dues' ? '(collected with 2027 dues)' : '', scope: 'league', opts: [
+      KR.payHTML({ sel: S.pay, item: 'League Look · The Empire League', price: PRICE, due: PRICE, dueNote: '', scope: 'league', opts: [
         { id: 'me', title: 'Card on file', sub: 'Visa ending 4242 · Change', amt: PRICE, detail: 'Charged now. The receipt is emailed to you and shows in Commissioner Tools → Billing.' },
-        { id: 'dues', title: 'Split it in league dues', sub: PER + ' a team, added to 2027 LeagueSafe dues', amt: PER + ' × ' + TEAMS,
-          detail: '<b>How it works</b><ul><li>Unlocks today. Nothing is charged now.</li><li>Each team’s 2027 dues invoice gets a <b>League Look · ' + PER + '</b> line, so all ' + TEAMS + ' owners chip in.</li><li>LeagueSafe collects it with dues and pays Fanball when dues clear.</li><li>Members see the line item and a note from you before they pay.</li></ul>' },
-        { id: 'ls', title: 'My LeagueSafe balance', sub: '$62.40 available', amt: PRICE, detail: 'Comes out of your personal LeagueSafe balance (winnings and refunds), not the league’s pot. $47.40 left after this.' }
+        { id: 'new', title: 'Another card', sub: 'Visa, Mastercard, Amex, Discover', amt: PRICE, detail: 'Charged now. Upgrades are paid by card, separate from LeagueSafe dues and balances.' }
       ] }) +
       '<div class="kr-incl"><b>Included</b><span>' + (S.refine ? PAID_REDOS + ' more header rounds · ' : '') + (S.diy ? 'drafts, brief and prompts download · upload your own · ' : '') + 'badge and small shield · ' + esc(S.divs.join(' and ')) + ' banners · ' + esc(S.trophy) + ' · a redo on every piece · full-resolution finals · rebuild any time</span></div>';
     if (st === BDG) return (S.receipt ? KR.paidBanner(S.receipt) : '') + '<h3>Your league badge</h3><p class="wz-sub">Drawn from the header. The full crest at normal sizes, a simplified shield where it’s tiny.</p>' + KR.draftNote() +
@@ -193,7 +191,7 @@
     function render() {
       var st = S.step, last = st === STEPS.length - 1;
       var canNext = !S.busy && (st !== HDR || S.sel.hero != null) && (st !== BDG || S.sel.badge != null) && (st !== 0 || (S.name.trim() && S.short.trim().length >= 2));
-      var cta = last ? 'Apply to the League' : st === 5 ? 'Create the Header' : st === UNL ? (S.pay === 'dues' ? 'Add to 2027 Dues & ' : 'Pay ' + PRICE + ' & ') + (S.diy ? 'Download' : S.refine ? 'Keep Refining' : 'Continue') : st === HDR && !S.paidNow ? 'Unlock & Continue' : 'Next';
+      var cta = last ? 'Apply to the League' : st === 5 ? 'Create the Header' : st === UNL ? ('Pay ' + PRICE + ' & ') + (S.diy ? 'Download' : S.refine ? 'Keep Refining' : 'Continue') : st === HDR && !S.paidNow ? 'Unlock & Continue' : 'Next';
       el.innerHTML = '<div class="wz-card" role="dialog" aria-modal="true" aria-label="Build the league look">' +
         '<div class="wz-top"><div><small>Commissioner · League Look builder</small><b>' + esc(S.exp ? 'Your Own AI' : STEPS[st]) + '</b></div><button type="button" class="wz-x" data-a="close" aria-label="Close">✕</button></div>' +
         '<div class="wz-steps">' + STEPS.map(function (n, i) { return '<span class="' + (i < st ? 'done' : i === st ? 'on' : '') + '" title="' + esc(n) + '">' + (i + 1) + '</span>'; }).join('') + '</div>' +
@@ -215,7 +213,7 @@
     }
     function pay() {
       S.paidNow = true; S.left.hero += PAID_REDOS;
-      S.receipt = S.pay === 'dues' ? 'Unlocked. ' + PER + ' a team added to 2027 LeagueSafe dues.' : S.pay === 'ls' ? 'Unlocked. ' + PRICE + ' paid from your LeagueSafe balance.' : 'Unlocked. ' + PRICE + ' charged to Visa ending 4242.';
+      S.receipt = 'Unlocked. ' + PRICE + (S.pay === 'new' ? ' charged to your new card.' : ' charged to Visa ending 4242.');
       if (S.diy) { S.diy = false; S.step = HDR; S.exp = true; render(); el.querySelector('.wz-body').scrollTop = 0; return; }
       if (S.refine) { S.refine = false; S.step = HDR; S.fb = 'hero'; S.fbText = ''; render(); el.querySelector('.wz-body').scrollTop = 9999; var ta = el.querySelector('[data-fb]'); if (ta) ta.focus(); }
       else { S.step = UNL; go(1); }
@@ -247,7 +245,7 @@
         if (d.a === 'next') { if (!t.classList.contains('off')) { if (S.step === HDR) { S.refine = false; S.diy = false; } go(1); } return; }
         if (d.a === 'done') {
           close();
-          if (!S.edit) { try { var g = JSON.parse(localStorage.getItem('lmp_global') || '{}'); g.tier = 'premium'; g.mixed = false; localStorage.setItem('lmp_global', JSON.stringify(g)); } catch (x) {} }
+          if (!S.edit) { try { var g = JSON.parse(localStorage.getItem('lmp_global') || '{}'); g.look = 'on'; localStorage.setItem('lmp_global', JSON.stringify(g)); } catch (x) {} }
           flash(S.edit ? 'League look updated for every member (mock)' : 'The Empire League look is live for every member (mock)');
           if (!S.edit) setTimeout(function () { location.reload(); }, 1200);
           return;
@@ -299,7 +297,7 @@
   ];
   var CHECKS = ['Size and shape', 'Unsafe or graphic content', 'Text in the images (profanity)', 'Logos and trademarks'];
   function openUpload() {
-    var U = { files: {}, agree: false, stage: 'pick', flagDemo: false, done: 0 }, prem = O.tier === 'premium';
+    var U = { files: {}, agree: false, stage: 'pick', flagDemo: false, done: 0 }, prem = O.look !== 'off';
     var w = document.createElement('div'); w.className = 'wz lk lku'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', 'Upload your own league look');
     document.body.appendChild(w);
     function need() { return SLOTS.filter(function (x) { return x[4] && !U.files[x[0]]; }).length; }
@@ -326,7 +324,7 @@
         bodyH = flagged
           ? '<div class="lku-res warn"><b>One image needs a quick review</b><span>Our check found what may be a logo in the <b>' + esc(names[0]) + '</b>. A person on our team will look at it, usually within a few hours. We’ll let you know either way; the rest are ready now.</span></div>'
           : '<div class="lku-res ok"><b>All set: your images passed</b><span>' + esc(names.join(', ')) + '.</span></div>';
-        if (!prem) bodyH += '<div class="lk-sum2"><b>' + PRICE + ' one-time</b> to turn on the league look for every member. Pay it yourself or split it in dues (' + PER + ' a team).</div>';
+        if (!prem) bodyH += '<div class="lk-sum2"><b>' + PRICE + ' one-time</b> to turn on the league look for every member. Paid by card at checkout.</div>';
         foot = '<button type="button" class="wz-btn ghost" data-a="again">Change Images</button><button type="button" class="wz-btn' + (prem ? '' : ' lk-paybtn') + '" data-a="apply">' + (prem ? (flagged ? 'Apply the Ones That Passed' : 'Apply to the League') : 'Pay ' + PRICE + ' & Apply') + '</button>';
       }
       w.innerHTML = '<div class="wz-card"><div class="wz-top"><div><small>Commissioner · League Look</small><b>Upload Your Own</b></div><button type="button" class="wz-x" data-a="close" aria-label="Close">✕</button></div>' +
@@ -376,8 +374,8 @@
       }
       var hero = root.querySelector('.rsh');
       if (hero && isComm() && !hero.querySelector('.rs-lkbtn')) {
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'rs-lkbtn' + (O.tier === 'premium' ? '' : ' up');
-        b.innerHTML = GEAR.replace(/width="19" height="19"/, 'width="15" height="15"') + '<span>' + (O.tier === 'premium' ? 'Customize League' : 'Customize League Look') + '</span>';
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'rs-lkbtn' + (O.look !== 'off' ? '' : ' up');
+        b.innerHTML = GEAR.replace(/width="19" height="19"/, 'width="15" height="15"') + '<span>' + (O.look !== 'off' ? 'Customize League' : 'Customize League Look') + '</span>';
         hero.appendChild(b);
       }
     }

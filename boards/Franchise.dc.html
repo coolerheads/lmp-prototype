@@ -1569,7 +1569,7 @@ aS: aw ? 's' : 's lose', bS: aw ? 's lose' : 's', at: at, bt: bt, atc: atc, btc:
 var off = st.off || 0, maxOff = games.length - 2;
 var pc = { QB: '#FF7A93', RB: '#3EE0B4', WR: '#62B0FF', TE: '#FFAE5C', K: '#E8D867' };
 // ===== My Franchise =====
-var tier = st.tier || 'free', prem = tier === 'premium';
+var tier = st.tier || 'free', prem = (function () { try { return (JSON.parse(localStorage.getItem('lmp_global') || '{}').pro || 'pro') !== 'free'; } catch (e) { return true; } })();
 var editing = st.editing === true;
 var teamName = 'The Gridiron Syndicate', abbr = 'SYN';
 var VTc = 'var(--vt)', MUTc = 'var(--mut)';

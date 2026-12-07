@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Fanball — Premium</title>
+<title>Fanball — Upgrades</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -949,7 +949,7 @@ button.wv:hover{background:rgba(255,181,71,.32)}
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
 <div>
 <div style="font-size: 13px; color: var(--mut)"><a href="#" style="color: var(--vt)">Clubhouse</a> · <a href="#" style="color: var(--vt)">League Settings</a> · League look</div>
-<h1 class="num" style="margin: 4px 0 0; font-size: 44px; font-weight: 900; line-height: 1">Fanball Premium</h1>
+<h1 class="num" style="margin: 4px 0 0; font-size: 44px; font-weight: 900; line-height: 1">Fanball Upgrades</h1>
 <div style="margin-top: 8px; font-size: 15px; color: var(--mut2)">Give The Empire League a look nobody else on Fanball has.</div>
 </div>
 <div class="{{statCls}}"><span class="pmdot"></span><span><b>{{statTxt}}</b><span style="display: block; font-size: 12px; color: var(--mut)">{{statSub}}</span></span></div>
@@ -995,14 +995,14 @@ button.wv:hover{background:rgba(255,181,71,.32)}
 <!-- 2. what's included -->
 <div class="pminc">
 <section class="card pmpk">
-<div class="pmpkh"><span class="prb2">LEAGUE</span><h2 class="h2">League Premium</h2></div>
+<div class="pmpkh"><span class="prb2">LEAGUE</span><h2 class="h2">League Look</h2></div>
 <div class="pmsub">Bought once by the commissioner. Everyone in the league sees it, on every device.</div>
 <sc-for list="{{incLeague}}" as="f" hint-placeholder-count="4">
 <div class="pmf"><span class="pmck">✓</span><span><b>{{f.t}}</b><small>{{f.d}}</small></span></div>
 </sc-for>
 </section>
 <section class="card pmpk">
-<div class="pmpkh"><span class="prb2 tm">TEAM</span><h2 class="h2">Team Premium</h2></div>
+<div class="pmpkh"><span class="prb2 tm">TEAM</span><h2 class="h2">Team Kit</h2></div>
 <div class="pmsub">One team at a time. Owners can buy their own, or the commissioner can cover all 12.</div>
 <sc-for list="{{incTeam}}" as="f" hint-placeholder-count="3">
 <div class="pmf"><span class="pmck">✓</span><span><b>{{f.t}}</b><small>{{f.d}}</small></span></div>
@@ -1012,7 +1012,7 @@ button.wv:hover{background:rgba(255,181,71,.32)}
 <!-- 3. every team, three ways -->
 <section class="card" style="padding: 20px">
 <div class="pmph" style="padding: 0 0 14px">
-<div><h2 class="h2">Every Team, Three Ways</h2><div style="margin-top: 5px; font-size: 13px; color: var(--mut)">Pick a team to see it in Standard, League Premium and Team Premium.</div></div>
+<div><h2 class="h2">Every Team, Three Ways</h2><div style="margin-top: 5px; font-size: 13px; color: var(--mut)">Pick a team to see it in Standard, League Look and Team Kiium.</div></div>
 </div>
 <div class="pmpick">
 <sc-for list="{{pickTeams}}" as="p" hint-placeholder-count="12">
@@ -1055,7 +1055,7 @@ button.wv:hover{background:rgba(255,181,71,.32)}
 <div class="pmmod card">
 <div style="display: flex; align-items: flex-start; gap: 12px"><div style="flex: 1"><span class="pmkk">CHECKOUT</span><h2 class="h2" style="margin-top: 4px">{{coTitle}}</h2></div><button class="lnk" onClick="{{coClose}}" aria-label="Close" style="font-size: 20px; color: var(--mut)">×</button></div>
 <div class="pmli"><span>{{coTitle}}</span><b>{{coPrice}}</b></div>
-<div class="pmli"><span>Season</span><b>2026 · through Aug 1, 2027</b></div>
+<div class="pmli"><span>Type</span><b>One-time · yours to keep</b></div>
 <sc-if value="{{coSkip}}"><div class="pmli"><span>Teams covered</span><b>{{coSkipTxt}}</b></div></sc-if>
 <div class="pmli tot"><span>Total today</span><b>{{coPrice}}</b></div>
 <div style="margin-top: 14px; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--dim)">PAY WITH</div>
@@ -1063,7 +1063,7 @@ button.wv:hover{background:rgba(255,181,71,.32)}
 <button class="{{p.cls}}" onClick="{{p.pick}}"><span class="pmrad"></span><span style="flex: 1; text-align: left"><b>{{p.t}}</b><small>{{p.d}}</small></span></button>
 </sc-for>
 <div style="display: flex; gap: 10px; margin-top: 16px"><button class="btns" style="flex: 1" onClick="{{coClose}}">Cancel</button><button class="btnp" style="flex: 2" onClick="{{coBuy}}">Confirm purchase</button></div>
-<div style="margin-top: 10px; font-size: 11px; color: var(--mut); text-align: center">Renews each Aug 1. Turn off renewal anytime in League Settings.</div>
+<div style="margin-top: 10px; font-size: 11px; color: var(--mut); text-align: center">Charged to your card, separate from LeagueSafe. Redos and rebuilds included.</div>
 </div>
 </sc-if>
 </section>
@@ -1152,69 +1152,69 @@ var m = modeFor(r[0]), t = tm(r[0]);
 return { rk: i + 1, t: t, rec: r[1], ini: ini(r[0]), chip: m === 'std' ? '#3A4152' : FLAT[r[0]], skin: m === 'team', noSkin: m !== 'team',
 nmCls: m === 'std' ? 'pmnm' : 'pmnm plate ' + (m === 'team' ? 'sk-' + r[0] : 'flat'), nmSty: m === 'league' ? 'background: ' + FLAT[r[0]] : '' };
 });
-var pvCaps = { std: 'Standard: what every Fanball league gets for free.', league: 'League Premium: hero, team-color plates and division banners. Teams with Team Premium keep their skin.', team: 'League + Team Premium for all 12: every team gets its badge, skin and lettering.' };
+var pvCaps = { std: 'Standard: what every Fanball league gets for free.', league: 'League Look: header, badge, division banners and trophy. Teams with a Team Kit keep their skin.', team: 'League + Team Premium for all 12: every team gets its badge, skin and lettering.' };
 // team picker
 var pick = st.pick || 'syndicate';
 var pickTeams = Object.keys(T).map(function (k) { return { t: tm(k), cls: k === pick ? 'on' : '', owned: hasTeam(k), pick: function () { self.setState({ pick: k }); } }; });
-var three = [['std', 'Standard', 'Free'], ['league', 'League Premium', 'Team colors'], ['team', 'Team Premium', 'Badge, skin, lettering']].map(function (m) { var h = half(pick, m[0], false); h.lbl = m[1]; h.note = m[2]; return h; });
+var three = [['std', 'Standard', 'Free'], ['league', 'League Look', 'League art'], ['team', 'Team Kit', 'Hero, badge, banners']].map(function (m) { var h = half(pick, m[0], false); h.lbl = m[1]; h.note = m[2]; return h; });
 var nOwned = Object.keys(T).filter(hasTeam).length, nLeft = 12 - nOwned;
 // packages
 var pkgs;
 var leagueDone = prem, teamsDone = nLeft === 0;
 if (isComm) {
 pkgs = [
-{ id: 'league', kicker: 'FOR THE LEAGUE', title: 'League Premium', desc: 'The hero, compact hero, team-color plates and division banners for the whole league.', price: 'TBD', per: 'per season', lines: ['League hero on the Clubhouse', 'Compact hero on every page', 'Team-color plates for all 12 teams', 'Division banners'], hasTag: false, tag: '', done: leagueDone, btn: leagueDone ? 'Active · renews Aug 1, 2027' : 'Choose League Premium' },
-{ id: 'all', kicker: 'FOR THE LEAGUE + EVERY TEAM', title: leagueDone ? 'Team Premium for the other ' + nLeft : 'League + Team Premium for all 12', desc: leagueDone ? 'Your league already has Premium. Cover Team Premium for every team that doesn’t have it yet.' : 'Everything in League Premium, plus a badge, skin and lettering for every team.', price: 'TBD', per: 'per season', lines: [nOwned + ' of 12 teams already have Team Premium', 'You’d cover the other ' + nLeft, 'Owners can design their own look'], hasTag: true, tag: 'BEST VALUE', done: teamsDone, btn: teamsDone ? 'All 12 teams covered' : (leagueDone ? 'Cover the other ' + nLeft + ' teams' : 'Choose League + Teams') }
+{ id: 'league', kicker: 'FOR THE LEAGUE', title: 'League Look', desc: 'A custom header, league badge, division banners and championship trophy for the whole league.', price: '$15', per: 'one-time', lines: ['League header on Home', 'League badge and small shield', 'Division banners', 'Championship trophy'], hasTag: false, tag: '', done: leagueDone, btn: leagueDone ? 'Active · yours to keep' : 'Choose League Look' },
+{ id: 'all', kicker: 'FOR THE LEAGUE + EVERY TEAM', title: leagueDone ? 'Team Kits for the other ' + nLeft : 'League Look + Team Kits for all 12', desc: leagueDone ? 'Your league already has its look. Cover a Team Kit for every team that doesn’t have one yet.' : 'Everything in League Look, plus a Team Kit for every team.', price: '$' + ((leagueDone ? 0 : 15) + nLeft * 4.99).toFixed(2), per: 'one-time', lines: [nOwned + ' of 12 teams already have a Team Kit', 'You’d cover the other ' + nLeft, 'Owners can design their own look'], hasTag: true, tag: 'BEST VALUE', done: teamsDone, btn: teamsDone ? 'All 12 teams covered' : (leagueDone ? 'Cover the other ' + nLeft + ' teams' : 'Choose League + Teams') }
 ];
 } else {
 pkgs = [
-{ id: 'ask', kicker: 'FOR THE LEAGUE', title: 'League Premium', desc: 'Only the commissioner can buy League Premium. Send them a nudge.', price: 'TBD', per: 'per season', lines: ['League hero on the Clubhouse', 'Team-color plates for all 12 teams', 'Division banners'], hasTag: false, tag: '', done: leagueDone, btn: leagueDone ? 'Your league has Premium' : 'Suggest it to the commissioner' },
-{ id: 'mine', kicker: 'FOR YOUR TEAM', title: 'Team Premium · The Gridiron Syndicate', desc: 'Your badge, skin and lettering everywhere your team shows up in this league.', price: 'TBD', per: 'per season', lines: ['Custom badge: shape, ring and icon', 'Skin behind your team in every matchup', 'Your team name in its own lettering'], hasTag: false, tag: '', done: hasTeam('syndicate'), btn: hasTeam('syndicate') ? 'Your team has Premium' : 'Choose Team Premium' }
+{ id: 'ask', kicker: 'FOR THE LEAGUE', title: 'League Look', desc: 'Only the commissioner can buy the League Look. Send them a nudge.', price: '$15', per: 'one-time', lines: ['League header on Home', 'League badge', 'Division banners and trophy'], hasTag: false, tag: '', done: leagueDone, btn: leagueDone ? 'Your league has its look' : 'Suggest it to the commissioner' },
+{ id: 'mine', kicker: 'FOR YOUR TEAM', title: 'Team Kit · The Gridiron Syndicate', desc: 'Your hero, badge, matchup banners and page backdrop everywhere your team shows up. Free with a season of Fanball Pro.', price: '$4.99', per: 'one-time', lines: ['Team hero and badge', 'Matchup banners on both sides', 'Franchise page backdrop'], hasTag: false, tag: '', done: hasTeam('syndicate'), btn: hasTeam('syndicate') ? 'Your team has its kit' : 'Choose Team Kit' }
 ];
 }
 pkgs = pkgs.map(function (k, i) {
 return Object.assign(k, { cls: 'pmkg' + (k.hasTag && !k.done ? ' best' : '') , isBtn: !k.done, isDone: k.done, btnCls: k.id === 'ask' ? 'btns' : 'btnp',
 go: function () { if (k.id === 'ask') { self.setState({ toast: 'Sent to the commissioner', toastSub: 'They’ll see your suggestion in their notifications' }); return; } self.setState({ co: k.id }); } });
 });
-var co = st.co, coTitles = { league: 'League Premium', all: leagueDone ? 'Team Premium for ' + nLeft + ' teams' : 'League + Team Premium for all 12', mine: 'Team Premium · The Gridiron Syndicate' };
+var co = st.co, coTitles = { league: 'League Look', all: leagueDone ? 'Team Kits for ' + nLeft + ' teams' : 'League Look + Team Kits for all 12', mine: 'Team Kit · The Gridiron Syndicate' };
 var pay = st.pay || 'card';
-var payOpts = [['card', 'Card on file', 'Visa ending 4242'], ['ls', 'LeagueSafe balance', '$84.50 available']].map(function (p) { return { t: p[1], d: p[2], cls: 'pmpay' + (p[0] === pay ? ' on' : ''), pick: function () { self.setState({ pay: p[0] }); } }; });
+var payOpts = [['card', 'Card on file', 'Visa ending 4242'], ['new', 'Another card', 'Visa, Mastercard, Amex, Discover']].map(function (p) { return { t: p[1], d: p[2], cls: 'pmpay' + (p[0] === pay ? ' on' : ''), pick: function () { self.setState({ pay: p[0] }); } }; });
 var cs = {
 prem: prem,
-statCls: 'pmstat' + (prem ? ' on' : ''), statTxt: prem ? 'Premium is active' : 'Your league: Standard',
-statSub: prem ? 'Renews Aug 1, 2027 · ' + nOwned + ' of 12 teams have Team Premium' : nOwned + ' of 12 teams already have Team Premium',
+statCls: 'pmstat' + (prem ? ' on' : ''), statTxt: prem ? 'League Look is active' : 'Your league: standard look',
+statSub: nOwned + ' of 12 teams have a Team Kit',
 pvCap: pvCaps[pv], pvStd: pv === 'std', pvHero: pv !== 'std', pvDiv: pv !== 'std', pvTile: pvTile, pvRows: pvRows,
-pvOpts: [['std', 'Standard'], ['league', 'League Premium'], ['team', '+ Team Premium for all']].map(function (o) { return { label: o[1], cls: o[0] === pv ? 'on' : '', pick: function () { self.setState({ pv: o[0] }); } }; }),
+pvOpts: [['std', 'Standard'], ['league', 'League Look'], ['team', '+ Team Kits for all']].map(function (o) { return { label: o[1], cls: o[0] === pv ? 'on' : '', pick: function () { self.setState({ pv: o[0] }); } }; }),
 incLeague: [
-{ t: 'League hero', d: 'A full banner across the top of the Clubhouse, designed around your league name.' },
-{ t: 'Compact hero on every page', d: 'A slim version of the banner under the nav on My Franchise, Players, Trades and the rest.' },
-{ t: 'Team-color plates for all 12 teams', d: 'Matchups, the scoreboard and standings use each team’s colors instead of gray.' },
-{ t: 'Division banners', d: 'Named division headers in standings and the playoff bracket.' }
+{ t: 'League header', d: 'A wide custom header at the top of Home for every member, built around your league’s story.' },
+{ t: 'League badge', d: 'The crest beside your league’s name everywhere, with a simplified shield for small spots.' },
+{ t: 'Division banners', d: 'Art above each division in Standings, with the division name set over it.' },
+{ t: 'Championship trophy', d: 'Your trophy on the Playoffs champion card and the Wall of Champions.' }
 ],
 incTeam: [
-{ t: 'Custom badge', d: 'Pick the shape, ring color and icon. Shows in every list, chat and score strip.' },
-{ t: 'Skin', d: 'The art behind the team in matchups, standings and the live scoreboard.' },
-{ t: 'Lettering', d: 'The team name set in its own typeface wherever the skin shows.' }
+{ t: 'Team hero', d: 'A wide banner across the top of your franchise page and your trade card.' },
+{ t: 'Badge and matchup banners', d: 'Your badge in every list and score strip; your art on each side of every matchup.' },
+{ t: 'Page backdrop', d: 'Art behind your franchise page. Free with a season of Fanball Pro.' }
 ],
 pickTeams: pickTeams, three: three,
-ownLine: '★ ' + nOwned + ' of 12 teams already have Team Premium. Their owners bought it on their own.',
-pkgSub: isComm ? 'Prices are per season and renew each Aug 1. Members are never charged for a league upgrade.' : 'You’re viewing as a member. League Premium is the commissioner’s call; Team Premium is yours.',
+ownLine: '★ ' + nOwned + ' of 12 teams already have a Team Kit. Their owners bought it on their own.',
+pkgSub: isComm ? 'One-time prices, yours to keep. Paid by card at checkout, separate from LeagueSafe dues. Members are never charged for a league upgrade.' : 'You’re viewing as a member. The League Look is the commissioner’s call; your Team Kit is yours (free with a season of Fanball Pro).',
 pkgs: pkgs,
-co: !!co, coTitle: coTitles[co] || '', coPrice: 'Price TBD', coSkip: co === 'all', coSkipTxt: leagueDone ? nLeft + ' teams' : 'All 12 (' + nOwned + ' already covered)',
+co: !!co, coTitle: coTitles[co] || '', coPrice: co === 'league' ? '$15.00' : co === 'mine' ? '$4.99' : '$' + ((leagueDone ? 0 : 15) + nLeft * 4.99).toFixed(2), coSkip: co === 'all', coSkipTxt: leagueDone ? nLeft + ' teams' : 'All 12 (' + nOwned + ' already covered)',
 payOpts: payOpts,
 coClose: function () { self.setState({ co: null }); },
 coBuy: function () {
 var ns = { co: null, toastSub: 'Posted to the Clubhouse so the league sees the new look' };
-if (co === 'league') { ns.tier = 'premium'; ns.toast = 'League Premium is live'; }
-if (co === 'all') { ns.tier = 'premium'; ns.allTeams = true; ns.pv = 'team'; ns.toast = leagueDone ? 'Team Premium added for every team' : 'League + Team Premium is live'; ns.toastSub = 'Owners can now pick their badge, skin and lettering'; }
-if (co === 'mine') { ns.mine = true; ns.toast = 'Team Premium is live for your team'; ns.toastSub = 'Next: pick your badge, skin and lettering'; }
+if (co === 'league') { ns.tier = 'premium'; ns.toast = 'League Look is live'; }
+if (co === 'all') { ns.tier = 'premium'; ns.allTeams = true; ns.pv = 'team'; ns.toast = leagueDone ? 'Team Kits added for every team' : 'League Look + Team Kits are live'; ns.toastSub = 'Owners can now build their kits'; }
+if (co === 'mine') { ns.mine = true; ns.toast = 'Your Team Kit is unlocked'; ns.toastSub = 'Next: build your hero and badge'; }
 self.setState(ns);
 },
 faq: [
 { q: 'Who sees it?', a: 'Everyone in the league, on web and the app.' },
-{ q: 'How long does it last?', a: 'One season. It renews each Aug 1 unless the commissioner turns renewal off in League Settings.' },
-{ q: 'What if an owner already bought Team Premium?', a: 'Those teams are skipped when the commissioner covers all teams, so nobody pays twice.' },
-{ q: 'What happens if we don’t renew?', a: 'The league goes back to the Standard look. Your designs are saved for when you come back.' }
+{ q: 'How long does it last?', a: 'It’s a one-time purchase. The look stays for as long as the league runs on Fanball, with redos and rebuilds included.' },
+{ q: 'What if an owner already has a Team Kit?', a: 'Those teams are skipped when the commissioner covers all teams, so nobody pays twice.' },
+{ q: 'Is this the same as Fanball Pro?', a: 'No. Kits change how your league and teams look. Fanball Pro is the advice and automation for winning, $5.99 a month or $39.99 a season, and a season of Pro includes your Team Kit.' }
 ],
 views: [['comm', 'Commissioner'], ['member', 'Member']].map(function (k) { return { label: k[1], cls: k[0] === who ? 'pbtn on' : 'pbtn', pick: function () { self.setState({ who: k[0], co: null }); } }; }),
 toast: !!st.toast, toastTxt: st.toast || '', toastSub: st.toastSub || '', closeToast: function () { self.setState({ toast: null }); }
