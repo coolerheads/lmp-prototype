@@ -361,7 +361,7 @@
       : st === 'pro' ? '<b>Fanball Pro · Season</b><span>Active in all 6 of your leagues through the end of the 2026 regular season.</span>'
       : '<b>' + (ending ? 'Your Pro trial ends in 2 days' : 'You’re on a Pro trial · 11 days left') + '</b><span>Everything in Pro is on, in all 6 of your leagues. Here’s what it’s done for you so far:</span>';
     pop.innerHTML = '<div class="pt-h">' + head + '</div>' + (st === 'free' ? '' : '<div class="pt-rc">' + RECAP.map(function (r) { return '<div class="pt-r"><span class="promk">PRO</span><span class="pt-rt"><b>' + esc(r[0]) + '</b><small>' + esc(r[1]) + '</small></span><em>' + esc(r[2]) + '</em></div>'; }).join('') + '</div>') +
-      (st === 'pro' ? '<a class="pt-lnk" href="/pro">Manage Pro</a>' : '<div class="pt-cta"><a class="wz-btn' + (ending || st === 'free' ? ' lk-paybtn' : '') + '" href="/pro">' + (st === 'free' ? 'Get Pro' : 'Keep Pro') + '</a><span>$5.99 a month or $39.99 a season</span></div>');
+      (st === 'pro' ? '<a class="pt-lnk" href="/pro">Manage Pro</a>' : '<div class="pt-cta"><a class="wz-btn' + (ending || st === 'free' ? ' lk-paybtn' : '') + '" href="/pro">' + (st === 'free' ? 'Get Pro' : 'Keep Pro') + '</a><span>$7.99 a month or $29.99 a season</span></div>');
     document.body.appendChild(pop);
     var r = btn.getBoundingClientRect();
     pop.style.top = (r.bottom + 8) + 'px'; pop.style.left = Math.max(8, Math.min(r.right - pop.offsetWidth, window.innerWidth - pop.offsetWidth - 8)) + 'px';
@@ -381,7 +381,7 @@
     ov.innerHTML = '<div class="po" role="dialog" aria-label="Your Fanball Pro trial is over"><div class="po-top"><span class="promk">PRO</span><span class="po-k">YOUR TRIAL IS OVER</span></div>' +
       '<h2>Keep the edge you had for two weeks?</h2><p>Fanball still runs all 6 of your leagues for free. Here’s what Pro did while you had it:</p>' +
       '<div class="pt-rc">' + RECAP.map(function (r) { return '<div class="pt-r"><span class="promk">PRO</span><span class="pt-rt"><b>' + esc(r[0]) + '</b><small>' + esc(r[1]) + '</small></span><em>' + esc(r[2]) + '</em></div>'; }).join('') + '</div>' +
-      '<div class="po-pr"><a class="po-p" href="/pro?pplan=month#plans"><b>$5.99</b><span>a month · cancel anytime</span></a><a class="po-p best" href="/pro?pplan=season#plans"><b>$39.99</b><span>a season · Team Kit included</span></a></div>' +
+      '<div class="po-pr"><a class="po-p" href="/pro?pplan=month#plans"><b>$7.99</b><span>a month · cancel anytime</span></a><a class="po-p best" href="/pro?pplan=season#plans"><b>$29.99</b><span>a season · Team Kit included</span></a></div>' +
       '<div class="po-b"><a class="wz-btn lk-paybtn" href="/pro#plans">Keep Pro</a><button type="button" class="po-free">Continue Free</button></div>' +
       '<div class="po-fine">Paid by card at Fanball checkout, never from LeagueSafe. You can get Pro anytime from the PRO chip.</div></div>';
     document.body.appendChild(ov);

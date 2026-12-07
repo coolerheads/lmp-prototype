@@ -1039,7 +1039,7 @@ button.wv:hover{background:rgba(255,181,71,.32)}
 <h1 class="pz-h1">{{h1}}</h1>
 <p class="pz-sub">{{sub}}</p>
 <div class="pz-cta">
-<sc-if value="{{showBuy}}"><a class="{{ctaCls}}" href="#plans">{{ctaTxt}}</a><span class="pz-price">$5.99 a month or $39.99 a season · card only, separate from LeagueSafe</span></sc-if>
+<sc-if value="{{showBuy}}"><a class="{{ctaCls}}" href="#plans">{{ctaTxt}}</a><span class="pz-price">$7.99 a month or $29.99 a season · card only, separate from LeagueSafe</span></sc-if>
 <sc-if value="{{isPro}}"><a class="pz-btn" href="/gameplan">Open Game Plan</a><a class="pz-btn ghost" href="#manage">Manage Pro</a></sc-if>
 </div>
 </section>
@@ -1158,7 +1158,7 @@ var isPro = PS === 'pro', trial = PS === 'trial' || PS === 'ending', ending = PS
 var plan = st.pplan || 'season', pay = st.pay || 'card';
 var myPlan = G.proPlan === 'month' ? 'month' : 'season', renewOff = !!G.proNoRenew;
 var H = {
-trial: ['You’re on Fanball Pro: 11 days left in your trial', 'Everything in Pro is on, in all 6 of your leagues, free. Keep it when the trial ends for $5.99 a month or $39.99 a season.'],
+trial: ['You’re on Fanball Pro: 11 days left in your trial', 'Everything in Pro is on, in all 6 of your leagues, free. Keep it when the trial ends for $7.99 a month or $29.99 a season.'],
 ending: ['Your Pro trial ends in 2 days', 'After that, Fanball still runs every league for free. Pro keeps the advice and one-tap fixes you’ve been using.'],
 free: ['Your trial is over. Pro is one tap away', 'Fanball still runs all 6 of your leagues for free. Pro sets your lineups, grades your trades and finds your waiver adds again.'],
 pro: ['You’re a Fanball Pro member', 'Pro is on in all 6 of your leagues: lineups, trades, waivers and dynasty values.']
@@ -1195,11 +1195,11 @@ var cmp = [
 ['Commissioner', 'Every commissioner tool', null]
 ].map(function (r) { return { a: r[0], f: r[1], p: r[2] || 'Nothing extra. Running a league is always free.', ic: r[2] ? '✓' : '—', pc: r[2] ? 'pr2' : 'pr2 none' }; });
 var plans = [
-{ id: 'month', k: 'MONTHLY', price: '$5.99', per: 'a month', d: 'All of Pro in every league. Cancel anytime in Settings.', hasTag: false, tag: '' },
-{ id: 'season', k: 'SEASON', price: '$39.99', per: 'a season', d: 'All of Pro through the end of the regular season, plus a Team Kit for your team. Renews Aug 1 unless you turn it off.', hasTag: true, tag: 'Team Kit included' }
+{ id: 'month', k: 'MONTHLY', price: '$7.99', per: 'a month', d: 'All of Pro in every league. Cancel anytime in Settings.', hasTag: false, tag: '' },
+{ id: 'season', k: 'SEASON', price: '$29.99', per: 'a season', d: 'All of Pro September through the end of the regular season, plus a $4.99 Team Kit for your team. Less than four months of monthly ($31.96). Renews Aug 1 unless you turn it off.', hasTag: true, tag: 'Best value · Team Kit included' }
 ].map(function (p) { return Object.assign(p, { cls: 'pz-plan' + (p.id === plan ? ' on' : ''), pick: function () { self.setState({ pplan: p.id }); } }); });
 var payOpts = [['card', 'Card on file', 'Visa ending 4242'], ['new', 'Another card', 'Visa, Mastercard, Amex, Discover']].map(function (p) { return { t: p[1], d: p[2], cls: 'pz-pm' + (p[0] === pay ? ' on' : ''), pick: function () { self.setState({ pay: p[0] }); } }; });
-var price = plan === 'month' ? '$5.99' : '$39.99';
+var price = plan === 'month' ? '$7.99' : '$29.99';
 var cs = {
 welcome: isPro && !!st.welcome, welSub: myPlan === 'season' ? 'Pro is on in all 6 of your leagues, and your Team Kit is unlocked. Build it whenever you like.' : 'Pro is on in all 6 of your leagues.',
 heroCls: 'pz-hero' + (ending ? ' ending' : ''), stCls: 'pz-st ' + PS, stTxt: { trial: 'TRIAL · 11 DAYS LEFT', ending: 'TRIAL · 2 DAYS LEFT', free: 'TRIAL ENDED', pro: 'ACTIVE' }[PS],
@@ -1214,12 +1214,12 @@ plans: plans, payOpts: payOpts,
 coItem: plan === 'month' ? 'Fanball Pro · Monthly' : 'Fanball Pro · Season', coPrice: price, coKit: plan === 'season',
 dueLbl: 'Due today', dueAmt: trial ? '$0.00' : price, dueLater: trial, laterLbl: ending ? 'When your trial ends in 2 days' : 'When your trial ends in 11 days',
 goTxt: trial ? 'Keep Pro' : 'Start Pro · ' + price,
-fine: plan === 'month' ? 'Renews monthly at $5.99 until you cancel. Cancel anytime in Settings.' : 'Covers the 2026 season through the end of the regular season. Renews at $39.99 on Aug 1 unless you turn it off.',
+fine: plan === 'month' ? 'Renews monthly at $7.99 until you cancel. Cancel anytime in Settings.' : 'Covers the 2026 season through the end of the regular season. Renews at $29.99 on Aug 1 unless you turn it off.',
 buy: function () {
 try { var g = JSON.parse(localStorage.getItem('lmp_global') || '{}') || {}; g.pro = 'pro'; g.proPlan = plan; delete g.proNoRenew; localStorage.setItem('lmp_global', JSON.stringify(g)); localStorage.setItem('lmp_pro_offer', '1'); } catch (e) {}
 location.href = '/pro?welcome=1';
 },
-hasKit: myPlan === 'season', myPlan: myPlan === 'month' ? 'Monthly, $5.99' : 'Season, $39.99',
+hasKit: myPlan === 'season', myPlan: myPlan === 'month' ? 'Monthly, $7.99' : 'Season, $29.99',
 myPlanSub: (myPlan === 'month' ? (renewOff ? 'Ends at the close of this billing month.' : 'Renews monthly. ') : (renewOff ? 'Active through the end of the regular season. Won’t renew.' : 'Active through the end of the regular season. Renews Aug 1, 2027. ')) + 'Visa ending 4242.' + (myPlan === 'season' ? ' Team Kit included.' : ''),
 renewTxt: renewOff ? 'Turn Auto-Renew Back On' : (myPlan === 'month' ? 'Cancel Pro' : 'Turn Off Auto-Renew'),
 toggleRenew: function () {

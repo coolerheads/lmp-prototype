@@ -1214,7 +1214,7 @@ faq: [
 { q: 'Who sees it?', a: 'Everyone in the league, on web and the app.' },
 { q: 'How long does it last?', a: 'It’s a one-time purchase. The look stays for as long as the league runs on Fanball, with redos and rebuilds included.' },
 { q: 'What if an owner already has a Team Kit?', a: 'Those teams are skipped when the commissioner covers all teams, so nobody pays twice.' },
-{ q: 'Is this the same as Fanball Pro?', a: 'No. Kits change how your league and teams look. Fanball Pro is the advice and automation for winning, $5.99 a month or $39.99 a season, and a season of Pro includes your Team Kit.' }
+{ q: 'Is this the same as Fanball Pro?', a: 'No. Kits change how your league and teams look. Fanball Pro is the advice and automation for winning, $7.99 a month or $29.99 a season, and a season of Pro includes your Team Kit.' }
 ],
 views: [['comm', 'Commissioner'], ['member', 'Member']].map(function (k) { return { label: k[1], cls: k[0] === who ? 'pbtn on' : 'pbtn', pick: function () { self.setState({ who: k[0], co: null }); } }; }),
 toast: !!st.toast, toastTxt: st.toast || '', toastSub: st.toastSub || '', closeToast: function () { self.setState({ toast: null }); }
