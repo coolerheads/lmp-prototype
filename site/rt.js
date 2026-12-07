@@ -256,7 +256,7 @@
   function frameClasses() {
     var tier = tierNow(); applyTier(tier);
     var bd = PAGE.id === 'franchise' && G.tier !== 'free' ? (G.bd || 'custom') : 'off';
-    if (PAGE.id === 'franchise' && document.body.classList.contains('tm-other')) bd = document.body.classList.contains('tm-kit') ? 'hero' : 'off';
+    if (PAGE.id === 'franchise' && document.body.classList.contains('tm-other')) bd = document.body.classList.contains('tm-kit') ? 'custom' : 'off';
     var c = document.body.classList, cls = ['rs', 'tr-' + tier, 'pg-' + PAGE.id, 'bd-' + bd, 'th-' + (G.theme === 'dark' ? 'dark' : 'light'), 'eb-' + (G.easy || 'rail'), 'lb-' + (G.lbar || 'league')];
     [].slice.call(c).forEach(function (x) { if (/^(th|eb|lb|pg|bd|tr)-/.test(x)) c.remove(x); });
     cls.forEach(function (x) { c.add(x); });

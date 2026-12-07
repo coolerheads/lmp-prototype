@@ -717,9 +717,9 @@ body.rs .rsx .rh.bh em { font-style: normal; font-weight: 600; color: var(--mut)
 body.rs .rsx .row.bn .pc { box-shadow: none; background-color: var(--sub, rgba(127,127,127,.06)); }
 body.rs .rsx .row.bn .pt b { opacity: .8; }
 /* Other teams' franchise pages: their hero behind the page, public-only sections */
-body.rs.pg-franchise.bd-hero.tm-hurts .rs-page::before { background-image: url(/a/t-hurts-hero.webp); }
-body.rs.pg-franchise.bd-hero.tm-kelce .rs-page::before { background-image: url(/a/t-kelce-hero.webp); }
-body.rs.pg-franchise.bd-hero.tm-airplane .rs-page::before { background-image: url(/a/t-airplane-hero.webp); }
+body.rs.pg-franchise.bd-custom.tm-hurts .rs-page::before { background-image: url(/a/t-hurts-back.webp); }
+body.rs.pg-franchise.bd-custom.tm-kelce .rs-page::before { background-image: url(/a/t-kelce-back.webp); }
+body.rs.pg-franchise.bd-custom.tm-airplane .rs-page::before { background-image: url(/a/t-airplane-back.webp); }
 body.rs .act.none { display: none; }
 body.rs .h2h { padding: 18px 20px 16px; display: flex; flex-direction: column; gap: 12px; }
 body.rs .h2hs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -733,3 +733,5 @@ body.rs a.btn { display: inline-flex; align-items: center; text-decoration: none
 body.rs .rs-tlink { cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color .15s; }
 body.rs .rs-tlink:hover { text-decoration-color: currentColor; }
 body.rs .h2hs b { font-size: 17px; line-height: 1.15; }
+/* other teams' backdrops: size the layer to the image so the fade ends where the image does */
+body.rs.pg-franchise.bd-custom.tm-other .rs-page::before { height: auto; aspect-ratio: 16 / 9; background-size: 100% 100%; -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 96%); mask-image: linear-gradient(180deg, #000 40%, transparent 96%); }
