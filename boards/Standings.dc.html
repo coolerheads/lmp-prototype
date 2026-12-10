@@ -579,7 +579,7 @@ var pc = { QB: '#FF7A93', RB: '#3EE0B4', WR: '#62B0FF', TE: '#FFAE5C', K: '#E8D8
 // ===== Standings data (weeks 1–6 final; week 7 live) =====
 // league settings saved on the League Settings page: how teams are ranked (wins or victory points) and the median game
 var LS = {}; try { LS = (JSON.parse(localStorage.getItem('lmp_state_settings') || '{}') || {}).saved || {}; } catch (e) {}
-var VPMODE = LS.stdFmt === 'vp', MED = !!LS.median, VPWIN = LS.vpWin || 12, VPSCORE = LS.vpScore !== 'none';
+var VPMODE = LS.stdFmt === 'vp', MED = !!LS.median && !VPMODE, VPWIN = LS.vpWin || 12, VPSCORE = true; // the median game is off with VP
 var view = st.view || 'std', grouping = st.grp || 'div';
 var ORDER = ['syndicate', 'kelce', 'airplane', 'jj', 'mustards', 'hurts', 'lamb', 'henrys', 'chubb', 'purdy', 'puka', 'goff'];
 var DIV = { syndicate: 0, kelce: 0, airplane: 0, jj: 0, mustards: 0, hurts: 0, lamb: 1, henrys: 1, chubb: 1, purdy: 1, puka: 1, goff: 1 };

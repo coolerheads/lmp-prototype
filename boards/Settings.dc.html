@@ -688,6 +688,12 @@ button.wv:hover{background:rgba(255,181,71,.32)}
 .rl{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:5px;font-size:10px;font-weight:800;background:var(--soft);color:var(--mut2)}
 .rl.cm{background:#c9a24a;color:#1A1200}
 .rl.co{background:var(--tint);color:var(--vt)}
+.vpex{grid-column:1 / -1;margin-top:-2px;padding:12px 14px;border-radius:10px;background:var(--sub);font-size:12.5px;color:var(--mut2);line-height:1.4}
+.vpex>b{display:block;margin-bottom:6px;font-size:13px;color:var(--tx)}
+.vpexr{display:grid;grid-template-columns:minmax(0,1fr) auto 64px;gap:12px;align-items:center;padding:6px 0;border-top:1px solid var(--ln)}
+.vpexr em{font-style:normal;color:var(--mut)}
+.vpexr strong{font-family:'Saira Condensed',sans-serif;font-size:17px;font-weight:900;color:var(--tx);text-align:right}
+.vpex p{margin:8px 0 0}
 .cshint{grid-column:1 / -1;margin-top:-4px;padding:8px 10px;border-radius:8px;background:var(--sub);font-size:12px;color:var(--mut2);line-height:1.4}
 .savebar2{position:sticky;bottom:16px;z-index:5;display:flex;align-items:center;gap:12px;width:min(820px,calc(100% - 64px));margin:-96px auto 24px;padding:12px 14px 12px 18px;border-radius:14px;background:#0E1116;color:#EEF1F6;box-shadow:0 18px 40px -14px rgba(0,0,0,.6)}
 .savebar2>span{flex:1}
@@ -1152,6 +1158,7 @@ button.wv:hover{background:rgba(255,181,71,.32)}
 </sc-if>
 <sc-if value="{{r.hasTiers}}"><div class="tiers"><sc-for list="{{r.tiers}}" as="b" hint-placeholder-count="1"><div class="tierr"><span>At</span><input value="{{b.at}}" onInput="{{b.onAt}}" inputmode="numeric" aria-label="Threshold"><span>{{b.unit}}</span><span>&rarr;</span><span>+</span><input value="{{b.pts}}" onInput="{{b.onPts}}" inputmode="decimal" aria-label="Bonus points"><span>pts</span><sc-if value="{{b.canDel}}"><button class="lnk" onClick="{{b.del}}">Remove</button></sc-if></div></sc-for><button class="lnk" onClick="{{r.addTier}}">+ Add a tier</button></div></sc-if>
 <sc-if value="{{r.hasHint}}"><div class="cshint">{{r.hint}}</div></sc-if>
+<sc-if value="{{r.hasEx}}"><div class="vpex"><b>{{r.exT}}</b><sc-for list="{{r.ex}}" as="e" hint-placeholder-count="4"><div class="vpexr"><span>{{e.who}}</span><em>{{e.math}}</em><strong>{{e.tot}}</strong></div></sc-for><p>{{r.exF}}</p></div></sc-if>
 </div>
 </sc-for>
 </section>
@@ -1362,9 +1369,8 @@ var SECS = [
 { title: 'SEASON', rows: [
 ['regWks', 'Regular season', 'Weeks', 'step', [10, 15, 1], 14, 14, { lock: 1 }],
 ['divs', 'Divisions', '', 'seg', sg([['0', 'None'], ['2', '2'], ['3', '3'], ['4', '4']]), '0', '2', { lock: 1, hook: 'divs' }],
-['stdFmt', 'Rank teams by', 'Wins: the standard W-L table. Victory points: a win is worth VP every week, and every team also earns VP for where its score ranks that week.', 'seg', sg([['wins', 'Wins (W-L)'], ['vp', 'Victory points']]), 'wins', 'wins', { tip: 'Victory points take the edge off schedule luck without making wins matter less. A team with the second-highest score that loses still banks 11 VP; a win with the second-lowest score is worth 12 + 2 = 14.' }],
-['vpWin', 'VP for a win', 'A loss is worth 0. Set to 12, a win counts the same as the week\u2019s top score.', 'step', [1, 24, 1], 12, 12, { vp: 1, sub: 1 }],
-['vpScore', 'VP for weekly score', 'Every week the top score earns 12 VP, the next 11, down to 1 for the lowest. Tied scores split the VP.', 'seg', sg([['rank', '12 down to 1'], ['none', 'No score VP']]), 'rank', 'rank', { vp: 1, sub: 1 }],
+['stdFmt', 'Rank teams by', 'Wins: the standard W-L table. Victory points: every week a win earns VP, and every team also earns VP for where its score ranks that week.', 'seg', sg([['wins', 'Wins (W-L)'], ['vp', 'Victory points']]), 'wins', 'wins', { tip: 'Victory points keep wins important but take the edge off schedule luck: a team that scores big and loses still banks most of a week\u2019s VP. Division winners are still decided by record.' }],
+['vpWin', 'VP for a win', 'A loss is worth 0. The default matches the week\u2019s top score, so a win and the top score count the same.', 'step', [1, 24, 1], 12, 12, { vp: 1, sub: 1 }],
 ['median', 'Play the median', 'Each team also plays the week\u2019s median score: beat it for an extra win, fall short for an extra loss. A week can be 2-0, 1-1 or 0-2. Regular season only.', 'tog', null, false, false, { tip: 'The median is the average of the two middle scores (6th and 7th in a 12-team league), not the league average, so one blowout can\u2019t move it. The extra game stops when the playoffs start.' }],
 ['tbs', 'Tiebreakers', 'Used everywhere: standings, division winners and every playoff spot. If teams are still tied after these, it\u2019s a coin flip.', 'tbs', null, ['pf', 'h2h', 'ap'], ['ap', 'pf', 'h2h'], { wide: 1, tip: 'When two teams are even on whatever is being ranked (W-L for the standings, points for a points wild card), these decide it, in order.' }],
 ['rsTie', 'Tied regular-season games', 'Ties show as their own column in the standings, like 5-1-1', 'seg', sg([['tie', 'Stays a tie'], ['bench', 'Most bench points wins']]), 'tie', 'tie']
@@ -1426,10 +1432,12 @@ SECS.forEach(function (s2) { s2.groups.forEach(function (g) { g.rows.forEach(fun
 function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
 function savedVal(k) { return k in SAVED ? SAVED[k] : INIT[k]; }
 function val(k) { return k in V ? V[k] : savedVal(k); }
-function setV(k, x) { var v2 = Object.assign({}, V); if (same(x, savedVal(k))) delete v2[k]; else v2[k] = x; self.setState({ v: v2 }); }
+function setV(k, x) { var v2 = Object.assign({}, V); if (same(x, savedVal(k))) delete v2[k]; else v2[k] = x;
+if (k === 'stdFmt' && x === 'vp') { if (same(false, savedVal('median'))) delete v2.median; else v2.median = false; } // VP already rewards weekly scoring
+self.setState({ v: v2 }); }
 var dyn = val('format') === 'dynasty', faab = val('wType') === 'faab';
 var coK = st.co || { kelce: true };
-function visible(r) { var x = r[7] || {}; if (x.vp && val('stdFmt') !== 'vp') return false; if (x.keeper && val('format') !== 'keeper') return false; if (x.needs && !val(x.needs)) return false; if (x.pub && val('vis') !== 'public') return false; if (x.km && val('kMode') !== x.km) return false; if (x.wv && val('wType') !== 'wv') return false; if (x.start && !(faab || (val('wType') === 'wv' && val('wOrder') === 'roll'))) return false; if (x.st && val('stMode') !== 'dst') return false; if (x.promo && !(val('look') === 'premium' && savedVal('look') !== 'premium')) return false; if (x.dyn && !dyn) return false; if (x.rk && val('dKind') !== 'rookie') return false; if (x.snake && val('dType') !== 'snake') return false; if (x.faab && !faab) return false; if (x.review && val('review') !== 'league') return false; if (x.prio && val('wType') === 'fcfs') return false; return true; }
+function visible(r) { var x = r[7] || {}; if (x.vp && val('stdFmt') !== 'vp') return false; if (r[0] === 'median' && val('stdFmt') === 'vp') return false; if (x.keeper && val('format') !== 'keeper') return false; if (x.needs && !val(x.needs)) return false; if (x.pub && val('vis') !== 'public') return false; if (x.km && val('kMode') !== x.km) return false; if (x.wv && val('wType') !== 'wv') return false; if (x.start && !(faab || (val('wType') === 'wv' && val('wOrder') === 'roll'))) return false; if (x.st && val('stMode') !== 'dst') return false; if (x.promo && !(val('look') === 'premium' && savedVal('look') !== 'premium')) return false; if (x.dyn && !dyn) return false; if (x.rk && val('dKind') !== 'rookie') return false; if (x.snake && val('dType') !== 'snake') return false; if (x.faab && !faab) return false; if (x.review && val('review') !== 'league') return false; if (x.prio && val('wType') === 'fcfs') return false; return true; }
 function isLocked(r) { var x = r[7] || {}; return inSeason && (x.lock || x.lockDues) || !!x.fixed; }
 var cur = st.sec || 'basics', SEC = SECS.filter(function (s2) { return s2.id === cur; })[0];
 var DAYN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYL = { w: 'Waivers', f: 'Free agents', l: 'Locked' }, DAYNEXT = { w: 'f', f: 'l', l: 'w' };
@@ -1453,9 +1461,10 @@ var SREC = { syndicate: [5, 1, 885, 51], kelce: [4, 2, 763, 39], airplane: [1, 5
 // VP earned from weekly score rank (12 down to 1) and wins against the weekly median
 var SVP = { syndicate: 57, kelce: 45, airplane: 38, jj: 44, mustards: 34, hurts: 26, lamb: 59, henrys: 41, chubb: 46, purdy: 21, puka: 33, goff: 24 };
 var SMW = { syndicate: 5, kelce: 3, airplane: 4, jj: 4, mustards: 3, hurts: 2, lamb: 5, henrys: 4, chubb: 4, purdy: 0, puka: 2, goff: 0 };
-function recW(kk) { var s0 = SREC[kk]; return s0 ? s0[0] + (val('median') ? SMW[kk] : 0) : 0; }
-function recL(kk) { var s0 = SREC[kk]; return s0 ? s0[1] + (val('median') ? 6 - SMW[kk] : 0) : 0; }
-function vpOf(kk) { return SREC[kk] ? SREC[kk][0] * val('vpWin') + (val('vpScore') === 'none' ? 0 : SVP[kk]) : 0; }
+function medOn() { return !!val('median') && val('stdFmt') !== 'vp'; }
+function recW(kk) { var s0 = SREC[kk]; return s0 ? s0[0] + (medOn() ? SMW[kk] : 0) : 0; }
+function recL(kk) { var s0 = SREC[kk]; return s0 ? s0[1] + (medOn() ? 6 - SMW[kk] : 0) : 0; }
+function vpOf(kk) { return SREC[kk] ? SREC[kk][0] * val('vpWin') + SVP[kk] : 0; }
 var TCOL = { syndicate: '#9b2c2c', kelce: '#d12a3a', airplane: '#6b3fc4', jj: '#2a4c8f', mustards: '#e0a400', hurts: '#4f7a6c', lamb: '#b8962e', henrys: '#4a32b0', chubb: '#9a4d1a', purdy: '#e2587b', puka: '#2f6fb8', goff: '#2f8f4e' };
 var DIVN = ['North', 'South', 'East', 'West'];
 function lgTeams() { var n = val('teams'), out = []; for (var i = 0; i < n; i++) { var kk = KS2[i]; out.push(kk ? { key: kk, ab: T[kk][1], nm: T[kk][0], col: TCOL[kk] } : { key: 'x' + (i + 1), ab: 'T' + (i + 1), nm: 'Team ' + (i + 1), col: '#6B7386' }); } return out; }
@@ -1602,7 +1611,7 @@ var k = r[0], t = r[3], x = r[7] || {}, v = val(k), locked = isLocked(r);
 var o = { label: r[1], desc: r[2], hasDesc: !!r[2], custom: r[5] !== null && r[5] !== '' && !same(v, r[5]) && !x.fixed && t !== 'text', changed: k in V,
 locked: locked, lockTip: x.fixed ? 'Set by LeagueSafe' : 'Can’t change after the season starts',
 cls: 'csr' + (x.sub ? ' sub' : '') + (x.wide || t === 'ladder' || t === 'tbs' || t === 'sched' || t === 'quals' || t === 'bracket' || t === 'days' || t === 'payout' || t === 'members' ? ' wide' : '') + (locked && !x.fixed ? ' dis' : '') + (r[1] ? '' : ' nolbl'),
-isSeg: t === 'seg', isStep: t === 'step', isTog: t === 'tog', isText: t === 'text', isChips: t === 'chips', isDays: t === 'days', isPayout: t === 'payout', isMembers: t === 'members', isPromo: t === 'promo', isPts: t === 'pts', isDt: false, isInfo: false, isTbs: false, isSched: false, isQuals: false, isBracket: false, isTime: t === 'time', hasTip: !!x.tip, tip: x.tip || '', isLadder: t === 'ladder', hasTiers: false,
+isSeg: t === 'seg', isStep: t === 'step', isTog: t === 'tog', isText: t === 'text', isChips: t === 'chips', isDays: t === 'days', isPayout: t === 'payout', isMembers: t === 'members', isPromo: t === 'promo', isPts: t === 'pts', hasEx: false, isDt: false, isInfo: false, isTbs: false, isSched: false, isQuals: false, isBracket: false, isTime: t === 'time', hasTip: !!x.tip, tip: x.tip || '', isLadder: t === 'ladder', hasTiers: false,
 opts: [], hasHint: false, hint: '' };
 if (t === 'seg') o.opts = r[4].map(function (p) { return { label: p[1], cls: same(p[0], v) ? 'on' : '', pick: function () { if (x.hook) setMany(HOOKS[x.hook](p[0])); else setV(k, p[0]); } }; });
 if (t === 'step') { var mm = r[4]; o.valTxt = x.money ? '$' + v.toLocaleString() : (x.week ? 'Week ' + v : String(v));
@@ -1683,6 +1692,15 @@ if (val('stdFmt') === 'vp') { o.hasHint = true; o.hint = 'With victory points on
 else if (v.indexOf('h2h') >= 0) { o.hasHint = true; o.hint = 'Head-to-head only applies when the tied teams played each other. With three or more teams tied, it\u2019s skipped unless one team beat all the others.'; }
 }
 if (k === 'freeze' && v) { o.hasHint = true; o.hint = 'A frozen team still plays: its last lineup stays in. Paying through LeagueSafe unfreezes it right away. The commissioner can exempt a team in Commissioner Tools.'; }
+if (k === 'stdFmt' && v === 'vp') {
+var Nt = val('teams'), Wv = val('vpWin'), ord2 = function (n) { return n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'); };
+o.hasEx = true; o.exT = 'How a week of victory points works (' + Nt + ' teams)';
+o.ex = [['Team A wins and has the 6th-highest score', Wv + ' for the win + ' + (Nt - 5) + ' for the score', (Wv + Nt - 5) + ' VP'],
+['Team B has the 2nd-highest score but loses to the top scorer', '0 for the loss + ' + (Nt - 1) + ' for the score', (Nt - 1) + ' VP'],
+['Team C wins with the 2nd-lowest score', Wv + ' for the win + 2 for the score', (Wv + 2) + ' VP'],
+['Team D loses with the lowest score', '0 for the loss + 1 for the score', '1 VP']].map(function (e) { return { who: e[0], math: e[1], tot: e[2] }; });
+o.exF = 'Score VP run from ' + Nt + ' for the week\u2019s top score down to 1 for the lowest (' + ord2(Nt) + ' place). Tied scores split the VP. Teams are ranked by total VP; division winners are still decided by record, with VP as the first tiebreaker. The median game is off with victory points, since VP already rewards weekly scoring.';
+}
 if (k === 'bye') { var N6 = val('poTeams') === 6; o.isInfo = true; o.valTxt = N6 ? 'Top 2 seeds' : 'None'; o.hasDesc = true; o.desc = N6 ? 'Required with 6 playoff teams: seeds 1 and 2 skip the first round.' : 'Not used with ' + val('poTeams') + ' playoff teams. Every team plays in round one.'; if (!N6) o.cls += ' dis'; }
 if (t === 'sched') {
 var PL = plans(), sel = v.plan, has = PL.list.some(function (p) { return p.id === sel; }); if (!has) sel = PL.list[0].id;
@@ -1718,7 +1736,7 @@ return { a: side(0), b: side(1), divTag: !!(D0 && divOf[pp[0]] === divOf[pp[1]])
 if (t === 'quals') {
 var Dq = nd(), N = val('poTeams'), TYPES = [['div', 'Division winners'], ['rec', 'Best record'], ['vp', 'Most victory points'], ['pts', 'Most points'], ['ap', 'Best all-play']].filter(function (ty) { return (ty[0] !== 'div' || Dq) && (ty[0] !== 'vp' || val('stdFmt') === 'vp'); });
 var tieLbl = (val('tbs') || []).map(function (z) { return TBN[z].toLowerCase(); }).join(', then ');
-var DESC = { vp: function () { return 'Most victory points among teams not already in, whatever their record. Ties go to the tiebreakers below.'; }, div: function (n) { return 'The best record in ' + (n === Dq ? 'each of the ' + Dq + ' divisions' : n + ' of the ' + Dq + ' divisions (the best ' + n + ' winners)') + '.'; }, rec: function () { return 'Best W-L among teams not already in. Ties go to ' + tieLbl + '.'; }, pts: function () { return 'Most total points among teams not already in, no matter their record.'; }, ap: function () { return 'Best all-play record (as if you played every team every week) among teams not already in.'; } };
+var DESC = { vp: function () { return 'Most victory points among teams not already in, whatever their record. Ties go to the tiebreakers below.'; }, div: function (n) { return 'The best record in ' + (n === Dq ? 'each of the ' + Dq + ' divisions' : n + ' of the ' + Dq + ' divisions (the best ' + n + ' winners)') + '.'; }, rec: function () { return 'Best W-L among teams not already in' + (medOn() ? ', counting the median game' : '') + '. Ties go to ' + tieLbl + '.'; }, pts: function () { return 'Most total points among teams not already in, no matter their record.'; }, ap: function () { return 'Best all-play record (as if you played every team every week) among teams not already in.'; } };
 var at = 1;
 o.isQuals = true;
 o.rules = v.map(function (q, i) {
